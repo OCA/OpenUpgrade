@@ -105,6 +105,7 @@ merged_modules = {
     # OCA/l10n-spain
     "l10n_es_dua_igic": "l10n_es",
     "l10n_es_vat_book_igic": "l10n_es_vat_book",
+    "l10n_es_igic": "l10n_es",
     # OCA/sale-workflow
     "sale_order_qty_change_no_recompute": "sale",
     "sale_partner_shipping_invoice_domain": "sale_commercial_partner",
