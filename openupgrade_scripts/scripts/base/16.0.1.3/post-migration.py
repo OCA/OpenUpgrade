@@ -32,6 +32,26 @@ def update_ir_actions_translations(env):
     openupgrade_160.migrate_translations_to_jsonb(env, fields_spec)
 
 
+def update_res_partner_bank_company(env):
+    """Set the company of the bank accounts from their partner.
+
+    company_id is a stored related field of res.partner.company_id in v16 and
+    such a field is not recomputed on upgrade. It runs here because moving rows
+    between companies breaks the v15 unique(sanitized_acc_number, company_id)
+    until base replaces that constraint.
+    """
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE res_partner_bank b
+        SET company_id = p.company_id
+        FROM res_partner p
+        WHERE p.id = b.partner_id
+            AND b.company_id IS DISTINCT FROM p.company_id
+        """,
+    )
+
+
 @openupgrade.migrate()
 def migrate(env, version):
     openupgrade.load_data(env.cr, "base", "16.0.1.3/noupdate_changes.xml")
@@ -39,4 +59,5 @@ def migrate(env, version):
         "UPDATE res_partner p SET company_registry=c.company_registry "
         "FROM res_company c WHERE c.partner_id=p.id"
     )
+    update_res_partner_bank_company(env)
     update_ir_actions_translations(env)

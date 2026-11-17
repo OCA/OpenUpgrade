@@ -34,6 +34,7 @@ base         / res.partner              / credit_limit (float)          : module
 base         / res.partner              / credit_limit (float)          : not stored anymore
 base         / res.partner.bank         / allow_out_payment (boolean)   : NEW hasdefault: default
 base         / res.partner.bank         / company_id (many2one)         : now related
+# DONE post-migration: set from the partner company, as a stored related field is not recomputed on upgrade
 base         / res.users                / credit_limit (float)          : module is now 'account' ('base')
 base         / res.users.deletion       / state (selection)             : NEW required, selection_keys: ['done', 'fail', 'todo'], hasdefault: default
 base         / res.users.deletion       / user_id (many2one)            : NEW relation: res.users
@@ -55,6 +56,7 @@ DEL ir.model.access: base.access_ir_translation_all
 DEL ir.model.access: base.access_ir_translation_group_system
 ir.model.constraint: base.constraint_ir_filters_name_model_uid_unique (changed definition: is now 'unique(model_id,user_id,action_id,name)' ('unique(name,model_id,user_id,action_id)'))
 ir.model.constraint: base.constraint_res_partner_bank_unique_number (changed definition: is now 'unique(sanitized_acc_number,partner_id)' ('unique(sanitized_acc_number,company_id)'))
+# DONE pre-migration: merge the duplicates of the same partner/account number into the kept record
 DEL ir.model.constraint: base.constraint_ir_translation_lang_fkey_res_lang
 NEW ir.module.module: base.module_knowledge (noupdate)
 NEW ir.module.module: base.module_social (noupdate)
