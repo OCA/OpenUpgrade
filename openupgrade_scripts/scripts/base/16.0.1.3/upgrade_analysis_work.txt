@@ -2,8 +2,10 @@
 obsolete model base.update.translations [transient]
 obsolete model ir.translation
 
-# PARTIALLY DONE for fields with translate=True (plain text)
-# TODO translations of fields with translate=callable (html etc)
+# DONE for fields with translate=True (plain text) in the pre-migration, except
+# the name and help of ir.actions.* (columns inherited from ir.actions.actions),
+# done in the base post-migration
+# DONE for fields with translate=callable (html etc) in the base end-migration
 
 new model change.password.own [transient]
 new model ir.binary [abstract]
