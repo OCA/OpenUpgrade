@@ -33,6 +33,26 @@ _columns_copies = {
 }
 
 
+def _delete_private_tracking_messages(env):
+    """Delete tracking messages that may leak data through the chatter (like a phone
+    number change, showing both the old and the new one). We need to use the table
+    ou_res_partner_private, as the column `type` at `res_partner` has already been
+    reset.
+    """
+    openupgrade.logged_query(
+        env.cr,
+        """
+        DELETE FROM mail_message
+        WHERE id IN (
+            SELECT mm.id FROM mail_message mm
+            JOIN ou_res_partner_private rp
+                ON rp.id = mm.res_id AND mm.model = 'res.partner'
+            JOIN mail_tracking_value mtv ON mtv.mail_message_id = mm.id
+        )
+        """,
+    )
+
+
 def _mail_alias_fill_multiple_values(env):
     """
     We will fill value for alias_full_name in post because alias_domain has not been
@@ -143,6 +163,7 @@ def migrate(env, version):
     openupgrade.rename_fields(env, _fields_renames)
     openupgrade.rename_columns(env.cr, _columns_renames)
     openupgrade.copy_columns(env.cr, _columns_copies)
+    _delete_private_tracking_messages(env)
     _mail_alias_fill_multiple_values(env)
     _mail_tracking_value_update_monetary_tracking_values(env)
     _company_update_email_colors(env)
