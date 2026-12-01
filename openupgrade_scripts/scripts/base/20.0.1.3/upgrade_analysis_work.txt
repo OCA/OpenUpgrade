@@ -231,7 +231,7 @@ base         / res.partner.bank         / company_id (many2one)         : not re
 # NOTHING TO DO: was stored before
 
 base         / res.partner.bank         / country_id (many2one)         : NEW relation: res.country, hasdefault: compute
-# DONE: set from res.bank#country_id in post-migration
+# DONE: suppress computation in pre-migration, set from res.bank#country_id, {partner_id, company_id}.country_id in post-migration
 
 base         / res.partner.bank         / currency_id (many2one)        : DEL relation: res.currency
 # NOTHING TO DO

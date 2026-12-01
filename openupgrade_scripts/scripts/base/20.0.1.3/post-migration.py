@@ -65,7 +65,8 @@ def res_partner_tz(env):
 
 def res_partner_bank(env):
     """
-    Fill new res.partner.bank fields from res.bank, set company_id from partner,
+    Fill new res.partner.bank fields from res.bank, set country_id from bank, partner or
+    company
     """
     openupgrade.logged_query(
         env.cr,
@@ -75,7 +76,6 @@ def res_partner_bank(env):
         SET
             bank_bic=res_bank.bic,
             city=res_bank.city,
-            country_id=res_bank.country,
             bank_name=res_bank.name,
             state_id=res_bank.state,
             street=res_bank.street,
@@ -85,6 +85,37 @@ def res_partner_bank(env):
             res_bank
         WHERE
             bank_id=res_bank.id
+        """,
+    )
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE
+            res_partner_bank
+        SET
+            country_id=COALESCE(
+                res_bank.country, res_partner.country_id, res_partner_company.country_id
+            )
+        FROM
+            res_partner_bank res_partner_bank_selfjoin
+        JOIN
+            res_partner
+        ON
+            res_partner_bank_selfjoin.partner_id=res_partner.id
+        LEFT JOIN
+            res_bank
+        ON
+            res_partner_bank_selfjoin.bank_id=res_bank.id
+        LEFT JOIN
+            res_company
+        ON
+            res_partner_bank_selfjoin.company_id=res_company.id
+        JOIN
+            res_partner res_partner_company
+        ON
+            res_company.partner_id=res_partner_company.id
+        WHERE
+            res_partner_bank_selfjoin.id=res_partner_bank.id
         """,
     )
 

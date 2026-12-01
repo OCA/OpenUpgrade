@@ -12,6 +12,10 @@ _renamed_xmlids = [
     ("base.state_in_or", "base.state_in_od"),
 ]
 
+_added_columns = [
+    ("res.partner.bank", "country_id", "many2one"),
+]
+
 _copied_columns = {
     "ir_exports_line": [
         ("id", "sequence", None),
@@ -127,6 +131,7 @@ def migrate(env, version):
         env.cr, merged_modules.items(), merge_modules=True, environment_namespec=True
     )
     openupgrade.clean_transient_models(env.cr)
+    openupgrade.add_columns(env, _added_columns)
     openupgrade.copy_columns(env.cr, _copied_columns)
     openupgrade.rename_xmlids(env.cr, _renamed_xmlids)
     # merge calls get_many2one_references which expects
