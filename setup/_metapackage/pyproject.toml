@@ -1,7 +1,8 @@
 [project]
 name = "odoo-addons-oca-OpenUpgrade"
-version = "20.0.20261029.0"
+version = "20.0.20261201.0"
 dependencies = [
+    "odoo-addon-openupgrade_framework==20.0.*",
     "odoo-addon-openupgrade_scripts==20.0.*",
 ]
 classifiers=[
