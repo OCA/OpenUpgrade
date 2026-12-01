@@ -56,6 +56,7 @@ def _ir_act_server_update_base_automation_id(env):
         "action_server_ids",
         "action_server_id",
     )
+    openupgrade.lift_constraints(env.cr, "base_automation", "action_server_id")
 
 
 def _base_automation_rotate_webhook_uuid(env):
