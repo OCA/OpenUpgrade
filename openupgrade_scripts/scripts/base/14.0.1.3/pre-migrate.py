@@ -102,6 +102,24 @@ def uninstall_conflicting_it_edi(cr):
         )
 
 
+def rename_xmlids_with_spaces(cr):
+    # The new constraint ir_model_data_name_nospaces can't be created
+    # while the database has XML IDs with spaces
+    openupgrade.logged_query(
+        cr,
+        """
+        UPDATE ir_model_data imd
+        SET name = replace(imd.name, ' ', '_')
+        WHERE strpos(imd.name, ' ') > 0 AND NOT EXISTS (
+            SELECT 1 FROM ir_model_data other
+            WHERE other.module = imd.module
+                AND other.name = replace(imd.name, ' ', '_'))""",
+    )
+    cr.execute("SELECT module, name FROM ir_model_data WHERE strpos(name, ' ') > 0")
+    for module, name in cr.fetchall():
+        _logger.warning("XML ID %s.%s not renamed, it contains spaces", module, name)
+
+
 @openupgrade.migrate(use_env=False)
 def migrate(cr, version):
     """
@@ -152,6 +170,7 @@ def migrate(cr, version):
     openupgrade.update_module_names(
         cr, merged_modules.items(), merge_modules=True, environment_namespec=True
     )
+    rename_xmlids_with_spaces(cr)
     openupgrade.clean_transient_models(cr)
     uninstall_conflicting_it_edi(cr)
     # Migrate partners from Fil to Tagalog
