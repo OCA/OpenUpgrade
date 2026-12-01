@@ -22,6 +22,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[openupgrade_framework](openupgrade_framework/) | 20.0.1.0.0 | <a href='https://github.com/legalsylvain'><img src='https://github.com/legalsylvain.png' width='32' height='32' style='border-radius:50%;' alt='legalsylvain'/></a> <a href='https://github.com/StefanRijnhart'><img src='https://github.com/StefanRijnhart.png' width='32' height='32' style='border-radius:50%;' alt='StefanRijnhart'/></a> <a href='https://github.com/hbrunn'><img src='https://github.com/hbrunn.png' width='32' height='32' style='border-radius:50%;' alt='hbrunn'/></a> | Module to add in the server_wide_modules option to make upgrades between two major revisions.
 [openupgrade_scripts](openupgrade_scripts/) | 20.0.1.0.0 |  | Module that contains all the migration analysis files and scripts to migrate Odoo SA modules.
 
 [//]: # (end addons)
