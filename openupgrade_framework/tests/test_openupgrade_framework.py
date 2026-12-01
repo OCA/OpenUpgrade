@@ -1,5 +1,8 @@
+import json
+
 from odoo import fields
 from odoo.tests.common import TransactionCase
+from odoo.tools import SQL
 from odoo.tools.misc import mute_logger
 
 from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG
@@ -92,3 +95,48 @@ class TestOpenupgradeFramework(TransactionCase):
         self.assertEqual(auto_install.state, "to install")
         self.assertEqual(auto_install_localization.state, "uninstalled")
         self.assertEqual(auto_install_country_specific.state, "uninstalled")
+
+    def test_04_validate_custom_views(self):
+        """
+        Test that invalid custom views cause a log entry in _validate_custom_views
+        """
+        IrUiView = self.env["ir.ui.view"]
+        view1 = IrUiView.create(
+            {
+                "model": "res.partner",
+                "arch": '<form><field name="invalid1" /></form>',
+            }
+        )
+        view2 = IrUiView.create(
+            {
+                "model": "res.partner",
+                "type": "form",
+                "arch": "<form/>",
+            }
+        )
+        # inject invalid xml to provoke an exception not already squelched by
+        # _raise_view_error
+        self.env.cr.execute(
+            SQL(
+                "UPDATE ir_ui_view SET arch_db=%s WHERE id=%s",
+                json.dumps({"en_US": "<invalid xml"}),
+                view2.id,
+            )
+        )
+        view2.invalidate_recordset(["arch", "arch_db"])
+        with self.assertLogs(
+            "odoo.addons.openupgrade_framework.odoo_patch.odoo.addons.base.models.ir_ui_view",
+        ) as logs:
+            IrUiView._validate_custom_views("res.partner")
+        self.assertTrue(
+            any(
+                f"view {view1.id} for model res.partner" in output
+                for output in logs.output
+            )
+        )
+        self.assertTrue(
+            any(
+                f"view {view2.id} for model res.partner" in output
+                for output in logs.output
+            )
+        )

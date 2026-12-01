@@ -12,7 +12,25 @@ _logger = logging.getLogger(__name__)
 
 
 def _check_xml(self):
-    """Don't do any view validation, as it will mostly fail during upgrades"""
+    """Disable view validation (will mostly fail during migration). Call super only
+    when called from _validate_custom_views to have _raise_view_error log errors"""
+    if self.env.context != {"load_all_views": True}:
+        # _validate_custom_views replaces the context with the above
+        return True
+    for this in self:
+        try:
+            _check_xml._original_method(this)
+        except Exception as e:  # noqa: BLE001
+            _logger.warning(
+                "Can't render custom view %s for model %s. "
+                "Assuming you are migrating between major versions of Odoo. "
+                "Please review the view contents manually after the migration.\n"
+                "Error: %s",
+                this.xml_id or this.id,
+                this.model,
+                e,
+            )
+    return True
 
 
 def _raise_view_error(
@@ -38,7 +56,7 @@ def _raise_view_error(
                 "Assuming you are migrating between major versions of Odoo. "
                 "Please review the view contents manually after the migration.\n"
                 "Error: %s",
-                self.xml_id,
+                self.xml_id or self.id,
                 self.model,
                 e,
             )
