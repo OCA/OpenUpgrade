@@ -3,6 +3,8 @@
 
 from openupgradelib import openupgrade
 
+from odoo.modules import get_module_path
+
 from odoo.addons.openupgrade_scripts.apriori import merged_modules, renamed_modules
 
 _renamed_xmlids = [
@@ -62,6 +64,31 @@ def _fix_company_layout_background(cr):
     )
 
 
+def _delete_exclusions_of_modules_without_code(cr):
+    """
+    Exclusions are refreshed from the manifests of the modules with code only.
+    Those of an installed module without code in this version would block the
+    installation of the modules it excludes, for instance as new dependencies
+    of upgraded modules.
+    """
+    cr.execute(
+        """SELECT DISTINCT m.name FROM ir_module_module m
+        JOIN ir_module_module_exclusion e ON e.module_id = m.id"""
+    )
+    names = tuple(
+        name
+        for (name,) in cr.fetchall()
+        if not get_module_path(name, display_warning=False)
+    )
+    if names:
+        openupgrade.logged_query(
+            cr,
+            """DELETE FROM ir_module_module_exclusion e USING ir_module_module m
+            WHERE m.id = e.module_id AND m.name IN %s""",
+            (names,),
+        )
+
+
 @openupgrade.migrate(use_env=False)
 def migrate(cr, version):
     openupgrade.logged_query(
@@ -77,6 +104,7 @@ def migrate(cr, version):
     openupgrade.update_module_names(
         cr, merged_modules.items(), merge_modules=True, environment_namespec=True
     )
+    _delete_exclusions_of_modules_without_code(cr)
     openupgrade.clean_transient_models(cr)
     openupgrade.rename_xmlids(cr, _renamed_xmlids)
     openupgrade.copy_columns(
