@@ -54,6 +54,7 @@ class TestOpenupgradeFramework(TransactionCase):
         in use
         """
         IrModuleModule = self.env["ir.module.module"]
+        self.env.company.country_id = self.env.ref("base.be")
         base = IrModuleModule.create(
             {
                 "name": "openupgrade_framework_test_base",
@@ -70,16 +71,6 @@ class TestOpenupgradeFramework(TransactionCase):
                 ],
             }
         )
-        auto_install_localization = IrModuleModule.create(
-            {
-                "name": "l10n_openupgrade_framework_localization",
-                "state": "uninstalled",
-                "auto_install": "true",
-                "dependencies_id": [
-                    fields.Command.create({"name": base.name}),
-                ],
-            }
-        )
         auto_install_country_specific = IrModuleModule.create(
             {
                 "name": "l10n_openupgrade_framework_auto_install_country_specific",
@@ -88,13 +79,56 @@ class TestOpenupgradeFramework(TransactionCase):
                 "dependencies_id": [
                     fields.Command.create({"name": base.name}),
                 ],
+                "country_ids": [fields.Command.link(self.env.company.country_id.id)],
+            }
+        )
+        unused_countries = (
+            self.env["res.country"].search([])
+            - self.env["res.company"].search([]).country_id
+        )
+        auto_install_country_specific2 = IrModuleModule.create(
+            {
+                "name": "l10n_openupgrade_framework_auto_install_country_specific2",
+                "state": "uninstalled",
+                "auto_install": "true",
+                "dependencies_id": [
+                    fields.Command.create({"name": base.name}),
+                ],
+                "country_ids": [fields.Command.link(unused_countries[:1].id)],
+            }
+        )
+        auto_install_with_trigger_dependency = IrModuleModule.create(
+            {
+                "name": "openupgrade_framework_auto_install_with_trigger_dependency",
+                "state": "uninstalled",
+                "dependencies_id": [
+                    fields.Command.create({"name": base.name}),
+                ],
+            }
+        )
+        auto_install_with_trigger = IrModuleModule.create(
+            {
+                "name": "openupgrade_framework_auto_install_with_trigger",
+                "state": "uninstalled",
+                "auto_install": "true",
+                "dependencies_id": [
+                    fields.Command.create({"name": base.name}),
+                    fields.Command.create(
+                        {
+                            "name": auto_install_with_trigger_dependency.name,
+                            "auto_install_required": False,
+                        }
+                    ),
+                ],
             }
         )
         with mute_logger("odoo.modules.module"):
             self.env["ir.module.module"].update_list()
         self.assertEqual(auto_install.state, "to install")
-        self.assertEqual(auto_install_localization.state, "uninstalled")
-        self.assertEqual(auto_install_country_specific.state, "uninstalled")
+        self.assertEqual(auto_install_country_specific.state, "to install")
+        self.assertEqual(auto_install_country_specific2.state, "uninstalled")
+        self.assertEqual(auto_install_with_trigger.state, "to install")
+        self.assertEqual(auto_install_with_trigger_dependency.state, "to install")
 
     def test_04_validate_custom_views(self):
         """

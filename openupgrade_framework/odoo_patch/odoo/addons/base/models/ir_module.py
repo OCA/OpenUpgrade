@@ -11,8 +11,7 @@ from odoo.addons.base.models.ir_module import IrModuleModule
 def update_list(self):
     """
     Mark auto_install modules as to install if all their dependencies are some kind of
-    installed.
-    Ignore localization modules that are set to auto_install
+    installed while honoring country restrictions and auto install triggers
     """
     result = IrModuleModule.update_list._original_method(self)
     new_auto_install_modules = self.browse([])
@@ -21,23 +20,22 @@ def update_list(self):
             [
                 ("auto_install", "=", True),
                 ("state", "=", "uninstalled"),
-                ("name", "not like", ("l10n_%")),
             ]
         )
-        & Domain.OR(
-            [
-                Domain("country_ids", "=", False),
-                Domain(
-                    "country_ids",
-                    "in",
-                    self.env["res.company"].search([]).country_id.ids,
-                ),
-            ]
+        & (
+            Domain("country_ids", "=", False)
+            | Domain(
+                "country_ids",
+                "in",
+                self.env["res.company"].search([]).country_id.ids,
+            )
         )
     ):
         if all(
             state in ("to upgrade", "to install", "installed")
-            for state in module.dependencies_id.mapped("state")
+            for state in module.dependencies_id.filtered(
+                "auto_install_required"
+            ).mapped("state")
         ):
             new_auto_install_modules |= module
     if new_auto_install_modules:
