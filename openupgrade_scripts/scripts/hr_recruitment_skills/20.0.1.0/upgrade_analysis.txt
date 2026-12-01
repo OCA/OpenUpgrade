@@ -1,0 +1,13 @@
+---Models in module 'hr_recruitment_skills'---
+---Fields in module 'hr_recruitment_skills'---
+hr_recruitment_skills / hr.applicant             / degree_score (integer)        : NEW isfunction: function, stored
+hr_recruitment_skills / hr.applicant             / matching_score (integer)      : is now stored
+hr_recruitment_skills / hr.applicant             / skills_score (integer)        : NEW isfunction: function, stored
+hr_recruitment_skills / hr.applicant.skill       / certificate_file (binary)     : NEW attachment: True
+---XML records in module 'hr_recruitment_skills'---
+ir.access: hr_recruitment_skills.hr_applicant_skill_interviewer_rule (noupdate switched, previous model was ir.rule)
+ir.access: hr_recruitment_skills.hr_applicant_skill_officer_rule (noupdate switched, previous model was ir.rule)
+DEL ir.actions.act_window: hr_recruitment_skills.action_find_matching_job
+DEL ir.actions.server: hr_recruitment_skills.action_applicant_search_applicant
+DEL ir.model.access: hr_recruitment_skills.access_hr_applicant_skill_interviewer
+NEW ir.ui.view: hr_recruitment_skills.view_hr_job_kanban

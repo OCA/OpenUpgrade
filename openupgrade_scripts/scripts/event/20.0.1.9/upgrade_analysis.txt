@@ -1,0 +1,24 @@
+---Models in module 'event'---
+---Fields in module 'event'---
+event        / digest.digest            / kpi_nbr_of_registrations (boolean): NEW
+event        / event.event              / website_message_ids (one2many): DEL relation: mail.message
+event        / event.event.ticket       / entry_limit (integer)         : NEW hasdefault: default
+event        / event.registration       / event_begin_date (datetime)   : is now stored
+event        / event.registration       / main_registration_id (many2one): NEW relation: event.registration
+event        / event.registration       / website_message_ids (one2many): DEL relation: mail.message
+---XML records in module 'event'---
+ir.access: event.event_event_company_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: event.event_question_answer_registration_desk_rule
+NEW ir.access: event.event_question_user_rule
+ir.access: event.event_registration_company_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: event.event_registration_portal_rule
+NEW ir.access: event.event_registration_user_portal_rule
+ir.access: event.ir_rule_event_event_ticket_company (noupdate switched, previous model was ir.rule)
+DEL ir.model.access: event.access_event_event_ticket
+DEL ir.model.access: event.access_event_question_answer_user
+DEL ir.model.access: event.access_event_question_manager
+DEL ir.model.access: event.access_event_registration
+DEL ir.model.access: event.access_event_tag
+NEW ir.ui.view: event.digest_digest_view_form
+NEW ir.ui.view: event.portal_my_events
+NEW portal.entry: event.portal_events_client (noupdate)

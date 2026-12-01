@@ -1,0 +1,7 @@
+---Models in module 'event_booth'---
+---Fields in module 'event_booth'---
+event_booth  / event.booth              / website_message_ids (one2many): DEL relation: mail.message
+---XML records in module 'event_booth'---
+DEL ir.model.access: event_booth.access_event_booth_all
+DEL ir.model.access: event_booth.access_event_booth_category
+DEL ir.model.access: event_booth.access_event_booth_manager

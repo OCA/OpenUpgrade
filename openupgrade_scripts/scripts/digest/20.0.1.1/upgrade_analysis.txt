@@ -1,0 +1,7 @@
+---Models in module 'digest'---
+new model digest.test [transient]
+---Fields in module 'digest'---
+digest       / res.users                / digest_ids (many2many)        : NEW relation: digest.digest
+---XML records in module 'digest'---
+NEW ir.access: digest.access_digest_test
+NEW ir.ui.view: digest.digest_test_view_form

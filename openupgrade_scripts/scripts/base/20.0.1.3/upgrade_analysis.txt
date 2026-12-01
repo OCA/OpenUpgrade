@@ -1,0 +1,508 @@
+---Models in module 'base'---
+obsolete model ir.model.access (merged to ir.access)
+obsolete model ir.rule (merged to ir.access)
+obsolete model res.bank (merged to res.partner.bank)
+new model clearing.label
+new model ir.access
+new model ir.profile.query
+new model res.session [sql_view]
+model website (moved from website)
+---Fields in module 'base'---
+base         / clearing.label           / country_id (many2one)         : NEW relation: res.country
+base         / clearing.label           / name (char)                   : NEW required
+base         / ir.access                / domain (char)                 : NEW
+base         / ir.access                / note (html)                   : NEW
+base         / ir.access                / operation (selection)         : NEW required, selection_keys: ['c', 'cd', 'cr', 'crd', 'cru', 'crud', 'cu', 'cud', 'd', 'r', 'rd', 'ru', 'rud', 'u', 'ud']
+base         / ir.actions.act_url       / explanation (text)            : NEW
+base         / ir.actions.act_window    / explanation (text)            : NEW
+base         / ir.actions.act_window    / views (binary)                : type is now 'json' ('binary')
+base         / ir.actions.act_window_close / explanation (text)            : NEW
+base         / ir.actions.actions       / explanation (text)            : NEW
+base         / ir.actions.client        / explanation (text)            : NEW
+base         / ir.actions.client        / params (binary)               : type is now 'json' ('binary')
+base         / ir.actions.client        / params_store (binary)         : type is now 'text' ('binary')
+base         / ir.actions.report        / explanation (text)            : NEW
+base         / ir.actions.report        / report_file (char)            : DEL
+base         / ir.actions.report        / save_as_attachment (boolean)  : NEW
+base         / ir.actions.server        / explanation (text)            : NEW
+base         / ir.actions.server        / property_selection (char)     : NEW
+base         / ir.actions.server        / update_property (char)        : NEW hasdefault: compute
+base         / ir.actions.server        / value_field_to_show (selection): selection_keys added: [property_selection, x2many] (most likely nothing to do)
+base         / ir.exports               / export_language_ids (many2many): NEW relation: res.lang
+base         / ir.exports.line          / _order                        : _order is now 'sequence, id' ('id')
+base         / ir.exports.line          / sequence (integer)            : NEW hasdefault: default
+base         / ir.mail_server           / max_email_size (float)        : DEL
+base         / ir.model                 / access_ids (one2many)         : relation is now 'ir.access' ('ir.model.access') [nothing to do]
+base         / ir.model                 / explanation (text)            : NEW
+base         / ir.model                 / rule_ids (one2many)           : DEL relation: ir.rule
+base         / ir.model.access          / _order                        : _order is now 'model_id, group_id, id' ('model_id,group_id,name,id')
+base         / ir.model.access          / perm_create (boolean)         : DEL
+base         / ir.model.access          / perm_read (boolean)           : DEL
+base         / ir.model.access          / perm_unlink (boolean)         : DEL
+base         / ir.model.access          / perm_write (boolean)          : DEL
+base         / ir.model.fields          / index (boolean)               : selection_keys is now '['btree', 'btree_not_null', 'trigram']' ('False')
+base         / ir.model.fields          / index (boolean)               : type is now 'selection' ('boolean')
+base         / ir.model.fields          / relation_model_field (char)   : NEW
+base         / ir.module.module         / iap_paid_service (boolean)    : NEW
+base         / ir.module.module         / test_data (boolean)           : NEW
+base         / ir.profile               / profile_query_ids (one2many)  : NEW relation: ir.profile.query
+base         / ir.profile               / traces_sync (text)            : DEL
+base         / ir.profile.query         / full_query (text)             : NEW required
+base         / ir.profile.query         / plan (text)                   : NEW
+base         / ir.profile.query         / profile_id (many2one)         : NEW relation: ir.profile, required
+base         / ir.profile.query         / query (text)                  : NEW
+base         / ir.profile.query         / time (float)                  : NEW
+base         / ir.rule                  / active (boolean)              : DEL
+base         / ir.rule                  / domain_force (text)           : DEL
+base         / ir.rule                  / global (boolean)              : DEL
+base         / ir.rule                  / groups (many2many)            : DEL relation: res.groups
+base         / ir.rule                  / model_id (many2one)           : DEL relation: ir.model, required
+base         / ir.rule                  / name (char)                   : DEL
+base         / ir.rule                  / perm_create (boolean)         : DEL
+base         / ir.rule                  / perm_read (boolean)           : DEL
+base         / ir.rule                  / perm_unlink (boolean)         : DEL
+base         / ir.rule                  / perm_write (boolean)          : DEL
+base         / ir.ui.view               / notes (html)                  : NEW
+base         / ir.ui.view               / technical_usage (selection)   : NEW selection_keys: []
+base         / ir.ui.view               / type (selection)              : selection_keys added: [card] (most likely nothing to do)
+base         / res.bank                 / _order                        : _order is now 'sequence, id' ('name, id')
+base         / res.bank                 / bic (char)                    : DEL
+base         / res.bank                 / country (many2one)            : DEL relation: res.country
+base         / res.bank                 / email (char)                  : DEL
+base         / res.bank                 / name (char)                   : DEL required
+base         / res.bank                 / phone (char)                  : DEL
+base         / res.bank                 / state (many2one)              : DEL relation: res.country.state
+base         / res.company              / font (selection)              : selection_keys added: [Noto_Sans_Mono], removed: [Fira_Mono]
+base         / res.company              / layout_background (selection) : DEL required, selection_keys: ['Blank', 'Custom', 'Demo logo']
+base         / res.company              / layout_background_image (binary): DEL attachment: True
+base         / res.company              / report_tables_id (selection)  : NEW selection_keys: ['bold', 'boxed', 'bubble', 'column', 'compact', 'light', 'striped'], hasdefault: default
+base         / res.country              / zip_applicability (selection) : NEW required, selection_keys: ['not_applicable', 'optional', 'required'], hasdefault: default
+base         / res.country              / zip_required (boolean)        : DEL
+base         / res.device.log           / browser (char)                : DEL
+base         / res.device.log           / device_type (selection)       : DEL selection_keys: ['computer', 'mobile']
+base         / res.device.log           / first_activity (datetime)     : now required
+base         / res.device.log           / ip_address (char)             : now required
+base         / res.device.log           / last_activity (datetime)      : now required
+base         / res.device.log           / platform (char)               : DEL
+base         / res.device.log           / user_agent (char)             : NEW required
+base         / res.device.log           / user_id (many2one)            : now required
+base         / res.device.log           / user_id (many2one)            : relation is now 'False' ('res.users') [nothing to do]
+base         / res.device.log           / user_id (many2one)            : type is now 'integer' ('many2one')
+base         / res.groups               / access_ids (one2many)         : NEW relation: ir.access
+base         / res.groups               / model_access (one2many)       : DEL relation: ir.model.access
+base         / res.groups               / rule_groups (many2many)       : DEL relation: ir.rule
+base         / res.groups.privilege     / description (text)            : now translatable
+base         / res.groups.privilege     / placeholder (char)            : now translatable
+base         / res.partner              / additional_identifiers (json) : NEW
+base         / res.partner              / commercial_company_name (char): not a function anymore
+base         / res.partner              / commercial_company_name (char): now related
+base         / res.partner              / company_name (char)           : DEL
+base         / res.partner              / company_registry (char)       : DEL
+base         / res.partner              / contact_address_inline (char) : previously in module mail
+base         / res.partner              / is_company (boolean)          : now a function
+base         / res.partner              / tz (selection)                : selection_keys removed: [Africa/Asmera, America/Argentina/ComodRivadavia, America/Buenos_Aires, America/Catamarca, America/Cordoba, America/Fort_Wayne, America/Godthab, America/Indianapolis, America/Jujuy, America/Knox_IN, America/Louisville, America/Mendoza, America/Rosario, Antarctica/South_Pole, Asia/Ashkhabad, Asia/Calcutta, Asia/Chungking, Asia/Dacca, Asia/Katmandu, Asia/Macao, Asia/Rangoon, Asia/Saigon, Asia/Thimbu, Asia/Ujung_Pandang, Asia/Ulan_Bator, Atlantic/Faeroe, Australia/ACT, Australia/LHI, Australia/NSW, Australia/North, Australia/Queensland, Australia/South, Australia/Tasmania, Australia/Victoria, Australia/West, Brazil/Acre, Brazil/DeNoronha, Brazil/East, Brazil/West, Canada/Atlantic, Canada/Central, Canada/Eastern, Canada/Mountain, Canada/Newfoundland, Canada/Pacific, Canada/Saskatchewan, Canada/Yukon, Chile/Continental, Chile/EasterIsland, Cuba, Egypt, Eire, Europe/Kiev, Europe/Uzhgorod, Europe/Zaporozhye, GB, GB-Eire, GMT+0, GMT-0, GMT0, Greenwich, Hongkong, Iceland, Iran, Israel, Jamaica, Japan, Kwajalein, Libya, Mexico/BajaNorte, Mexico/BajaSur, Mexico/General, NZ, NZ-CHAT, Navajo, PRC, Pacific/Enderbury, Pacific/Ponape, Pacific/Truk, Poland, Portugal, ROC, ROK, Singapore, Turkey, UCT, US/Alaska, US/Aleutian, US/Arizona, US/Central, US/East-Indiana, US/Eastern, US/Hawaii, US/Indiana-Starke, US/Michigan, US/Mountain, US/Pacific, US/Samoa, Universal, W-SU, Zulu]
+base         / res.partner.bank         / acc_holder_name (char)        : DEL
+base         / res.partner.bank         / acc_number (char)             : DEL required
+base         / res.partner.bank         / account_number (char)         : NEW required
+base         / res.partner.bank         / active (boolean)              : DEL
+base         / res.partner.bank         / bank_bic (char)               : is now stored
+base         / res.partner.bank         / bank_bic (char)               : not related anymore
+base         / res.partner.bank         / bank_id (many2one)            : DEL relation: res.bank
+base         / res.partner.bank         / bank_name (char)              : is now stored
+base         / res.partner.bank         / bank_name (char)              : not related anymore
+base         / res.partner.bank         / clearing_label_id (many2one)  : NEW relation: clearing.label, required, hasdefault: compute
+base         / res.partner.bank         / company_id (many2one)         : not related anymore
+base         / res.partner.bank         / country_id (many2one)         : NEW relation: res.country, hasdefault: compute
+base         / res.partner.bank         / currency_id (many2one)        : DEL relation: res.currency
+base         / res.partner.bank         / holder_name (char)            : NEW hasdefault: compute
+base         / res.partner.bank         / sanitized_acc_number (char)   : DEL
+base         / res.partner.bank         / sanitized_account_number (char): NEW isfunction: function, stored
+base         / res.partner.bank         / state_id (many2one)           : NEW relation: res.country.state
+base         / res.users                / contact_address_inline (char) : previously in module mail
+base         / res.users                / role (selection)              : selection_keys added: [light_user, regular_user], removed: [group_user]
+base         / res.users                / session_ids (one2many)        : NEW relation: res.session
+base         / website                  / _order                        : previously in module website
+base         / website                  / company_id (many2one)         : previously in module website
+base         / website                  / display_name (char)           : previously in module website
+base         / website                  / domain (char)                 : previously in module website
+base         / website                  / domain_punycode (char)        : previously in module website
+base         / website                  / name (char)                   : previously in module website
+base         / website                  / sequence (integer)            : previously in module website
+base         / website                  / user_id (many2one)            : previously in module website
+base_vat     / res.company              / vat_check_vies (boolean)      : module is now 'account' ('base_vat')
+base_vat     / res.country              / has_foreign_fiscal_position (boolean): module is now 'l10n_eu_account_vies' ('base_vat')
+base_vat     / res.partner              / perform_vies_validation (boolean): module is now 'l10n_eu_account_vies' ('base_vat')
+base_vat     / res.partner              / vies_valid (boolean)          : module is now 'l10n_eu_account_vies' ('base_vat')
+base_vat     / res.users                / perform_vies_validation (boolean): module is now 'l10n_eu_account_vies' ('base_vat')
+base_vat     / res.users                / vies_valid (boolean)          : module is now 'l10n_eu_account_vies' ('base_vat')
+website      / website                  / domain_punycode (char)        : is now stored
+---XML records in module 'base'---
+NEW clearing.label: base.clearing_label_ae
+NEW clearing.label: base.clearing_label_all
+NEW clearing.label: base.clearing_label_au
+NEW clearing.label: base.clearing_label_ca
+NEW clearing.label: base.clearing_label_cl
+NEW clearing.label: base.clearing_label_hk
+NEW clearing.label: base.clearing_label_jp
+NEW clearing.label: base.clearing_label_mx
+NEW clearing.label: base.clearing_label_om
+NEW clearing.label: base.clearing_label_pe
+NEW clearing.label: base.clearing_label_sa
+NEW clearing.label: base.clearing_label_uk
+NEW clearing.label: base.clearing_label_us
+NEW ir.access: base.access_clearing_label_group_everyone
+NEW ir.access: base.access_ir_access_group_erp_manager
+NEW ir.access: base.access_ir_profile_query
+NEW ir.access: base.access_res_country_group_all
+NEW ir.access: base.access_website_public_public [renamed from website module] (previous model was ir.model.access)
+NEW ir.access: base.access_website_system
+ir.access: base.api_key_admin (noupdate switched, previous model was ir.rule)
+ir.access: base.api_key_user (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.api_key_user_1
+ir.access: base.change_password_own_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.change_password_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.embedded_action_admin_delete_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.embedded_action_user_delete_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.ir_attachment_access_read_rule
+NEW ir.access: base.ir_attachment_public_rule
+NEW ir.access: base.ir_attachment_res_access_write
+ir.access: base.ir_default_system_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.ir_default_user_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.ir_filters_admin_all_rights_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.ir_filters_employee_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.ir_filters_portal_public_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.ir_ui_view_custom_personal (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.ir_ui_view_rule_system
+ir.access: base.properties_base_definition_rule_admin (noupdate switched, previous model was ir.rule)
+ir.access: base.res_company_rule_erp_manager (noupdate switched, previous model was ir.rule)
+ir.access: base.res_company_rule_public (noupdate switched, previous model was ir.rule)
+ir.access: base.res_currency_rate_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.res_partner_bank_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.res_partner_bank_rule_user
+NEW ir.access: base.res_partner_bank_rule_user_1
+ir.access: base.res_partner_portal_public_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.res_partner_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.res_partner_rule_edit_all
+NEW ir.access: base.res_partner_rule_user
+NEW ir.access: base.res_partner_rule_write_self
+ir.access: base.res_users_identity_check (noupdate switched, previous model was ir.rule)
+ir.access: base.res_users_log_rule (noupdate switched, previous model was ir.rule)
+ir.access: base.res_users_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.res_users_rule_edit_all
+ir.access: base.res_users_rule_portal (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.res_users_rule_read_all
+NEW ir.access: base.res_users_rule_write_self
+ir.access: base.res_users_settings_rule_admin (noupdate switched, previous model was ir.rule)
+ir.access: base.res_users_settings_rule_user (noupdate switched, previous model was ir.rule)
+ir.access: base.user_device (noupdate switched, previous model was ir.rule)
+ir.access: base.user_device_admin (noupdate switched, previous model was ir.rule)
+ir.access: base.user_device_logs (noupdate switched, previous model was ir.rule)
+ir.access: base.user_device_logs_admin (noupdate switched, previous model was ir.rule)
+NEW ir.access: base.user_session
+NEW ir.access: base.user_session_admin
+NEW ir.actions.act_window: base.action_user_session
+NEW ir.actions.act_window: base.ir_access_action
+DEL ir.actions.act_window: base.action_res_bank_form
+DEL ir.actions.act_window: base.action_rule
+DEL ir.actions.act_window: base.ir_access_act
+NEW ir.actions.server: base.ir_actions_server_change_password_wizard
+NEW ir.actions.server: base.ir_profile_query_action_explain
+DEL ir.cron: base_vat.vies_iap_check_update [renamed to l10n_eu_account_vies module]
+DEL ir.model.access: base.access_ir_attachment_group_portal_public
+DEL ir.model.access: base.access_ir_attachment_group_user
+DEL ir.model.access: base.access_ir_default_all
+DEL ir.model.access: base.access_ir_default_group_system
+DEL ir.model.access: base.access_ir_filter_erp_manager
+DEL ir.model.access: base.access_ir_filter_portal
+DEL ir.model.access: base.access_ir_filter_public
+DEL ir.model.access: base.access_ir_filter_user
+DEL ir.model.access: base.access_ir_model_access_group_erp_manager
+DEL ir.model.access: base.access_ir_model_data_user
+DEL ir.model.access: base.access_ir_model_fields_selection_user
+DEL ir.model.access: base.access_ir_model_fields_user
+DEL ir.model.access: base.access_ir_model_inherit
+DEL ir.model.access: base.access_ir_model_user
+DEL ir.model.access: base.access_ir_rule_group_erp_manager
+DEL ir.model.access: base.access_ir_ui_view_group_system
+DEL ir.model.access: base.access_ir_ui_view_group_user
+DEL ir.model.access: base.access_properties_base_definition_group_system
+DEL ir.model.access: base.access_res_bank_group_partner_manager
+DEL ir.model.access: base.access_res_bank_group_system
+DEL ir.model.access: base.access_res_bank_user
+DEL ir.model.access: base.access_res_company_employee
+DEL ir.model.access: base.access_res_company_group_erp_manager
+DEL ir.model.access: base.access_res_company_portal
+DEL ir.model.access: base.access_res_company_public
+DEL ir.model.access: base.access_res_country_employee
+DEL ir.model.access: base.access_res_country_group_employee
+DEL ir.model.access: base.access_res_country_group_portal
+DEL ir.model.access: base.access_res_country_group_public
+DEL ir.model.access: base.access_res_country_group_user
+DEL ir.model.access: base.access_res_country_portal
+DEL ir.model.access: base.access_res_country_state_employee
+DEL ir.model.access: base.access_res_country_state_portal
+DEL ir.model.access: base.access_res_currency_employee
+DEL ir.model.access: base.access_res_currency_portal
+DEL ir.model.access: base.access_res_currency_rate_employee
+DEL ir.model.access: base.access_res_currency_rate_portal
+DEL ir.model.access: base.access_res_device
+DEL ir.model.access: base.access_res_device_log
+DEL ir.model.access: base.access_res_lang_employee
+DEL ir.model.access: base.access_res_lang_portal
+DEL ir.model.access: base.access_res_partner_bank_group_partner_manager
+DEL ir.model.access: base.access_res_partner_bank_group_user
+DEL ir.model.access: base.access_res_partner_group_user
+DEL ir.model.access: base.access_res_partner_portal
+DEL ir.model.access: base.access_res_partner_public
+DEL ir.model.access: base.access_res_users_apikeys_access_employee
+DEL ir.model.access: base.access_res_users_apikeys_access_portal
+DEL ir.model.access: base.access_res_users_deletion_all
+DEL ir.model.access: base.access_res_users_employee
+DEL ir.model.access: base.access_res_users_group_erp_manager
+DEL ir.model.access: base.access_res_users_portal
+DEL ir.model.access: base.access_res_users_settings_all
+DEL ir.model.access: base.access_res_users_settings_user
+DEL ir.model.access: base.access_reset_view_arch_wizard_group_system
+NEW ir.model.constraint: base.constraint_res_country_code_check
+NEW ir.model.constraint: base.constraint_res_currency_rate_reversed_unique_name_per_day
+ir.model.constraint: base.constraint_res_currency_rate_unique_name_per_day (changed definition: is now 'UNIQUE INDEX (currency_id, company_id, name) NULLS NOT DISTINCT' ('unique (name,currency_id,company_id)'))
+ir.model.constraint: base.constraint_res_device_log_composite_idx (changed definition: is now 'INDEX (session_identifier, ip_address, user_agent, id) WHERE revoked IS NOT TRUE' ('INDEX (user_id, session_identifier, platform, browser, last_activity, id) WHERE revoked IS NOT TRUE'))
+ir.model.constraint: base.constraint_res_partner_bank_unique_number (changed definition: is now 'unique(sanitized_account_number, partner_id)' ('unique(sanitized_acc_number, partner_id)'))
+NEW ir.model.constraint: base.constraint_website_domain_unique [renamed from website module]
+DEL ir.model.constraint: base.constraint_ir_rule_no_access_rights
+DEL ir.model.constraint: base.constraint_res_device_composite_idx
+DEL ir.model.constraint: base.constraint_res_device_revoked_idx
+DEL ir.model.constraint: base.constraint_res_groups_name_uniq
+ir.module.category: base.module_category_administration (noupdate, noupdate switched)
+DEL ir.module.module: base.module_industry_fsm (noupdate)
+DEL ir.rule: base.api_key_public (noupdate)
+DEL ir.rule: base.res_company_rule_employee (noupdate)
+DEL ir.rule: base.res_company_rule_portal (noupdate)
+NEW ir.ui.menu: base.menu_action_user_session
+NEW ir.ui.menu: base.menu_ir_access
+DEL ir.ui.menu: base.menu_action_rule
+DEL ir.ui.menu: base.menu_ir_access_act
+NEW ir.ui.view: base.clearing_label_list
+NEW ir.ui.view: base.ir_access_form_view
+NEW ir.ui.view: base.ir_access_kanban_view
+NEW ir.ui.view: base.ir_access_list_view
+NEW ir.ui.view: base.ir_access_search_view
+NEW ir.ui.view: base.ir_profile_query_view_form
+NEW ir.ui.view: base.ir_profile_query_view_list
+NEW ir.ui.view: base.ir_profile_query_view_search
+NEW ir.ui.view: base.res_session_view_form
+NEW ir.ui.view: base.res_session_view_kanban
+NEW ir.ui.view: base.res_session_view_tree
+NEW ir.ui.view: base.view_groups_kanban
+NEW ir.ui.view: base.view_res_groups_privilege_kanban
+NEW ir.ui.view: base.view_res_groups_privilege_search
+DEL ir.ui.view: base.ir_access_view_form
+DEL ir.ui.view: base.ir_access_view_search
+DEL ir.ui.view: base.ir_access_view_tree
+DEL ir.ui.view: base.ir_access_view_tree_edition
+DEL ir.ui.view: base.res_bank_view_search
+DEL ir.ui.view: base.res_device_view_kanban
+DEL ir.ui.view: base.view_res_bank_form
+DEL ir.ui.view: base.view_res_bank_tree
+DEL ir.ui.view: base.view_rule_form
+DEL ir.ui.view: base.view_rule_search
+DEL ir.ui.view: base.view_rule_tree
+DEL ir.ui.view: base_vat.res_config_settings_view_form
+DEL ir.ui.view: base_vat.view_partner_base_vat_form
+DEL res.bank: base.res_bank_1 (noupdate)
+NEW res.country.state: base.state_bh_13
+NEW res.country.state: base.state_bh_14
+NEW res.country.state: base.state_bh_15
+NEW res.country.state: base.state_bh_17
+NEW res.country.state: base.state_cu_21
+NEW res.country.state: base.state_cu_22
+NEW res.country.state: base.state_cu_23
+NEW res.country.state: base.state_cu_24
+NEW res.country.state: base.state_cu_25
+NEW res.country.state: base.state_cu_26
+NEW res.country.state: base.state_cu_27
+NEW res.country.state: base.state_cu_28
+NEW res.country.state: base.state_cu_29
+NEW res.country.state: base.state_cu_30
+NEW res.country.state: base.state_cu_31
+NEW res.country.state: base.state_cu_32
+NEW res.country.state: base.state_cu_33
+NEW res.country.state: base.state_cu_34
+NEW res.country.state: base.state_cu_35
+NEW res.country.state: base.state_cu_40
+NEW res.country.state: base.state_in_la [renamed from l10n_in module]
+NEW res.country.state: base.state_in_od
+NEW res.country.state: base.state_kw_ah
+NEW res.country.state: base.state_kw_fa
+NEW res.country.state: base.state_kw_ha
+NEW res.country.state: base.state_kw_ja
+NEW res.country.state: base.state_kw_ku
+NEW res.country.state: base.state_kw_mu
+NEW res.country.state: base.state_lb_ak
+NEW res.country.state: base.state_lb_as
+NEW res.country.state: base.state_lb_ba
+NEW res.country.state: base.state_lb_bh
+NEW res.country.state: base.state_lb_bi
+NEW res.country.state: base.state_lb_ja
+NEW res.country.state: base.state_lb_jl
+NEW res.country.state: base.state_lb_na
+NEW res.country.state: base.state_mm_01
+NEW res.country.state: base.state_mm_02
+NEW res.country.state: base.state_mm_03
+NEW res.country.state: base.state_mm_04
+NEW res.country.state: base.state_mm_05
+NEW res.country.state: base.state_mm_06
+NEW res.country.state: base.state_mm_07
+NEW res.country.state: base.state_mm_08
+NEW res.country.state: base.state_mm_09
+NEW res.country.state: base.state_mm_10
+NEW res.country.state: base.state_mm_11
+NEW res.country.state: base.state_mm_12
+NEW res.country.state: base.state_mm_13
+NEW res.country.state: base.state_mm_14
+NEW res.country.state: base.state_mm_15
+NEW res.country.state: base.state_om_bj
+NEW res.country.state: base.state_om_bs
+NEW res.country.state: base.state_om_bu
+NEW res.country.state: base.state_om_da
+NEW res.country.state: base.state_om_ma
+NEW res.country.state: base.state_om_mu
+NEW res.country.state: base.state_om_sj
+NEW res.country.state: base.state_om_ss
+NEW res.country.state: base.state_om_wu
+NEW res.country.state: base.state_om_za
+NEW res.country.state: base.state_om_zu
+NEW res.country.state: base.state_pa_1
+NEW res.country.state: base.state_pa_10
+NEW res.country.state: base.state_pa_11
+NEW res.country.state: base.state_pa_12
+NEW res.country.state: base.state_pa_13
+NEW res.country.state: base.state_pa_2
+NEW res.country.state: base.state_pa_3
+NEW res.country.state: base.state_pa_4
+NEW res.country.state: base.state_pa_5
+NEW res.country.state: base.state_pa_6
+NEW res.country.state: base.state_pa_7
+NEW res.country.state: base.state_pa_8
+NEW res.country.state: base.state_pa_9
+NEW res.country.state: base.state_qa_da
+NEW res.country.state: base.state_qa_kh
+NEW res.country.state: base.state_qa_ms
+NEW res.country.state: base.state_qa_ra
+NEW res.country.state: base.state_qa_sh
+NEW res.country.state: base.state_qa_us
+NEW res.country.state: base.state_qa_wa
+NEW res.country.state: base.state_qa_za
+NEW res.country.state: base.state_sa_001
+NEW res.country.state: base.state_sa_002
+NEW res.country.state: base.state_sa_003
+NEW res.country.state: base.state_sa_004
+NEW res.country.state: base.state_sa_005
+NEW res.country.state: base.state_sa_006
+NEW res.country.state: base.state_sa_007
+NEW res.country.state: base.state_sa_008
+NEW res.country.state: base.state_sa_009
+NEW res.country.state: base.state_sa_010
+NEW res.country.state: base.state_sa_011
+NEW res.country.state: base.state_sa_012
+NEW res.country.state: base.state_sa_014
+DEL res.country.state: base.state_eg_hu
+DEL res.country.state: base.state_eg_su
+DEL res.country.state: base.state_in_dd
+DEL res.country.state: base.state_in_or
+DEL res.country.state: base.state_sa_1
+DEL res.country.state: base.state_sa_10
+DEL res.country.state: base.state_sa_11
+DEL res.country.state: base.state_sa_12
+DEL res.country.state: base.state_sa_13
+DEL res.country.state: base.state_sa_14
+DEL res.country.state: base.state_sa_15
+DEL res.country.state: base.state_sa_16
+DEL res.country.state: base.state_sa_17
+DEL res.country.state: base.state_sa_18
+DEL res.country.state: base.state_sa_19
+DEL res.country.state: base.state_sa_2
+DEL res.country.state: base.state_sa_20
+DEL res.country.state: base.state_sa_21
+DEL res.country.state: base.state_sa_22
+DEL res.country.state: base.state_sa_23
+DEL res.country.state: base.state_sa_24
+DEL res.country.state: base.state_sa_25
+DEL res.country.state: base.state_sa_26
+DEL res.country.state: base.state_sa_27
+DEL res.country.state: base.state_sa_28
+DEL res.country.state: base.state_sa_29
+DEL res.country.state: base.state_sa_3
+DEL res.country.state: base.state_sa_30
+DEL res.country.state: base.state_sa_31
+DEL res.country.state: base.state_sa_32
+DEL res.country.state: base.state_sa_33
+DEL res.country.state: base.state_sa_34
+DEL res.country.state: base.state_sa_35
+DEL res.country.state: base.state_sa_36
+DEL res.country.state: base.state_sa_37
+DEL res.country.state: base.state_sa_38
+DEL res.country.state: base.state_sa_39
+DEL res.country.state: base.state_sa_4
+DEL res.country.state: base.state_sa_40
+DEL res.country.state: base.state_sa_41
+DEL res.country.state: base.state_sa_42
+DEL res.country.state: base.state_sa_43
+DEL res.country.state: base.state_sa_44
+DEL res.country.state: base.state_sa_45
+DEL res.country.state: base.state_sa_46
+DEL res.country.state: base.state_sa_47
+DEL res.country.state: base.state_sa_48
+DEL res.country.state: base.state_sa_49
+DEL res.country.state: base.state_sa_5
+DEL res.country.state: base.state_sa_50
+DEL res.country.state: base.state_sa_51
+DEL res.country.state: base.state_sa_52
+DEL res.country.state: base.state_sa_53
+DEL res.country.state: base.state_sa_54
+DEL res.country.state: base.state_sa_55
+DEL res.country.state: base.state_sa_56
+DEL res.country.state: base.state_sa_57
+DEL res.country.state: base.state_sa_58
+DEL res.country.state: base.state_sa_59
+DEL res.country.state: base.state_sa_6
+DEL res.country.state: base.state_sa_60
+DEL res.country.state: base.state_sa_61
+DEL res.country.state: base.state_sa_62
+DEL res.country.state: base.state_sa_63
+DEL res.country.state: base.state_sa_64
+DEL res.country.state: base.state_sa_65
+DEL res.country.state: base.state_sa_66
+DEL res.country.state: base.state_sa_67
+DEL res.country.state: base.state_sa_68
+DEL res.country.state: base.state_sa_69
+DEL res.country.state: base.state_sa_7
+DEL res.country.state: base.state_sa_70
+DEL res.country.state: base.state_sa_71
+DEL res.country.state: base.state_sa_72
+DEL res.country.state: base.state_sa_73
+DEL res.country.state: base.state_sa_74
+DEL res.country.state: base.state_sa_75
+DEL res.country.state: base.state_sa_76
+DEL res.country.state: base.state_sa_77
+DEL res.country.state: base.state_sa_78
+DEL res.country.state: base.state_sa_79
+DEL res.country.state: base.state_sa_8
+DEL res.country.state: base.state_sa_80
+DEL res.country.state: base.state_sa_81
+DEL res.country.state: base.state_sa_82
+DEL res.country.state: base.state_sa_83
+DEL res.country.state: base.state_sa_84
+DEL res.country.state: base.state_sa_85
+DEL res.country.state: base.state_sa_86
+DEL res.country.state: base.state_sa_87
+DEL res.country.state: base.state_sa_88
+DEL res.country.state: base.state_sa_89
+DEL res.country.state: base.state_sa_9
+DEL res.country.state: base.state_sa_90
+DEL res.country.state: base.state_sa_91
+DEL res.country.state: base.state_sa_92
+DEL res.country.state: base.state_sa_93
+NEW res.groups: base.group_everyone
+NEW res.groups: base.group_user_regular
+NEW website: base.default_website [renamed from website module] (noupdate)

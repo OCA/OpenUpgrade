@@ -1,0 +1,5 @@
+---Models in module 'hr_presence'---
+---Fields in module 'hr_presence'---
+hr_presence  / hr.employee              / hr_presence_state_display (selection): DEL selection_keys: ['absent', 'out_of_working_hour', 'present']
+---XML records in module 'hr_presence'---
+DEL ir.actions.server: hr_presence.action_hr_employee_presence_log
