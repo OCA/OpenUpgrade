@@ -68,6 +68,8 @@ merged_modules = {
     "website_sale_category_breadcrumb": "website_sale",
     # OCA/hr
     "hr_employee_document_from_applicant": "hr_recruitment",
+    # OCA/hr-expense
+    "hr_expense_payment": "hr_expense",
     # OCA/hr-holidays
     "hr_holidays_calendar_planning": "hr_employee_calendar_planning",
     # OCA/partner-contact
