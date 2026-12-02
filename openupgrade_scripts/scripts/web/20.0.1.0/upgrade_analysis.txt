@@ -1,0 +1,26 @@
+---Models in module 'web'---
+---Fields in module 'web'---
+---XML records in module 'web'---
+ir.access: web.res_users_settings_embedded_action_rule_admin (noupdate switched, previous model was ir.rule)
+ir.access: web.res_users_settings_embedded_action_rule_user (noupdate switched, previous model was ir.rule)
+DEL ir.model.access: web.access_res_users_settings_embedded_action_user
+NEW ir.ui.view: web.check_identity
+NEW ir.ui.view: web.company_address_list
+NEW ir.ui.view: web.external_layout_body
+NEW ir.ui.view: web.external_layout_center
+NEW ir.ui.view: web.external_layout_compact
+NEW ir.ui.view: web.external_layout_dual
+NEW ir.ui.view: web.external_layout_footer_content
+NEW ir.ui.view: web.external_layout_lines
+DEL ir.ui.view: web.external_layout_bold
+DEL ir.ui.view: web.external_layout_boxed
+DEL ir.ui.view: web.external_layout_striped
+DEL ir.ui.view: web.qunit_suite
+DEL ir.ui.view: web.test_helpers
+NEW report.layout: web.report_layout_center
+NEW report.layout: web.report_layout_compact
+NEW report.layout: web.report_layout_dual
+NEW report.layout: web.report_layout_lines
+DEL report.layout: web.report_layout_bold
+DEL report.layout: web.report_layout_boxed
+DEL report.layout: web.report_layout_striped

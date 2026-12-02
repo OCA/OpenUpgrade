@@ -1,0 +1,14 @@
+---Models in module 'website_crm_iap_reveal'---
+---Fields in module 'website_crm_iap_reveal'---
+---XML records in module 'website_crm_iap_reveal'---
+ir.access: website_crm_iap_reveal.ir_rule_crm_reveal_rule_all (noupdate switched, previous model was ir.rule)
+NEW ir.access: website_crm_iap_reveal.ir_rule_crm_reveal_rule_all_1
+ir.access: website_crm_iap_reveal.ir_rule_crm_reveal_rule_salesman (noupdate switched, previous model was ir.rule)
+ir.access: website_crm_iap_reveal.ir_rule_crm_reveal_view_all (noupdate switched, previous model was ir.rule)
+NEW ir.access: website_crm_iap_reveal.ir_rule_crm_reveal_view_all_1
+ir.access: website_crm_iap_reveal.ir_rule_crm_reveal_view_salesman (noupdate switched, previous model was ir.rule)
+DEL ir.model.access: website_crm_iap_reveal.access_crm_reveal_rule_manager
+DEL ir.model.access: website_crm_iap_reveal.access_crm_reveal_rule_salesman
+DEL ir.model.access: website_crm_iap_reveal.access_crm_reveal_view_manager
+DEL ir.model.access: website_crm_iap_reveal.access_crm_reveal_view_salesman
+NEW ir.ui.view: website_crm_iap_reveal.enrich_company

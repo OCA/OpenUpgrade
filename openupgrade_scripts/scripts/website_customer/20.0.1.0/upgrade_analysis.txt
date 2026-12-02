@@ -1,0 +1,9 @@
+---Models in module 'website_customer'---
+---Fields in module 'website_customer'---
+website_customer / res.partner.tag          / publish_on (datetime)         : NEW
+website_customer / res.partner.tag          / published_date (datetime)     : NEW
+---XML records in module 'website_customer'---
+ir.access: website_customer.website_customer_res_partner_tag_public (noupdate switched, previous model was ir.rule)
+DEL ir.model.access: website_customer.res_partner_industry_portal
+DEL ir.model.access: website_customer.res_partner_tag_sale_manager_portal
+DEL ir.model.access: website_customer.res_partner_tag_sale_manager_public
