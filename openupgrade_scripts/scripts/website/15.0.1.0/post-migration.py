@@ -1,5 +1,6 @@
 import re
 
+from lxml import etree
 from markupsafe import Markup
 from openupgradelib import openupgrade
 
@@ -56,60 +57,81 @@ def update_website_form_call(env):
         view.write({"arch_db": new_arch_db})
 
 
+# Static placeholder company shipped by the 15.0 "website.contactus" template.
+CONTACTUS_DEMO_MARKERS = (
+    "3575 Fake Buena Vista Avenue",
+    "info@yourcompany.example.com",
+)
+
+# Replaces "website.company_description" (removed in 15.0): the same contact
+# widget it rendered, so every line is conditional and the values follow the
+# company of the website being rendered.
+COMPANY_DESCRIPTION_BLOCK = """<t>
+    <div t-field="res_company.partner_id" t-options='{
+        "widget": "contact",
+        "fields": ["name", "address", "phone", "mobile", "email"]}'/>
+    <div t-if="res_company.street or res_company.city or res_company.zip">
+        <i class="fa fa-map-marker fa-fw mr-2" role="img"
+            aria-label="Address" title="Address"/>
+        <a t-att-href="res_company.google_map_link()" target="_BLANK">Google Maps</a>
+    </div>
+</t>"""
+
+
+def _is_demo_company_list(node):
+    text = "".join(node.itertext())
+    return any(marker in text for marker in CONTACTUS_DEMO_MARKERS)
+
+
+def contactus_company_description_arch(arch):
+    """Return ``arch`` with the company description made dynamic, or None
+    when there is nothing to change.
+
+    Two shapes are handled, the surrounding markup is kept as is:
+
+    * ``<t t-call="website.company_description"/>`` (any view, e.g. a 14.0
+      website specific copy of /contactus): the called template does not
+      exist anymore, the call is replaced by the block.
+    * the static placeholder ``<ul>`` of the 15.0 template, inside its
+      ``col-lg-4`` column: replaced by the block, the column stays.
+    """
+    root = etree.fromstring(arch.encode("utf-8"))
+    targets = root.xpath("//t[@t-call='website.company_description'][parent::*]")
+    columns = root.xpath(
+        "//div[contains(concat(' ', normalize-space(@class), ' '), ' col-lg-4 ')]"
+    )
+    for column in columns:
+        targets += [ul for ul in column.xpath("./ul") if _is_demo_company_list(ul)]
+    for target in targets:
+        block = etree.fromstring(COMPANY_DESCRIPTION_BLOCK)
+        # lxml drops the tail with the element: hand it over to the block
+        block.tail = target.tail
+        target.addprevious(block)
+        target.getparent().remove(target)
+    if not targets:
+        return None
+    return etree.tostring(root, encoding="unicode")
+
+
 def update_contact_form_company_description(env):
-    """This script updates the Contact Us form on the website with information from the
-    company model. It retrieves the necessary data such as company name, address, phone,
-    email, and Google Maps link. It then updates the HTML structure of the Contact Us
-    form to display this information."""
-    common_html_block = """
-            <ul class="list-unstyled mb-0 pl-2">
-                <li>%s</li>
-                <li>
-                    <i class="fa fa-map-marker fa-fw mr-2"/>
-                    <span class="o_force_ltr">%s<br/>
-                    &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; %s %s<br/>
-                    &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; %s</span>
-                </li>
-                <li>
-                    <i class="fa fa-phone fa-fw mr-2"/><span class="o_force_ltr">%s </span>
-                </li>
-                <li><i class="fa fa-1x fa-fw fa-envelope mr-2"/><span>%s</span></li>
-                %s
-            </ul>
-        """
-    for website in env["website"].search([]):
-        website_contactus_view = website.with_context(website_id=website.id).viewref(
-            "website.contactus"
-        )
-        company = website.company_id
-        google_maps_link = (
-            (
-                f'<li><i class="fa fa-1x fa-fw fa-map-marker mr-2"/>'
-                f'<a href="{Markup.escape(company.google_map_link())}" target="_BLANK">'
-                f" Google Maps</a></li>"
-            )
-            if company.google_map_link()
-            else ""
-        )
-        company_info_html = common_html_block % (
-            Markup.escape(company.name),
-            Markup.escape(company.street),
-            Markup.escape(company.city),
-            Markup.escape(company.zip),
-            Markup.escape(company.country_id.name),
-            Markup.escape(company.phone),
-            Markup.escape(company.email),
-            google_maps_link,
-        )
-        company_description_pattern = r'<div class="col-lg-4 mt-4 mt-lg-0">(.*?)<\/div>'
-        website_contactus_arch = website_contactus_view.arch_db
-        new_arch = re.sub(
-            company_description_pattern,
-            lambda match: company_info_html,
-            website_contactus_arch,
-            flags=re.DOTALL,
-        )
-        website_contactus_view.with_context(website_id=website.id).arch = new_arch
+    """Show the website company on /contactus instead of the 15.0 placeholder
+    and repair the views still calling the removed company description.
+
+    Views are edited in place with ``no_cow``: no website specific copy is
+    created, so the generic page keeps following module updates.
+    """
+    view_model = env["ir.ui.view"].with_context(active_test=False)
+    views = view_model.search(
+        [
+            "|",
+            ("key", "=", "website.contactus"),
+            ("arch_db", "like", "website.company_description"),
+        ]
+    )
+    for view in views:
+        new_arch = contactus_company_description_arch(view.arch_db)
+        if new_arch:
+            view.with_context(no_cow=True).write({"arch_db": new_arch})
 
 
 def handle_domain_protocol(env):
