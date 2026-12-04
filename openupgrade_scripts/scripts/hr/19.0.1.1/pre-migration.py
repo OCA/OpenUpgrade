@@ -45,8 +45,6 @@ deleted_xmlids = [
     "hr.ir_cron_data_contract_update_state",
     "hr.ir_rule_hr_contract_employee_manager",
     "hr.ir_rule_hr_contract_history_multi_company",
-    "hr_contract.group_hr_contract_employee_manager",
-    "hr_contract.group_hr_contract_manager",
 ]
 
 
