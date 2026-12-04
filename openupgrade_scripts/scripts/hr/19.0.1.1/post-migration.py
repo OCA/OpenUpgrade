@@ -5,7 +5,13 @@ from openupgradelib import openupgrade
 
 from odoo.tools.mail import html2plaintext, is_html_empty
 
-_deleted_xmlids = []
+_deleted_xmlids = [
+    "hr.access_hr_contract_history_manager",
+    "hr.access_hr_contract_hr_employee_manager",
+    "hr.access_hr_contract_manager",
+    "hr.group_hr_contract_employee_manager",
+    "hr.group_hr_contract_manager",
+]
 
 
 def fill_hr_version(env):
@@ -171,5 +177,10 @@ def migrate(env, version):
     fill_hr_version(env)
     hr_employee_notes(env)
     hr_employee_bank_account_ids(env)
-    openupgrade.load_data(env, "hr", "19.0.1.1/noupdate_changes.xml")
+    openupgrade.load_data(
+        env,
+        "hr",
+        "19.0.1.1/noupdate_changes.xml",
+        xml_transformation_filename="19.0.1.1/noupdate_changes-transformation.xml",
+    )
     openupgrade.delete_records_safely_by_xml_id(env, _deleted_xmlids)

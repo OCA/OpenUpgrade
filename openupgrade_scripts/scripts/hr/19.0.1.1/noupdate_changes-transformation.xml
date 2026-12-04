@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- replace record rule groups -->
+    <xpath expr="//record[@id='ir_rule_hr_contract_manager']/field[@name='groups']" position="attributes">
+        <attribute name="eval">[(6, 0, [ref('group_hr_manager')])]</attribute>
+    </xpath>
+</odoo>
