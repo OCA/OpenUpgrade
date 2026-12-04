@@ -5,7 +5,13 @@ from openupgradelib import openupgrade
 
 from odoo.tools.mail import html2plaintext, is_html_empty
 
-_deleted_xmlids = []
+_deleted_xmlids = [
+    "hr.access_hr_contract_history_manager",
+    "hr.access_hr_contract_hr_employee_manager",
+    "hr.access_hr_contract_manager",
+    "hr.group_hr_contract_employee_manager",
+    "hr.group_hr_contract_manager",
+]
 
 
 def fill_hr_version(env):
@@ -166,10 +172,26 @@ def hr_employee_notes(env):
             )
 
 
+def hr_contract_manager_rule_groups(env):
+    """The contract manager rule is noupdate and keeps the obsolete contract
+    groups, which prevents deleting them."""
+    rule = env.ref("hr.ir_rule_hr_contract_manager", raise_if_not_found=False)
+    if not rule:
+        return
+    for xmlid in (
+        "hr.group_hr_contract_employee_manager",
+        "hr.group_hr_contract_manager",
+    ):
+        group = env.ref(xmlid, raise_if_not_found=False)
+        if group:
+            rule.groups -= group
+
+
 @openupgrade.migrate()
 def migrate(env, version):
     fill_hr_version(env)
     hr_employee_notes(env)
     hr_employee_bank_account_ids(env)
     openupgrade.load_data(env, "hr", "19.0.1.1/noupdate_changes.xml")
+    hr_contract_manager_rule_groups(env)
     openupgrade.delete_records_safely_by_xml_id(env, _deleted_xmlids)
