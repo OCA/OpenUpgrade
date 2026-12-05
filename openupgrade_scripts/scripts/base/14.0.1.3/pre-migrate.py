@@ -4,6 +4,7 @@
 import logging
 
 from openupgradelib import openupgrade
+from psycopg2 import sql
 
 from odoo import tools
 
@@ -88,6 +89,148 @@ def deduplicate_ir_properties(cr):
     )
 
 
+def merge_filipino_into_tagalog(cr):
+    """Merge the fil_PH language into tl_PH, which 14.0 keeps as Filipino.
+
+    fil_PH is no longer in res.lang.csv: the end of the update deletes its
+    record, and res.lang refuses to delete an active language. Its code is
+    moved to tl_PH in every character column named lang, *_lang or
+    *_lang_code and in ir_default, the references to its id are moved to
+    tl_PH, and fil_PH is deactivated so that its deletion goes through.
+    """
+    cr.execute("SELECT id, active FROM res_lang WHERE code = 'fil_PH'")
+    old = cr.fetchone()
+    if not old:
+        return
+    old_id, old_active = old
+    cr.execute("SELECT id FROM res_lang WHERE code = 'tl_PH'")
+    new = cr.fetchone()
+    if new:
+        new_id = new[0]
+    else:
+        # Copy fil_PH under the code and XML-ID 14.0 loads for tl_PH
+        cr.execute(
+            """SELECT column_name FROM information_schema.columns
+            WHERE table_schema = current_schema() AND table_name = 'res_lang'
+                AND column_name NOT IN ('id', 'code', 'iso_code', 'url_code', 'name')
+            ORDER BY ordinal_position"""
+        )
+        columns = sql.SQL(", ").join(
+            sql.Identifier(column) for column, in cr.fetchall()
+        )
+        openupgrade.logged_query(
+            cr,
+            sql.SQL(
+                """INSERT INTO res_lang (code, iso_code, url_code, name, {columns})
+                SELECT 'tl_PH', 'tl', 'tl', 'Tagalog / Filipino', {columns}
+                FROM res_lang WHERE id = %s RETURNING id"""
+            ).format(columns=columns),
+            (old_id,),
+        )
+        new_id = cr.fetchone()[0]
+        openupgrade.logged_query(
+            cr,
+            """INSERT INTO ir_model_data (module, name, model, res_id, noupdate)
+            VALUES ('base', 'lang_tl', 'res.lang', %s, FALSE)""",
+            (new_id,),
+        )
+    if old_active:
+        openupgrade.logged_query(
+            cr, "UPDATE res_lang SET active = TRUE WHERE id = %s", (new_id,)
+        )
+    # Drop the translations tl_PH already has, as the unique indexes of
+    # ir_translation would reject them
+    openupgrade.logged_query(
+        cr,
+        """
+        DELETE FROM ir_translation o
+        USING ir_translation n
+        WHERE o.lang = 'fil_PH' AND n.lang = 'tl_PH' AND n.type = o.type AND (
+            (o.type = 'code' AND md5(n.src) = md5(o.src))
+            OR (o.type = 'model' AND n.name = o.name AND n.res_id = o.res_id)
+            OR (o.type = 'model_terms' AND n.name = o.name
+                AND n.res_id = o.res_id AND md5(n.src) = md5(o.src))
+            OR (o.type NOT IN ('code', 'model', 'model_terms')
+                AND n.name = o.name AND md5(n.src) = md5(o.src)
+                AND n.res_id IS NOT DISTINCT FROM o.res_id))
+        """,
+    )
+    cr.execute(
+        """SELECT c.table_name, c.column_name
+        FROM information_schema.columns c
+        JOIN information_schema.tables t
+            ON t.table_schema = c.table_schema AND t.table_name = c.table_name
+        WHERE c.table_schema = current_schema() AND t.table_type = 'BASE TABLE'
+            AND c.data_type IN ('character varying', 'text')
+            AND c.column_name ~ '(^|_)lang(_code)?$'
+        ORDER BY 1, 2"""
+    )
+    for table, column in cr.fetchall():
+        openupgrade.logged_query(
+            cr,
+            sql.SQL("UPDATE {t} SET {c} = 'tl_PH' WHERE {c} = 'fil_PH'").format(
+                t=sql.Identifier(table), c=sql.Identifier(column)
+            ),
+            skip_no_result=True,
+        )
+    openupgrade.logged_query(
+        cr,
+        """
+        UPDATE ir_default SET json_value = '"tl_PH"'
+        WHERE json_value = '"fil_PH"' AND field_id IN (
+            SELECT id FROM ir_model_fields WHERE name = 'lang')
+        """,
+        skip_no_result=True,
+    )
+    # Move the references to the id of fil_PH; a relation table keeps one
+    # row per pair, so the rows already pointing to tl_PH win
+    cr.execute(
+        """SELECT con.conrelid::regclass::text, att.attname,
+            NOT EXISTS (
+                SELECT 1 FROM pg_attribute
+                WHERE attrelid = con.conrelid AND attname = 'id'
+                    AND NOT attisdropped)
+        FROM pg_constraint con
+        JOIN pg_attribute att
+            ON att.attrelid = con.conrelid AND att.attnum = con.conkey[1]
+        WHERE con.contype = 'f' AND con.confrelid = 'res_lang'::regclass
+            AND array_length(con.conkey, 1) = 1
+            AND con.confkey = ARRAY[(
+                SELECT attnum FROM pg_attribute
+                WHERE attrelid = 'res_lang'::regclass AND attname = 'id')]
+        ORDER BY 1, 2"""
+    )
+    for table, column, relation in cr.fetchall():
+        args = {"old": old_id, "new": new_id}
+        if relation:
+            openupgrade.logged_query(
+                cr,
+                sql.SQL(
+                    """DELETE FROM {t} o WHERE {c} = %(old)s AND EXISTS (
+                    SELECT 1 FROM {t} n WHERE n.{c} = %(new)s
+                        AND (row_to_json(n)::jsonb - {k})
+                            = (row_to_json(o)::jsonb - {k}))"""
+                ).format(
+                    t=sql.Identifier(table),
+                    c=sql.Identifier(column),
+                    k=sql.Literal(column),
+                ),
+                args,
+                skip_no_result=True,
+            )
+        openupgrade.logged_query(
+            cr,
+            sql.SQL("UPDATE {t} SET {c} = %(new)s WHERE {c} = %(old)s").format(
+                t=sql.Identifier(table), c=sql.Identifier(column)
+            ),
+            args,
+            skip_no_result=True,
+        )
+    openupgrade.logged_query(
+        cr, "UPDATE res_lang SET active = FALSE WHERE id = %s", (old_id,)
+    )
+
+
 def uninstall_conflicting_it_edi(cr):
     it_edi_conflicting_modules = ("l10n_it_edi", "l10n_it_fatturapa")
     if all(openupgrade.is_module_installed(cr, m) for m in it_edi_conflicting_modules):
@@ -156,6 +299,7 @@ def migrate(cr, version):
     uninstall_conflicting_it_edi(cr)
     # Migrate partners from Fil to Tagalog
     # See https://github.com/odoo/odoo/commit/194ed76c5cc9
+    merge_filipino_into_tagalog(cr)
     openupgrade.logged_query(
         cr, "UPDATE res_partner SET lang = 'tl_PH' WHERE lang = 'fil_PH'"
     )
