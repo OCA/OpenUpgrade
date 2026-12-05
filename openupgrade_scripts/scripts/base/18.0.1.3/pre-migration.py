@@ -1,7 +1,10 @@
 # Copyright 2025 Hunki Enterprises BV
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import re
+
 from openupgradelib import openupgrade
+from psycopg2 import sql
 
 from odoo.addons.openupgrade_scripts.apriori import merged_modules, renamed_modules
 
@@ -44,11 +47,79 @@ def _fix_list_view_mode(cr):
 
 def _fix_serbian_res_lang_record(cr):
     """
-    ISO code of Serbian (Cyrillic) has been changed
+    ISO code of Serbian (Cyrillic) has been changed. The code is also stored in
+    the columns holding a language (res_partner.lang, mail_template.lang...) and
+    as key of the translated jsonb values: move them too, otherwise they point
+    to a language that no longer exists and the translations are lost.
     """
+    old_code, new_code = "sr_RS", "sr@Cyrl"
+    cr.execute("SELECT 1 FROM res_lang WHERE code = %s", (old_code,))
+    if not cr.fetchone():
+        return
     openupgrade.logged_query(
         cr, "UPDATE res_lang SET code='sr@Cyrl', iso_code='sr@Cyrl' WHERE code='sr_RS'"
     )
+    args = {"old": old_code, "new": new_code}
+    cr.execute(
+        """SELECT c.table_name, c.column_name, c.data_type
+        FROM information_schema.columns c
+        JOIN information_schema.tables t
+            ON t.table_schema = c.table_schema AND t.table_name = c.table_name
+        WHERE c.table_schema = current_schema() AND t.table_type = 'BASE TABLE'
+            AND c.data_type IN ('character varying', 'text', 'jsonb')
+        """
+    )
+    jsonb_columns = set()
+    for table, column, data_type in cr.fetchall():
+        if data_type == "jsonb":
+            jsonb_columns.add((table, column))
+        elif re.search(r"(^|_)lang(_code)?$", column) and table != "res_lang":
+            openupgrade.logged_query(
+                cr,
+                sql.SQL("UPDATE {t} SET {c} = %(new)s WHERE {c} = %(old)s").format(
+                    t=sql.Identifier(table), c=sql.Identifier(column)
+                ),
+                args,
+                skip_no_result=True,
+            )
+    openupgrade.logged_query(
+        cr,
+        """UPDATE ir_default SET json_value = %(new_json)s
+        WHERE json_value = %(old_json)s
+            AND field_id IN (SELECT id FROM ir_model_fields WHERE name = 'lang')""",
+        {"old_json": f'"{old_code}"', "new_json": f'"{new_code}"'},
+        skip_no_result=True,
+    )
+    cr.execute(
+        """SELECT model, name FROM ir_model_fields
+        WHERE translate AND store AND ttype IN ('char', 'text', 'html')"""
+    )
+    translated = {}
+    for model, field in cr.fetchall():
+        table = openupgrade.get_model2table(model)
+        if (table, field) in jsonb_columns:
+            translated.setdefault(table, set()).add(field)
+    for table, fields in sorted(translated.items()):
+        # The value already stored under the new code, if any, wins
+        openupgrade.logged_query(
+            cr,
+            sql.SQL("UPDATE {t} SET {sets} WHERE {where}").format(
+                t=sql.Identifier(table),
+                sets=sql.SQL(", ").join(
+                    sql.SQL(
+                        "{c} = CASE WHEN {c} ? %(old)s THEN jsonb_build_object("
+                        "%(new)s, {c} -> %(old)s) || ({c} - %(old)s) ELSE {c} END"
+                    ).format(c=sql.Identifier(f))
+                    for f in sorted(fields)
+                ),
+                where=sql.SQL(" OR ").join(
+                    sql.SQL("{c} ? %(old)s").format(c=sql.Identifier(f))
+                    for f in sorted(fields)
+                ),
+            ),
+            args,
+            skip_no_result=True,
+        )
 
 
 def _fix_company_layout_background(cr):
