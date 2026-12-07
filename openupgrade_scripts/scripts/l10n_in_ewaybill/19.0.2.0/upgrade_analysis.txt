@@ -3,7 +3,7 @@ model l10n.in.ewaybill (moved from l10n_in_ewaybill_stock)
 model l10n.in.ewaybill.cancel (moved from l10n_in_ewaybill_stock) [transient]
 ---Fields in module 'l10n_in_ewaybill'---
 l10n_in_edi_ewaybill / account.move             / l10n_in_distance (integer)    : DEL
-l10n_in_edi_ewaybill / account.move             / l10n_in_mode (selection)      : DEL selection_keys: ['0', '1', '2', '3', '4']
+l10n_in_edi_ewaybill / account.move             / l10n_in_mode (selection)      : DEL selection_keys: ['0', '1', '2', '3', '4', '6']
 l10n_in_edi_ewaybill / account.move             / l10n_in_transportation_doc_date (date): DEL
 l10n_in_edi_ewaybill / account.move             / l10n_in_transportation_doc_no (char): DEL
 l10n_in_edi_ewaybill / account.move             / l10n_in_transporter_id (many2one): DEL relation: res.partner
