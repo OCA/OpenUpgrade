@@ -13,7 +13,7 @@ def sale_order_line_options(env):
     env.cr.execute(
         """
         SELECT
-        soo.order_id, name, product_id, quantity, price_unit, sequence, uom_id,
+        soo.order_id, name, product_id, price_unit, sequence, uom_id,
         discount, line_id, max_sequence
         FROM
         sale_order_option soo
@@ -33,7 +33,6 @@ def sale_order_line_options(env):
         order_id,
         name,
         product_id,
-        quantity,
         price_unit,
         sequence,
         uom_id,
@@ -55,12 +54,14 @@ def sale_order_line_options(env):
         if line_id:
             SaleOrderLine.browse(line_id).sequence = sequence
         else:
+            # option the customer didn't add: in 19.0 that is an optional line
+            # with quantity 0, any other quantity is counted in the order total
             SaleOrderLine.create(
                 {
                     "order_id": order_id,
                     "name": name,
                     "product_id": product_id,
-                    "product_uom_qty": quantity,
+                    "product_uom_qty": 0,
                     "price_unit": price_unit,
                     "sequence": sequence,
                     "product_uom_id": uom_id,
@@ -83,7 +84,7 @@ def sale_order_template_options(env):
     env.cr.execute(
         """
         SELECT
-        id, soto.sale_order_template_id, name, product_id, quantity, uom_id,
+        id, soto.sale_order_template_id, name, product_id, uom_id,
         max_sequence
         FROM
         sale_order_template_option soto
@@ -105,7 +106,6 @@ def sale_order_template_options(env):
         template_id,
         name,
         product_id,
-        quantity,
         uom_id,
         max_sequence,
     ) in env.cr.fetchall():
@@ -119,12 +119,14 @@ def sale_order_template_options(env):
                     "sequence": (max_sequence or 0) + 1,
                 }
             )
+        # quantity 0 as well, or quotations created from the template would
+        # include the optional products in their total
         line = SaleOrderTemplateLine.create(
             {
                 "sale_order_template_id": template_id,
                 "name": "/",
                 "product_id": product_id,
-                "product_uom_qty": quantity,
+                "product_uom_qty": 0,
                 "product_uom_id": uom_id,
                 "sequence": (max_sequence or 0) + 2,
             }
