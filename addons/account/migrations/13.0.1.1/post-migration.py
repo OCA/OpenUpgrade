@@ -1033,6 +1033,30 @@ def fill_account_move_line_missing_fields(env):
     """)
 
 
+def fill_account_move_invoice_partner_bank_id(env):
+    """Avoid this heavy ORM computation doing it by SQL."""
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE account_move am
+        SET invoice_partner_bank_id = (
+            SELECT rpb.id
+            FROM res_partner_bank rpb
+            JOIN res_partner rp ON rp.id = am.partner_id
+            JOIN res_company rc ON rc.id = am.company_id
+            WHERE rpb.partner_id = CASE
+                WHEN am.type IN ('in_invoice', 'out_refund', 'in_receipt')
+                    THEN rp.commercial_partner_id
+                ELSE rc.partner_id
+            END
+            AND (rpb.company_id IS NULL OR rpb.company_id = am.company_id)
+            ORDER BY rpb.sequence, rpb.id
+            LIMIT 1
+        )
+        """
+    )
+
+
 def _empty_move_partner_field(env):
     """On pre-v13, account.move>partner_id was a related stored field that pointed to
     the first partner found on lines, but now on v13, this field points only to the
@@ -1072,6 +1096,7 @@ def migrate(env, version):
     assign_tax_repartition_line_to_move_lines(env)
     assign_account_tags_to_move_lines(env)
     compute_balance_for_draft_invoice_lines(env)
+    fill_account_move_invoice_partner_bank_id(env)
     _recompute_move_entries_totals(env)
     _empty_move_partner_field(env)
     openupgrade.load_data(
