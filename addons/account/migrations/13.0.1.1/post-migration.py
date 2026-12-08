@@ -1057,6 +1057,30 @@ def fill_account_move_invoice_partner_bank_id(env):
     )
 
 
+def fill_account_move_line_move_name(env):
+    """The column was created in pre-migration for avoiding ORM, and now we want to
+    update related values without having the index, that makes the operation slower,
+    and creating the index afterwards.
+    """
+    openupgrade.logged_query(
+        env.cr, "DROP INDEX IF EXISTS public.account_move_line_move_name_index"
+    )
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE account_move_line aml
+        SET move_name = am.name
+        FROM account_move am
+        WHERE aml.move_id = am.id
+        """
+    )
+    openupgrade.logged_query(
+        env.cr,
+        "CREATE INDEX account_move_line_move_name_index ON "
+        "public.account_move_line USING btree (move_name)"
+    )
+
+
 def _empty_move_partner_field(env):
     """On pre-v13, account.move>partner_id was a related stored field that pointed to
     the first partner found on lines, but now on v13, this field points only to the
@@ -1097,6 +1121,7 @@ def migrate(env, version):
     assign_account_tags_to_move_lines(env)
     compute_balance_for_draft_invoice_lines(env)
     fill_account_move_invoice_partner_bank_id(env)
+    fill_account_move_line_move_name(env)
     _recompute_move_entries_totals(env)
     _empty_move_partner_field(env)
     openupgrade.load_data(

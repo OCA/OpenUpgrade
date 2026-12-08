@@ -143,6 +143,7 @@ def create_account_move_new_columns(env):
         ],
         'account_move_line': [
             ('tax_audit', 'character varying'),
+            ('move_name', 'character varying'),
         ]
     }
     for table, column_spec_list in data.items():
