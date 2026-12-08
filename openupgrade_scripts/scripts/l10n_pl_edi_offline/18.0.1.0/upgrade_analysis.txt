@@ -1,0 +1,14 @@
+---Models in module 'l10n_pl_edi_offline'---
+---Fields in module 'l10n_pl_edi_offline'---
+l10n_pl_edi_offline / account.move             / l10n_pl_edi_offline_deadline (date): NEW
+l10n_pl_edi_offline / account.move             / l10n_pl_edi_offline_error (char): NEW
+l10n_pl_edi_offline / account.move             / l10n_pl_edi_offline_next_attempt (datetime): NEW
+l10n_pl_edi_offline / account.move             / l10n_pl_edi_offline_prepared_at (datetime): NEW
+l10n_pl_edi_offline / account.move             / l10n_pl_edi_status (False)    : NEW selection_keys: ['accepted', 'fetch_failed', 'fetch_ready', 'fetched', 'offline_failed', 'offline_pending', 'rejected', 'sent'], mode: modify
+l10n_pl_edi_offline / res.company              / l10n_pl_edi_offline_certificate (many2one): NEW relation: certificate.certificate
+l10n_pl_edi_offline / res.company              / l10n_pl_edi_offline_next_send (datetime): NEW
+---XML records in module 'l10n_pl_edi_offline'---
+NEW ir.cron: l10n_pl_edi_offline.cron_l10n_pl_edi_send_offline (noupdate)
+NEW ir.ui.view: l10n_pl_edi_offline.report_invoice_document
+NEW ir.ui.view: l10n_pl_edi_offline.res_config_settings_view_form_l10n_pl_offline_mode
+NEW ir.ui.view: l10n_pl_edi_offline.view_move_form_l10n_pl_offline_mode
