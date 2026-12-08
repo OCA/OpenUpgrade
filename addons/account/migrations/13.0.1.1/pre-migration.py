@@ -154,6 +154,14 @@ def create_account_move_new_columns(env):
                     table=table, column=column, column_type=column_type
                 ),
             )
+    # pre-create columns with defaults for avoiding costly UPDATE SQLs done by ORM
+    openupgrade.add_columns(
+        env,
+        [
+            ("", "sequence", "integer", 10, "account_move_line"),
+            ("", "discount", "float", 0.0, "account_move_line"),
+        ]
+    )
 
 
 def fill_account_move_line(env):
