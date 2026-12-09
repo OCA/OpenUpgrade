@@ -1,0 +1,9 @@
+---Models in module 'l10n_sk_peppol'---
+---Fields in module 'l10n_sk_peppol'---
+l10n_sk_peppol / account.move             / l10n_sk_tdd_attachment_id (many2one): NEW relation: ir.attachment
+l10n_sk_peppol / res.company              / peppol_validation_token (char): NEW
+l10n_sk_peppol / res.partner              / l10n_sk_dic (char)            : NEW hasdefault: compute
+---XML records in module 'l10n_sk_peppol'---
+NEW ir.cron: l10n_sk_peppol.ir_cron_peppol_get_new_tax_data_documents
+NEW ir.ui.view: l10n_sk_peppol.peppol_sk_registration_form
+NEW ir.ui.view: l10n_sk_peppol.res_partner_view_form_inherit_l10n_sk_peppol
