@@ -14,6 +14,13 @@ class TestStockMigration(TransactionCase):
             self.assertTrue(picking_type.default_location_src_id)
             self.assertTrue(picking_type.default_location_dest_id)
 
+    def test_orderpoint_qty_to_order_manual(self):
+        """The stored quantity to order is kept as manual only when a user set it
+        on a manual orderpoint"""
+        for name, qty in (("auto", 0), ("manual", 42), ("manual_unedited", 0)):
+            orderpoint = self.env.ref(f"openupgrade_test_stock.orderpoint_{name}")
+            self.assertEqual(orderpoint.qty_to_order_manual, qty)
+
     def test_pull_moves(self):
         """
         Test that pull moves have been migrated correctly and new moves yield the
