@@ -15,10 +15,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.8
+          python-version: 3.11
       - uses: actions/checkout@v4
       - name: Configuration
-        run: pip install flake8==4.0.1
+        run: pip install flake8
       - name: Flake8 Script
         run: |
           flake8 odoo/openupgrade --max-line-length=120
