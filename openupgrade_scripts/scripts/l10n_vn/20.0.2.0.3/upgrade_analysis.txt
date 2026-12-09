@@ -2,6 +2,7 @@
 ---Fields in module 'l10n_vn'---
 l10n_vn      / res.partner.bank         / proxy_type (False)            : selection_keys removed: [uen]
 ---XML records in module 'l10n_vn'---
+NEW account.account.tag: l10n_vn.tax_tag_bh_net_ktgtt
 NEW account.report: l10n_vn.form_01_gtgt_report
 DEL account.report: l10n_vn.tax_report
 NEW account.report.column: l10n_vn.purchase_tax_report_invoice_date
@@ -11,6 +12,7 @@ NEW account.report.column: l10n_vn.purchase_tax_report_tax_id
 DEL account.report.column: l10n_vn.tax_report_amount_untaxed
 DEL account.report.column: l10n_vn.tax_report_balance
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_A_code_1
+NEW account.report.expression: l10n_vn.form_01_gtgt_report_B_amount_ob
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_B_applied_carryover
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_B_balance
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_B_code_2
@@ -26,6 +28,8 @@ NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_2_amount_untaxed
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_2_balance
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_2_code_1
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_2_code_2
+NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_3a_amount_untaxed
+NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_3a_code_1
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_a_amount_untaxed
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_a_code_1
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_b_amount_untaxed
@@ -42,6 +46,8 @@ NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_c_code_1
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_c_code_2
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_d_amount_untaxed
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_d_code_1
+NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_e_amount_untaxed
+NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_II_e_code_1
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_IV_1_balance
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_IV_1_code_2
 NEW account.report.expression: l10n_vn.form_01_gtgt_report_C_IV_2_balance
@@ -134,10 +140,12 @@ NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_III
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_1
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_2
+NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_3a
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_a
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_b
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_c
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_d
+NEW account.report.line: l10n_vn.form_01_gtgt_report_C_II_e
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_IV
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_IV_1
 NEW account.report.line: l10n_vn.form_01_gtgt_report_C_IV_2

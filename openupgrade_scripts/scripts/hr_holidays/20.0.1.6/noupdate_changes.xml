@@ -307,7 +307,6 @@
     <field name="time_off_selectable">False</field>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_non_taxable_political_service" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
     <field name="requires_allocation">False</field>
     <field name="time_off_selectable">False</field>
   </record>
@@ -316,12 +315,8 @@
     <field name="time_off_selectable">False</field>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_other_presence" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
     <field name="requires_allocation">False</field>
     <field name="time_off_selectable">False</field>
-  </record>
-  <record id="hr_work_entry.l10n_be_work_entry_type_other_training" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_overtime_no_onss" model="hr.work.entry.type">
     <field name="request_unit">hour</field>
@@ -345,7 +340,6 @@
     <field name="unit_of_measure">hour</field>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_paid_compensatory_rest" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
     <field name="requires_allocation" eval="True"/>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_parental_time_off" model="hr.work.entry.type">
@@ -435,9 +429,6 @@
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_recovery_additional" model="hr.work.entry.type">
     <field name="request_unit">hour</field>
-  </record>
-  <record id="hr_work_entry.l10n_be_work_entry_type_sectoral_compensatory_rest" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_small_unemployment" model="hr.work.entry.type">
     <field name="country_id" ref="base.be"/>
@@ -541,12 +532,6 @@
   <record id="hr_work_entry.l10n_be_work_entry_type_union_mission_unpaid" model="hr.work.entry.type">
     <field name="requires_allocation">False</field>
     <field name="time_off_selectable">False</field>
-  </record>
-  <record id="hr_work_entry.l10n_be_work_entry_type_unpaid_compensatory_rest" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
-  </record>
-  <record id="hr_work_entry.l10n_be_work_entry_type_unpaid_recovered_compensatory_rest" model="hr.work.entry.type">
-    <field name="count_days_as">calendar</field>
   </record>
   <record id="hr_work_entry.l10n_be_work_entry_type_unpredictable" model="hr.work.entry.type">
     <field name="allocation_validation_type">no_validation</field>
@@ -1530,6 +1515,21 @@
   </record>
   <record id="hr_work_entry.uae_work_entry_type_overtime_work_days_nighttime" model="hr.work.entry.type">
     <field name="requires_allocation" eval="False"/>
+  </record>
+  <record id="hr_work_entry.uae_work_entry_type_sick_leave" model="hr.work.entry.type">
+    <field name="request_unit">half_day</field>
+  </record>
+  <record id="hr_work_entry.uae_work_entry_type_sick_leave_50" model="hr.work.entry.type">
+    <field name="request_unit">half_day</field>
+    <field name="requires_allocation">False</field>
+    <field name="time_off_selectable">False</field>
+    <field name="unit_of_measure">day</field>
+  </record>
+  <record id="hr_work_entry.uae_work_entry_type_sick_leave_unpaid" model="hr.work.entry.type">
+    <field name="request_unit">half_day</field>
+    <field name="requires_allocation">False</field>
+    <field name="time_off_selectable">False</field>
+    <field name="unit_of_measure">day</field>
   </record>
   <record id="hr_work_entry.vn_work_entry_type_legal_leave" model="hr.work.entry.type">
     <field name="country_id" ref="base.vn"/>
