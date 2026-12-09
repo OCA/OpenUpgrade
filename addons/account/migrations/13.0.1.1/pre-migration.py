@@ -139,9 +139,11 @@ def create_account_move_new_columns(env):
             ('amount_residual_signed', 'numeric'),
             ('invoice_payment_state', 'character varying'),
             ('invoice_partner_display_name', 'character varying'),
+            ('invoice_partner_bank_id', 'int4'),
         ],
         'account_move_line': [
             ('tax_audit', 'character varying'),
+            ('move_name', 'character varying'),
         ]
     }
     for table, column_spec_list in data.items():
@@ -153,6 +155,14 @@ def create_account_move_new_columns(env):
                     table=table, column=column, column_type=column_type
                 ),
             )
+    # pre-create columns with defaults for avoiding costly UPDATE SQLs done by ORM
+    openupgrade.add_columns(
+        env,
+        [
+            ("", "sequence", "integer", 10, "account_move_line"),
+            ("", "discount", "float", 0.0, "account_move_line"),
+        ]
+    )
 
 
 def fill_account_move_line(env):
