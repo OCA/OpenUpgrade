@@ -169,6 +169,30 @@ def _handle_mail_template_multi_attachment(env):
         )
 
 
+def _fill_notification_type_inbox_group(env):
+    """Add the users who handle notifications in Odoo to the inbox group.
+
+    Since 17.0 ``res.users.notification_type`` is computed from the membership
+    to ``mail.group_mail_notification_type_inbox``, so the 16.0 column value is
+    lost on the next write on the groups of a user who is not in that group.
+    """
+    openupgrade.logged_query(
+        env.cr,
+        """
+        INSERT INTO res_groups_users_rel (gid, uid)
+        SELECT d.res_id, u.id
+        FROM res_users u
+        JOIN ir_model_data d
+          ON d.module = 'mail'
+         AND d.model = 'res.groups'
+         AND d.name = 'group_mail_notification_type_inbox'
+        WHERE u.notification_type = 'inbox'
+          AND NOT u.share
+        ON CONFLICT DO NOTHING
+        """,
+    )
+
+
 @openupgrade.migrate()
 def migrate(env, version):
     openupgrade.load_data(env, "mail", "17.0.1.15/noupdate_changes.xml")
@@ -183,3 +207,4 @@ def migrate(env, version):
     _fill_mail_message_outgoing(env)
     _mail_activity_plan_template(env)
     _handle_mail_template_multi_attachment(env)
+    _fill_notification_type_inbox_group(env)
