@@ -4,6 +4,37 @@
 from openupgradelib import openupgrade, openupgrade_160
 
 from odoo.tools import column_exists
+from odoo.tools.translate import _get_translation_upgrade_queries
+
+
+def update_view_arch_translations(env):
+    """Rebuild the translated XML from the legacy view terms."""
+    cr = env.cr
+    legacy_table = openupgrade.table_exists(cr, "ir_translation")
+    if not legacy_table and not openupgrade.table_exists(cr, "_ir_translation"):
+        return
+
+    # The Odoo converter reads _ir_translation. Expose the OpenUpgrade
+    # source under that name for this call, without modifying legacy rows.
+    if legacy_table:
+        cr.execute(
+            """
+            CREATE TEMP TABLE _ir_translation ON COMMIT DROP AS
+            SELECT type, name, state, res_id, lang, src, value
+            FROM ir_translation
+            WHERE type = 'model_terms' AND name = 'ir.ui.view,arch_db'
+                AND state = 'translated'
+            """
+        )
+    views = env["ir.ui.view"]
+    views.flush_model(["arch_db"])
+    field = views._fields["arch_db"]
+    queries, _cleanup_queries = _get_translation_upgrade_queries(cr, field)
+    for query in queries:
+        openupgrade.logged_query(cr, query)
+    if legacy_table:
+        cr.execute("DROP TABLE pg_temp._ir_translation")
+    views.invalidate_model(["arch_db"], flush=False)
 
 
 def update_ir_actions_translations(env):
@@ -40,3 +71,4 @@ def migrate(env, version):
         "FROM res_company c WHERE c.partner_id=p.id"
     )
     update_ir_actions_translations(env)
+    update_view_arch_translations(env)
