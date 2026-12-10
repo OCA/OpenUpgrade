@@ -1,5 +1,13 @@
 ---Models in module 'sale'---
 ---Fields in module 'sale'---
+# DONE: end-migration: (no entry in the analysis, the field is unchanged since
+#   the source version) copied product.template#default_invoice_policy of
+#   sale_invoice_policy into product.template#invoice_policy: that module makes
+#   invoice_policy a non stored field computed from it and its pre_init_hook
+#   leaves the stale column behind. An empty value there was invoiced on the
+#   delivered quantity, so it is made explicit as 'delivery' (the 16.0+ product
+#   compute would turn it into 'order' when it runs)
+
 sale         / product.packaging        / sales (boolean)               : NEW hasdefault
 # DONE: pre-migration: fast filled with True value
 
