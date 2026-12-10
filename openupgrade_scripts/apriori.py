@@ -34,6 +34,8 @@ renamed_modules = {
     "l10n_it_fatturapa_pec": "l10n_it_edi_pec",
     "l10n_it_sdi_channel": "l10n_it_edi_sdi",
     "l10n_it_vat_statement_communication": "l10n_it_vat_settlement_communication",
+    # OCA/multi-company
+    "company_dependent_flag": "web_field_company_dependent_flag",
     # OCA/product-attribute
     "product_packaging_type_vendor": "product_packaging_level_vendor",
     "product_supplierinfo_for_customer": "product_customerinfo",
