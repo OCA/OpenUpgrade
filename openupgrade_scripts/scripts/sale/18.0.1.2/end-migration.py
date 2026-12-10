@@ -44,20 +44,33 @@ def _setup_property_downpayment_account(env):
                 )
 
 
-def _recompute_invoice_policy(env):
-    """Apply the 18.0 rule for an empty invoicing policy (-> 'order').
+def _normalize_empty_invoice_policy(env):
+    """Give the empty invoicing policies the meaning they have in the source.
 
-    ``invoice_policy`` is a stored computed field, so the empty value of the
-    source database is kept; 18.0 computes any value other than 'order' as
-    "invoice on delivered quantities", which leaves a service that was invoiced
-    but never delivered as "to invoice" (a negative ``qty_to_invoice``), while
-    the core compute turns an empty policy into 'order'.
+    ``invoice_policy`` is a plain stored field in 14.0/15.0 (without
+    ``sale_invoice_policy``) and a stored computed one from 16.0 on, so an
+    empty value reaches the destination database in both cases. It is an
+    inconsistent value: ``qty_to_invoice`` uses the delivered quantity for
+    every policy other than ``'order'``, while
+    ``untaxed_amount_to_invoice`` uses the ordered quantity for anything but
+    ``'delivery'``; the 16.0+ product compute then turns it into ``'order'``
+    when it runs (on creation or on a ``type`` change). It is made explicit
+    as ``'delivery'``: the open lines keep invoicing the delivered quantity
+    and the amount follows the same quantity.
+
+    The value of the products whose policy lives elsewhere (the
+    ``sale_invoice_policy`` module: see the 15.0 hop script and the 16.0.3.0.0
+    pre-migration of the module) is expected to be in the column already.
     """
-    template_model = env["product.template"]
-    templates = template_model.search([("invoice_policy", "=", False)])
-    if templates:
-        env.add_to_compute(template_model._fields["invoice_policy"], templates)
-        templates._recompute_recordset(["invoice_policy"])
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE product_template
+        SET invoice_policy = 'delivery'
+        WHERE invoice_policy IS NULL
+        """,
+    )
+    env["product.template"].invalidate_model(["invoice_policy"])
 
 
 def _recompute_invoicing_values(env):
@@ -101,5 +114,5 @@ def _recompute_invoicing_values(env):
 @openupgrade.migrate()
 def migrate(env, version):
     _setup_property_downpayment_account(env)
-    _recompute_invoice_policy(env)
+    _normalize_empty_invoice_policy(env)
     _recompute_invoicing_values(env)
