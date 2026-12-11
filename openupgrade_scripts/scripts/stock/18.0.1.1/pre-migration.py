@@ -116,6 +116,17 @@ def fill_stock_move_location_dest_id(env):
     )
 
 
+def reset_orderpoint_qty_to_order_manual(env):
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE stock_warehouse_orderpoint
+        SET qty_to_order_manual = 0
+        WHERE qty_to_order_manual != 0
+            AND (trigger = 'auto' OR (create_uid = 1 AND write_uid = 1))""",
+    )
+
+
 def fill_stock_putaway_rule_sublocation(env):
     openupgrade.logged_query(
         env.cr,
@@ -136,6 +147,7 @@ def migrate(env, version=None):
         )
     openupgrade.copy_columns(env.cr, _columns_copy)
     openupgrade.rename_fields(env, _field_renames)
+    reset_orderpoint_qty_to_order_manual(env)
     openupgrade.rename_xmlids(env.cr, _xmlid_renames)
     openupgrade.add_columns(env, _new_columns)
     fill_product_template_is_storable(env)
