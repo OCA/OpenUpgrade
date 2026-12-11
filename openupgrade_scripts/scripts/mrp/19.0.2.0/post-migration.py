@@ -46,6 +46,37 @@ def mrp_production_group(env):
     )
 
 
+def mrp_production_group_hierarchy(env):
+    """Recover direct manufacturing dependencies from the legacy stock moves."""
+    env.cr.execute(
+        """
+        INSERT INTO mrp_production_group_rel (parent_group_id, child_group_id)
+        SELECT DISTINCT parent.production_group_id, child.production_group_id
+        FROM (
+            SELECT raw_material_production_id AS parent_id,
+                   created_production_id AS child_id
+            FROM stock_move
+            WHERE raw_material_production_id IS NOT NULL
+              AND created_production_id IS NOT NULL
+            UNION
+            SELECT dest.raw_material_production_id, orig.production_id
+            FROM stock_move_move_rel rel
+            JOIN stock_move orig ON orig.id = rel.move_orig_id
+            JOIN stock_move dest ON dest.id = rel.move_dest_id
+            WHERE orig.production_id IS NOT NULL
+              AND dest.raw_material_production_id IS NOT NULL
+        ) dependencies
+        JOIN mrp_production parent ON parent.id = dependencies.parent_id
+        JOIN mrp_production child ON child.id = dependencies.child_id
+        WHERE parent.company_id = child.company_id
+          AND parent.production_group_id IS NOT NULL
+          AND child.production_group_id IS NOT NULL
+          AND parent.production_group_id <> child.production_group_id
+        ON CONFLICT DO NOTHING
+        """
+    )
+
+
 def mrp_workorder_state(env):
     """
     Map mrp.workorder#state values
@@ -105,5 +136,6 @@ def migrate(env, version):
         "procurement_group_id",
     )
     mrp_production_group(env)
+    mrp_production_group_hierarchy(env)
     mrp_workorder_state(env)
     mrp_workcenter_capacity_product_uom_id(env)
