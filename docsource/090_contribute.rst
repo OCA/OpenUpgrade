@@ -113,7 +113,7 @@ If you are an Odoo consulting company, use the tools to help your
 customers migrate to a newer major release of Odoo and contribute
 the scripts that you developed in the process.
 
-If you are are using Odoo professionally within your organisation,
+If you are using Odoo professionally within your organisation,
 consider hiring a Odoo consulting company to migrate your configuration
 using the technology provided by this project, and insist that the
 resulting migration scripts be contributed back.
