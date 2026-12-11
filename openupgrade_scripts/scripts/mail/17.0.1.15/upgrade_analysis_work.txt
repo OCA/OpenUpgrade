@@ -206,7 +206,7 @@ mail         / res.partner              / channel_ids (many2many)       : table 
 mail         / res.partner              / message_main_attachment_id (many2one): DEL relation: ir.attachment
 mail         / res.partner              / starred_message_ids (many2many): NEW relation: mail.message
 mail         / res.users                / notification_type (selection) : now a function
-# NOTHING TO DO
+# DONE: post-migration: add users with notification_type = 'inbox' to the new group
 
 mail         / res.users                / res_users_settings_id (many2one): module is now 'base' ('mail')
 mail         / res.users                / res_users_settings_ids (one2many): module is now 'base' ('mail')
@@ -394,4 +394,4 @@ DEL ir.ui.view: mail.view_mail_alias_tree
 # NOTHING TO DO
 
 NEW res.groups: mail.group_mail_notification_type_inbox (noupdate)
-# NOTHING TO DO
+# DONE: post-migration: see res.users.notification_type
