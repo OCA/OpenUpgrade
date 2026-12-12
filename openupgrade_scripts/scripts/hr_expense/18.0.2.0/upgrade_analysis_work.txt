@@ -16,7 +16,7 @@ hr_expense   / res.company              / expense_outstanding_account_id (many2o
 # NOTHING TO DO: New feature for selecting a specific outstanding account as fallback. It's OK to not fill it.
 
 hr_expense   / res.company              / expense_product_id (many2one) : DEL relation: product.product
-# NOTHING TO DO: Now the expense producto for the uploaded files is selected from the generic or the first one found.
+# DONE: pre-migration: Preserve the previous default expense product by assigning it the EXP_GEN internal reference when no suitable active product with that reference exists.
 
 ---XML records in module 'hr_expense'---
 NEW ir.ui.view: hr_expense.hr_expense_kanban_view_minimal
