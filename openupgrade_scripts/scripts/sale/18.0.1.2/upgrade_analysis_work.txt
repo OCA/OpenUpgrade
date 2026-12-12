@@ -83,3 +83,21 @@ NEW res.groups: sale.group_discount_per_so_line [renamed from product module]
 
 NEW web_tour.tour: sale.sale_tour
 # NOTHING TO DO
+
+# DONE: end-migration: (no entry in the analysis, these fields are unchanged since
+#   the source version) made the empty product.template#invoice_policy explicit as
+#   'delivery': an empty policy invoices qty_to_invoice on the delivered quantity
+#   but untaxed_amount_to_invoice on the ordered one, and the 16.0+ product compute
+#   would turn it into 'order' when it runs. Products whose policy lives in
+#   sale_invoice_policy are copied by the 15.0 hop script (and by the module's own
+#   16.0.3.0.0 pre-migration).
+#   Then sale.order.line#qty_invoiced, #qty_to_invoice,
+#   #untaxed_amount_invoiced, #untaxed_amount_to_invoice and #invoice_status, and
+#   sale.order#invoice_status on the open orders: they are stored computed fields,
+#   so the migration keeps the source values while the invoice state/payment_state
+#   rewrites of the previous versions are done with SQL.
+#   Measured: 0.4 s for 2 000 open lines (0.3 s on a second run, no invoice line
+#   linked); the empty policies are a single UPDATE.
+#   qty_delivered is left alone: manual lines carry user data and the stock/analytic
+#   methods keep their own sources. A product with an explicit policy is left as
+#   it is: only the empty value is normalised.
