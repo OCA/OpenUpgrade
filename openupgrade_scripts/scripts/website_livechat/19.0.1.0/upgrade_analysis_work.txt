@@ -11,10 +11,12 @@ website_livechat / im_livechat.channel      / website_description (html)    : DE
 DEL ir.model.access: website_livechat.access_im_livechat_channel_public_employee
 DEL ir.model.access: website_livechat.access_im_livechat_channel_public_portal
 DEL ir.model.access: website_livechat.access_im_livechat_channel_public_public
-DEL ir.ui.view: website_livechat.channel_list_page
-DEL ir.ui.view: website_livechat.channel_page
 DEL ir.ui.view: website_livechat.im_livechat_channel_form_view
 # NOTHING TO DO
+
+DEL ir.ui.view: website_livechat.channel_list_page
+DEL ir.ui.view: website_livechat.channel_page
+# DONE: post-migration: removed website-specific copies of obsolete views
 
 DEL ir.rule: website_livechat.im_livechat_channel_rule_public (noupdate)
 # DONE: post-migration: deleted noupdate rule
