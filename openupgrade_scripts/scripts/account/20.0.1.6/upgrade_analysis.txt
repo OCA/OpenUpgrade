@@ -280,6 +280,7 @@ ir.model.constraint: account.constraint_account_journal_group_uniq_name (changed
 NEW ir.model.constraint: account.constraint_account_move_check_document_tax_mode_set
 ir.model.constraint: account.constraint_account_move_checked_idx (changed definition: is now 'INDEX (journal_id) WHERE (review_state IN ('todo', 'anomaly'))' ('INDEX (journal_id) WHERE (checked IS NOT TRUE)'))
 ir.model.constraint: account.constraint_account_move_duplicate_bills_idx (changed definition: is now 'INDEX (ref) WHERE (move_type IN ('in_invoice', 'in_refund', 'in_receipt'))' ('INDEX (ref) WHERE (move_type IN ('in_invoice', 'in_refund'))'))
+NEW ir.model.constraint: account.constraint_account_move_duplicate_invoices_idx
 NEW ir.model.constraint: account.constraint_account_report_column_expression_label_uniq
 DEL ir.model.constraint: account.constraint_account_group_check_length_prefix
 DEL ir.rule: account.account_group_comp_rule (noupdate)
