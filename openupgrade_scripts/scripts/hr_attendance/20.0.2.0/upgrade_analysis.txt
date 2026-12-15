@@ -87,6 +87,7 @@ NEW ir.actions.act_window: hr_attendance.hr_attendance_my_action
 DEL ir.actions.act_window: hr_attendance.hr_attendance_overtime_rule_action
 DEL ir.actions.act_window: hr_attendance.hr_attendance_overtime_ruleset_action
 NEW ir.actions.server: hr_attendance.action_attendance_refuse
+NEW ir.actions.server: hr_attendance.action_attendance_reset_to_draft
 NEW ir.actions.server: hr_attendance.action_attendance_validate
 NEW ir.cron: hr_attendance.hr_attendance_day_undertime_rules_cron
 NEW ir.cron: hr_attendance.hr_attendance_week_time_rules_cron
