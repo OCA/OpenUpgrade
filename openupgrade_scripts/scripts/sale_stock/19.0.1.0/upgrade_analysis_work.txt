@@ -4,6 +4,10 @@ sale_stock   / procurement.group        / sale_id (many2one)            : DEL re
 
 # DONE: see sale.order#stock_reference_ids
 
+sale_stock   / sale.order               / delivery_status (selection)   : selection_keys added: [cancel] (most likely nothing to do)
+
+# DONE: set to cancel for orders with all their pickings cancelled
+
 sale_stock   / sale.order               / procurement_group_id (many2one): DEL relation: procurement.group
 sale_stock   / sale.order               / stock_reference_ids (many2many): NEW relation: stock.reference
 
