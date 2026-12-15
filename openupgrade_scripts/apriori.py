@@ -60,6 +60,8 @@ merged_modules = {
     "crm_stage_multi_team": "crm",
     # OCA/stock-logistics-warehouse
     "stock_move_quantity_product_uom": "stock",
+    # OCA/web
+    "web_no_bubble": "web",
 }
 
 # only used here for upgrade_analysis
