@@ -35,3 +35,26 @@ class TestBaseMigration(TransactionCase):
         self.assertEqual(
             cron.with_context(lang="fr_FR").name, "Action de test OpenUpgrade"
         )
+
+    def test_partner_bank_unique_number(self):
+        """The same account for a partner in two companies is deduplicated."""
+        bank_accounts = (
+            self.env["res.partner.bank"]
+            .with_context(active_test=False)
+            .search([("partner_id.name", "=", "OpenUpgrade Test Partner")])
+        )
+        self.assertEqual(len(bank_accounts), 1)
+        # the active account is kept and takes over the xmlid of the removed one
+        self.assertTrue(bank_accounts.active)
+        self.assertEqual(
+            self.env.ref("__openupgrade_test__.openupgrade_test_bank_account"),
+            bank_accounts,
+        )
+        # company_id is the partner company in v16, and this partner has none
+        self.assertFalse(bank_accounts.company_id)
+        # the accounts of two partners of a company keep their shared number
+        shared = self.env["res.partner.bank"].search(
+            [("sanitized_acc_number", "=", "OPENUPGRADESHAREDACCOUNT")]
+        )
+        self.assertEqual(len(shared), 2)
+        self.assertEqual(shared.company_id, self.env.ref("base.main_company"))

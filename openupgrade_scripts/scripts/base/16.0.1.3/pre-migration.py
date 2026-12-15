@@ -3,9 +3,9 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import logging
 
-from openupgradelib import openupgrade
+from openupgradelib import openupgrade, openupgrade_merge_records
 
-from odoo import tools
+from odoo import SUPERUSER_ID, api, tools
 
 from odoo.addons.openupgrade_scripts.apriori import merged_modules, renamed_modules
 
@@ -144,6 +144,58 @@ def update_translatable_fields(cr):
         )
 
 
+def deduplicate_res_partner_bank(cr):
+    """Keep one bank account per partner and sanitized account number.
+
+    The unique constraint of res.partner.bank becomes
+    ``unique(sanitized_acc_number, partner_id)``, so the same account number of
+    the same partner in several companies is no longer allowed.
+    """
+    if not openupgrade.column_exists(cr, "res_partner_bank", "sanitized_acc_number"):
+        return
+    cr.execute(
+        """
+        SELECT p.name, b.sanitized_acc_number,
+               array_agg(b.id ORDER BY b.active DESC NULLS LAST, b.id) AS ids
+        FROM res_partner_bank b
+        JOIN res_partner p ON p.id = b.partner_id
+        WHERE b.sanitized_acc_number IS NOT NULL
+        GROUP BY b.partner_id, p.name, b.sanitized_acc_number
+        HAVING count(*) > 1
+        """,
+    )
+    # base is not loaded yet: with method="sql", merge_records only needs the
+    # cursor and reads the models from the database
+    env = api.Environment(cr, SUPERUSER_ID, {})
+    for partner_name, sanitized_acc_number, ids in cr.fetchall():
+        keep_id, duplicate_ids = ids[0], ids[1:]
+        # merge_records drops the ir_model_data rows of the duplicates instead
+        # of moving their xmlids to the kept record
+        openupgrade.logged_query(
+            cr,
+            "UPDATE ir_model_data SET res_id = %s "
+            "WHERE model = 'res.partner.bank' AND res_id = ANY(%s)",
+            (keep_id, duplicate_ids),
+        )
+        openupgrade_merge_records.merge_records(
+            env,
+            "res.partner.bank",
+            duplicate_ids,
+            keep_id,
+            method="sql",
+            delete=True,
+            model_table="res_partner_bank",
+        )
+        _logger.warning(
+            "Merged %s duplicate bank account(s) of partner %s into bank "
+            "account %s (number ending in %s)",
+            len(duplicate_ids),
+            partner_name,
+            keep_id,
+            sanitized_acc_number[-4:],
+        )
+
+
 @openupgrade.migrate(use_env=False)
 def migrate(cr, version):
     """
@@ -166,6 +218,7 @@ def migrate(cr, version):
         cr, merged_modules.items(), merge_modules=True, environment_namespec=True
     )
     openupgrade.clean_transient_models(cr)
+    deduplicate_res_partner_bank(cr)
     # restricting inherited views to groups isn't allowed anymore
     cr.execute(
         "DELETE FROM ir_ui_view_group_rel r "
