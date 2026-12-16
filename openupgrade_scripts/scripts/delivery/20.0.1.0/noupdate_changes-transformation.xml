@@ -1,0 +1,7 @@
+<odoo>
+    <!-- the post-migration of payment sets is_live and active from the v19 state;
+         is_published keeps its v19 value; payment_method_ids is a one2many in v20 -->
+    <xpath expr="//record[@id='payment_provider_cod']/field[@name='is_published']" position="replace" />
+    <xpath expr="//record[@id='payment_provider_cod']/field[@name='payment_method_ids']" position="replace" />
+    <xpath expr="//record[@id='payment_provider_cod']/field[@name='is_live']" position="replace" />
+</odoo>
