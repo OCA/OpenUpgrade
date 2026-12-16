@@ -1,0 +1,26 @@
+<odoo>
+    <!-- payment_method_ids is a one2many in v20: writing None would delete the
+         payment methods the post-migration split per provider -->
+    <record id="payment_provider_adyen" position="replace" />
+    <record id="payment_provider_aps" position="replace" />
+    <record id="payment_provider_asiapay" position="replace" />
+    <record id="payment_provider_authorize" position="replace" />
+    <record id="payment_provider_buckaroo" position="replace" />
+    <record id="payment_provider_dpo" position="replace" />
+    <record id="payment_provider_ecpay" position="replace" />
+    <record id="payment_provider_flutterwave" position="replace" />
+    <record id="payment_provider_iyzico" position="replace" />
+    <record id="payment_provider_mercado_pago" position="replace" />
+    <record id="payment_provider_mollie" position="replace" />
+    <record id="payment_provider_nuvei" position="replace" />
+    <record id="payment_provider_paymob" position="replace" />
+    <record id="payment_provider_paypal" position="replace" />
+    <record id="payment_provider_payu" position="replace" />
+    <record id="payment_provider_razorpay" position="replace" />
+    <record id="payment_provider_redsys" position="replace" />
+    <xpath expr="//record[@id='payment_provider_sepa_direct_debit']/field[@name='payment_method_ids']" position="replace" />
+    <record id="payment_provider_stripe" position="replace" />
+    <record id="payment_provider_toss_payments" position="replace" />
+    <record id="payment_provider_worldline" position="replace" />
+    <record id="payment_provider_xendit" position="replace" />
+</odoo>
