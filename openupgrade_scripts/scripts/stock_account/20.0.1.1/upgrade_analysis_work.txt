@@ -1,0 +1,113 @@
+---Models in module 'stock_account'---
+obsolete model stock_account.stock.valuation.report (renamed to account.stock.valuation.report in module account) [abstract]
+# DONE: renamed in the pre-migration of account (loads first)
+
+---Fields in module 'stock_account'---
+stock_account / account.account          / account_stock_expense_id (many2one): module is now 'account' ('stock_account')
+stock_account / account.account          / account_stock_variation_id (many2one): module is now 'account' ('stock_account')
+# NOTHING TO DO: same column, now defined by account
+
+stock_account / account.move             / closing_datetime (datetime)   : NEW
+# DONE: post-migration: set on the v19 closing entries (system parameter
+# '<company>.stock_valuation_closing_ids'), with inventory_closing of account; the instant
+# as v19 computed it (posting time on the entry date, else end of the day)
+
+stock_account / account.move             / product_value_id (one2many)   : NEW relation: product.value
+# NOTHING TO DO: inverse of product.value#account_move_id (new feature)
+
+stock_account / account.move.line        / cogs_origin_id (many2one)     : module is now 'account' ('stock_account')
+# NOTHING TO DO: same column
+
+stock_account / account.move.line        / stock_move_id (many2one)      : NEW relation: stock.move
+# DONE: post-migration: lines of v19 valuation entries (stock.move#account_move_id) linked
+# to the move of their product where the entry has one move of it, else by amount where
+# each move matches one debit and one credit line of its value; v20 corrects an entry by
+# the balance of these lines, without them a revaluation books the full value again.
+# Moves of equal value, or whose value changed after the entry, stay unlinked and their
+# entries are logged
+
+stock_account / product.category         / account_stock_variation_id (many2one): module is now 'account' ('stock_account')
+stock_account / product.category         / property_cost_method (False)  : NEW selection_keys: ['average', 'fifo', 'standard'], mode: modify
+stock_account / product.category         / property_cost_method (selection): module is now 'account' ('stock_account')
+stock_account / product.category         / property_price_difference_account_id (many2one): module is now 'account' ('stock_account')
+stock_account / product.category         / property_stock_journal (many2one): module is now 'account' ('stock_account')
+stock_account / product.category         / property_stock_valuation_account_id (many2one): module is now 'account' ('stock_account')
+stock_account / product.category         / property_valuation (selection): module is now 'account' ('stock_account')
+# NOTHING TO DO: same columns (property_cost_method: selection now also in account)
+
+stock_account / product.product          / cost_method (selection)       : module is now 'account' ('stock_account')
+stock_account / product.product          / valuation (selection)         : module is now 'account' ('stock_account')
+# NOTHING TO DO: not stored
+
+stock_account / product.template         / cost_method (False)           : NEW selection_keys: ['average', 'fifo', 'standard'], mode: modify
+stock_account / product.template         / cost_method (selection)       : module is now 'account' ('stock_account')
+# NOTHING TO DO: not stored
+
+stock_account / product.template         / property_price_difference_account_id (many2one): DEL relation: account.account
+# NOTHING TO DO: unused in v19 (marked for removal in the source), the account is read from
+# the product category
+
+stock_account / product.template         / valuation (selection)         : module is now 'account' ('stock_account')
+# NOTHING TO DO: not stored
+
+stock_account / product.value            / account_move_id (many2one)    : NEW relation: account.move
+# NOTHING TO DO: new feature, v19 had no entry per value change
+
+stock_account / product.value            / new_cost (float)              : NEW
+stock_account / product.value            / new_value (float)             : NEW hasdefault: default
+stock_account / product.value            / old_cost (float)              : NEW
+stock_account / product.value            / old_value (float)             : NEW hasdefault: default
+stock_account / product.value            / quantity (float)              : NEW
+# DONE: post-migration: a cost change gets new cost = value and old cost = the cost
+# before (same product, lot and company); its stock quantity and values are not
+# recomputed. A move value change gets the product of the move (empty in v19),
+# new value = value, old value = the value before (same move), unit costs per unit of the
+# move as in v20, and the move quantity in the unit of the product (v20 stores the
+# quantity still in stock, unknown for past changes). end-migration: the value before the
+# first change of an incoming move is its computed value (without manual changes), else 0
+
+stock_account / res.company              / account_stock_journal_id (many2one): module is now 'account' ('stock_account')
+stock_account / res.company              / account_stock_valuation_id (many2one): module is now 'account' ('stock_account')
+stock_account / res.company              / cost_method (False)           : NEW selection_keys: ['average', 'fifo', 'standard'], mode: modify
+stock_account / res.company              / cost_method (selection)       : module is now 'account' ('stock_account')
+stock_account / res.company              / inventory_period (selection)  : module is now 'account' ('stock_account')
+stock_account / res.company              / inventory_valuation (selection): module is now 'account' ('stock_account')
+# NOTHING TO DO: same columns
+
+stock_account / stock.move               / invoice_line_ids (one2many)   : NEW relation: account.move.line
+stock_account / stock.move               / product_value_ids (one2many)  : NEW relation: product.value
+# NOTHING TO DO: inverse fields (invoice_line_ids filled by account.move.line#stock_move_id)
+
+---XML records in module 'stock_account'---
+NEW ir.access: stock_account.access_product_value_account_manager
+NEW ir.access: stock_account.access_product_value_stock_manager
+ir.access: stock_account.product_value_rule (noupdate switched, previous model was ir.rule)
+ir.access: stock_account.stock_avco_report_rule (noupdate switched, previous model was ir.rule)
+# NOTHING TO DO: ACLs and rules are converted by base
+
+NEW ir.actions.act_window: stock_account.product_value_list_action
+DEL ir.actions.client: stock_account.action_report_stock_valuation [renamed to account module]
+DEL ir.cron: stock_account.ir_cron_post_stock_valuation [renamed to account module] (noupdate)
+# DONE: renamed in the pre-migration of account
+
+NEW ir.filters: stock_account.filter_stock_move_aging_report
+NEW ir.filters: stock_account.filter_stock_move_intercompany_deliveries
+# NOTHING TO DO: new data
+
+DEL ir.model.access: stock_account.access_stock_product_value
+# NOTHING TO DO: handled by base
+
+NEW ir.ui.menu: stock_account.valuation_adjustments_menu
+NEW ir.ui.view: stock_account.product_template_form_view_stock_account
+NEW ir.ui.view: stock_account.product_value_list_view
+NEW ir.ui.view: stock_account.product_value_search_view
+NEW ir.ui.view: stock_account.stock_move_view_pivot
+NEW ir.ui.view: stock_account.view_move_form
+DEL ir.ui.view: stock_account.product_product_view_list_at_date
+DEL ir.ui.view: stock_account.view_account_form
+DEL ir.ui.view: stock_account.view_category_property_form
+DEL ir.ui.view: stock_account.view_category_property_form_stock
+DEL ir.ui.view: stock_account.view_picking_form
+DEL ir.ui.view: stock_account.view_stock_return_picking_form_inherit_stock_account
+DEL ir.ui.view: stock_account.view_template_property_form_stock_account
+# NOTHING TO DO: new views; obsolete views are removed by Odoo
