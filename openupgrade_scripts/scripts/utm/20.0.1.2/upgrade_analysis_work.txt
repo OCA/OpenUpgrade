@@ -1,0 +1,31 @@
+---Models in module 'utm'---
+obsolete model utm.source.mixin [abstract]
+# DONE: mass_mailing end-migration: documents of the own source of a v19 mailing get the mailing as utm_reference, which v20 uses instead
+
+---Fields in module 'utm'---
+---XML records in module 'utm'---
+NEW utm.medium: utm.utm_medium_messaging (noupdate)
+NEW utm.medium: utm.utm_medium_social_media (noupdate)
+# NOTHING TO DO: new records are created by the module update
+
+DEL utm.medium: utm.utm_medium_banner (noupdate)
+DEL utm.medium: utm.utm_medium_facebook (noupdate)
+DEL utm.medium: utm.utm_medium_google_adwords (noupdate)
+DEL utm.medium: utm.utm_medium_linkedin (noupdate)
+DEL utm.medium: utm.utm_medium_television (noupdate)
+DEL utm.medium: utm.utm_medium_twitter (noupdate)
+# DONE: post-migration: deleted unless a record uses them (deletion would empty the medium of leads, orders, mailings, ...)
+
+NEW utm.source: utm.utm_source_google (noupdate)
+NEW utm.source: utm.utm_source_instagram (noupdate)
+# NOTHING TO DO: new records are created by the module update
+
+NEW utm.source: utm.utm_source_livechat [renamed from crm_livechat module] (noupdate)
+# DONE: pre-migration: xmlid renamed from crm_livechat
+
+NEW utm.source: utm.utm_source_survey (noupdate)
+NEW utm.source: utm.utm_source_youtube (noupdate)
+# NOTHING TO DO: new records are created by the module update
+
+DEL utm.source: utm.utm_source_search_engine (noupdate)
+# DONE: post-migration: deleted unless a record uses it
