@@ -1,0 +1,11 @@
+---Models in module 'contacts'---
+---Fields in module 'contacts'---
+---XML records in module 'contacts'---
+NEW ir.ui.menu: contacts.menu_res_city [renamed from base_address_extended module]
+# NOTHING TO DO: created by the update, the update of base_address_extended removes its menu
+
+DEL ir.ui.menu: contacts.menu_action_res_bank_form
+DEL ir.ui.menu: contacts.menu_config_bank_accounts
+NEW ir.ui.view: contacts.res_partner_view_hierarchy
+# NOTHING TO DO
+# DONE: post-migration: remove base.group_user, which the v19 data put on the main menu and the v20 data doesn't
