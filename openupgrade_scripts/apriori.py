@@ -28,6 +28,8 @@ renamed_modules = {
     "sale_commission_product_criteria_semaphore": "sale_commission_oca_product_criteria_semaphore",  # noqa: E501
     # OCA/edi
     "pdf_helper": "pdf_xml_attachment",
+    # OCA/l10n-france
+    "account_banking_fr_lcr": "account_payment_fr_lcr",
     # OCA/l10n-italy
     "account_vat_period_end_statement": "l10n_it_account_vat_period_end_settlement",
     "currency_rate_update_boi": "l10n_it_currency_rate_update_boi",
