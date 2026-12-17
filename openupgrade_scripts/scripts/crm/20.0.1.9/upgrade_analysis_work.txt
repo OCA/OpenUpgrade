@@ -1,0 +1,72 @@
+---Models in module 'crm'---
+obsolete model crm.lead2opportunity.partner (merged to crm.lead2opportunity.partner.mass) [transient]
+# NOTHING TO DO
+
+---Fields in module 'crm'---
+crm          / crm.lead                 / commercial_partner_id (many2one): DEL relation: res.partner, stored: False
+# NOTHING TO DO
+
+crm          / crm.lead                 / duration_tracking (json)      : is now stored
+# DONE: pre-migration: filled from the tracking history (minutes per stage, date of the last change) instead of starting at the migration
+
+crm          / crm.lead                 / email_cc (char)               : DEL
+# NOTHING TO DO: mail.thread.cc is gone in v20, the column is kept; the cc of incoming mails stays on the messages (incoming_email_cc)
+
+crm          / crm.lead                 / utm_reference (reference)     : NEW
+# DONE: mass_mailing end-migration: documents of the own source of a v19 mailing refer to the mailing
+
+crm          / crm.lead                 / website_message_ids (one2many): DEL relation: mail.message
+# NOTHING TO DO
+
+crm          / crm.stage                / color (integer)               : DEL
+# NOTHING TO DO: display only
+
+crm          / crm.team.member          / assignment_optout (boolean)   : DEL
+# DONE: pre-migration: assignment_max set to 0 (opt-out in v20), old capacity kept in a legacy column
+
+crm          / crm.team.member          / assignment_rules (selection)  : NEW selection_keys: ['limited', 'opt-out', 'unlimited'], hasdefault: compute, stored: False
+# DONE: see above, computed from assignment_max
+
+---XML records in module 'crm'---
+NEW ir.access: crm.calendar_event_rule_employee
+NEW ir.access: crm.calendar_event_rule_employee_1
+ir.access: crm.crm_activity_report_rule_all_activities (noupdate switched, previous model was ir.rule)
+ir.access: crm.crm_activity_report_rule_multi_company (noupdate switched, previous model was ir.rule)
+ir.access: crm.crm_activity_report_rule_personal_activities (noupdate switched, previous model was ir.rule)
+ir.access: crm.crm_lead_company_rule (noupdate switched, previous model was ir.rule)
+ir.access: crm.crm_rule_all_lead (noupdate switched, previous model was ir.rule)
+NEW ir.access: crm.crm_rule_all_lead_1
+ir.access: crm.crm_rule_personal_lead (noupdate switched, previous model was ir.rule)
+ir.access: crm.mail_plan_rule_group_sale_manager_lead (noupdate switched, previous model was ir.rule)
+ir.access: crm.mail_plan_templates_rule_group_sale_manager_lead (noupdate switched, previous model was ir.rule)
+NEW ir.access: crm.res_partner_rule_edit_all
+NEW ir.access: crm.res_partner_rule_user
+# NOTHING TO DO: handled by base (ir.model.access/ir.rule to ir.access)
+
+DEL ir.actions.act_window: crm.action_crm_lead2opportunity_partner
+DEL ir.actions.act_window.view: crm.crm_lead_all_leads_view_calendar
+DEL ir.actions.server: crm.action_opportunity_forecast
+DEL ir.actions.server: crm.action_your_pipeline
+# NOTHING TO DO
+
+DEL ir.model.access: crm.access_calendar_event
+DEL ir.model.access: crm.access_calendar_event_manager
+DEL ir.model.access: crm.access_calendar_event_type_sale_salesman
+DEL ir.model.access: crm.access_crm_activity_report_salesman
+DEL ir.model.access: crm.access_crm_activity_report_user
+DEL ir.model.access: crm.access_crm_lead
+DEL ir.model.access: crm.access_crm_lead2opportunity_partner
+DEL ir.model.access: crm.access_crm_lead_manager
+DEL ir.model.access: crm.access_crm_lost_reason_salesman
+DEL ir.model.access: crm.access_res_partner_category_manager
+DEL ir.model.access: crm.access_res_partner_manager
+# NOTHING TO DO: handled by base (ir.model.access/ir.rule to ir.access)
+
+NEW ir.ui.view: crm.crm_lead_creation_message
+NEW ir.ui.view: crm.crm_lead_view_list_simplified
+NEW ir.ui.view: crm.crm_module_access_request_template
+DEL ir.ui.view: crm.view_crm_lead2opportunity_partner
+# NOTHING TO DO
+
+# Not in the analysis: loading a menuitem only links its groups
+# DONE: post-migration: remove base.group_no_one from menu_crm_lead_stage_act, which the v19 data put there and the v20 data doesn't
