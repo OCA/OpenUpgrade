@@ -28,3 +28,15 @@ class TestAuthOauthMigration(TransactionCase):
         Test that existing providers get the default icon
         """
         self.assertEqual(self._provider("OU20 default provider").icon, "login")
+
+    def test_font_awesome_icon(self):
+        """
+        Test that another Font Awesome icon becomes the icon of the provider with
+        Odoo's mapping, and that a class without known icon stays
+        """
+        provider = self._provider("OU20 github provider")
+        self.assertEqual(provider.css_class, "oi oi-fw")
+        self.assertEqual(provider.icon, "oi_github")
+        provider = self._provider("OU20 unknown provider")
+        self.assertEqual(provider.css_class, "fa fa-ou20-unknown")
+        self.assertEqual(provider.icon, "login")
