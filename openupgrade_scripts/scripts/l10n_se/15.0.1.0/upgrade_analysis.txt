@@ -1,5 +1,11 @@
 ---Models in module 'l10n_se'---
 ---Fields in module 'l10n_se'---
+l10n_se      / account.journal          / invoice_reference_model (False): previously in module l10n_se_ocr
+l10n_se      / account.journal          / l10n_se_invoice_ocr_length (integer): previously in module l10n_se_ocr
+l10n_se      / res.partner              / l10n_se_check_vendor_ocr (boolean): previously in module l10n_se_ocr
+l10n_se      / res.partner              / l10n_se_default_vendor_payment_ref (char): previously in module l10n_se_ocr
+l10n_se      / res.users                / l10n_se_check_vendor_ocr (boolean): previously in module l10n_se_ocr
+l10n_se      / res.users                / l10n_se_default_vendor_payment_ref (char): previously in module l10n_se_ocr
 ---XML records in module 'l10n_se'---
 NEW account.account.tag: l10n_se.account_tag_0
 NEW account.account.tag: l10n_se.account_tag_1
@@ -922,37 +928,6 @@ NEW account.account.template: l10n_se.a8980
 DEL account.account.template: l10n_se.a7520
 NEW account.chart.template: l10n_se.l10nse_chart_template_K2
 NEW account.chart.template: l10n_se.l10nse_chart_template_K3
-account.tax.template: l10n_se.purchase_construction_services_tax_12_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_construction_services_tax_25_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_construction_services_tax_6_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_goods_tax_12_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_goods_tax_12_NEC (noupdate switched)
-account.tax.template: l10n_se.purchase_goods_tax_25_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_goods_tax_25_NEC (noupdate switched)
-account.tax.template: l10n_se.purchase_goods_tax_6_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_goods_tax_6_NEC (noupdate switched)
-account.tax.template: l10n_se.purchase_services_tax_12_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_services_tax_12_NEC (noupdate switched)
-account.tax.template: l10n_se.purchase_services_tax_25_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_services_tax_25_NEC (noupdate switched)
-account.tax.template: l10n_se.purchase_services_tax_6_EC (noupdate switched)
-account.tax.template: l10n_se.purchase_services_tax_6_NEC (noupdate switched)
-account.tax.template: l10n_se.purchase_tax_12_goods (noupdate switched)
-account.tax.template: l10n_se.purchase_tax_12_services (noupdate switched)
-account.tax.template: l10n_se.purchase_tax_25_goods (noupdate switched)
-account.tax.template: l10n_se.purchase_tax_25_services (noupdate switched)
-account.tax.template: l10n_se.purchase_tax_6_goods (noupdate switched)
-account.tax.template: l10n_se.purchase_tax_6_services (noupdate switched)
-account.tax.template: l10n_se.sale_tax_12_goods (noupdate switched)
-account.tax.template: l10n_se.sale_tax_12_services (noupdate switched)
-account.tax.template: l10n_se.sale_tax_25_goods (noupdate switched)
-account.tax.template: l10n_se.sale_tax_25_services (noupdate switched)
-account.tax.template: l10n_se.sale_tax_6_goods (noupdate switched)
-account.tax.template: l10n_se.sale_tax_6_services (noupdate switched)
-account.tax.template: l10n_se.sale_tax_goods_EC (noupdate switched)
-account.tax.template: l10n_se.sale_tax_goods_NEC (noupdate switched)
-account.tax.template: l10n_se.sale_tax_services_EC (noupdate switched)
-account.tax.template: l10n_se.sale_tax_services_NEC (noupdate switched)
 NEW account.tax.template: l10n_se.triangular_tax_0_goods
 NEW account.tax.template: l10n_se.triangular_tax_12_goods
 NEW account.tax.template: l10n_se.triangular_tax_25_goods
@@ -960,5 +935,3 @@ NEW account.tax.template: l10n_se.triangular_tax_6_goods
 NEW ir.ui.menu: l10n_se.account_reports_se_statements_menu
 NEW ir.ui.view: l10n_se.res_partner_ocr_form
 NEW ir.ui.view: l10n_se.view_account_journal_se_ocr_form
-DEL ir.ui.view: l10n_se_ocr.res_partner_ocr_form
-DEL ir.ui.view: l10n_se_ocr.view_account_journal_se_ocr_form
