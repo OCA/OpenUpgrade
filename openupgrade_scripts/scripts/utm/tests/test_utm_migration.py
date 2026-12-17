@@ -26,6 +26,27 @@ class TestUtmMigration(TransactionCase):
             self.skipTest("crm_livechat was not installed")
         self.assertEqual(self.env.ref("utm.utm_source_livechat").id, source_id)
 
+    def test_existing_names(self):
+        """
+        Test that existing sources and media with the names of new v20 records
+        become these records, without copies "<name> [2]"
+        """
+        for xml_id, model, name in (
+            ("utm.utm_source_google", "utm.source", "Google"),
+            ("utm.utm_source_instagram", "utm.source", "Instagram"),
+            ("utm.utm_medium_social_media", "utm.medium", "Social Media"),
+        ):
+            record_id = (
+                self.env["ir.config_parameter"]
+                .sudo()
+                .get_int(f"openupgrade_test_utm.{name.lower().replace(' ', '_')}_id")
+            )
+            self.assertTrue(record_id, "test data missing")
+            self.assertEqual(self.env.ref(xml_id).id, record_id)
+            self.assertFalse(
+                self.env[model].search_count([("name", "=like", f"{name} [%")])
+            )
+
     def test_noupdate_changes(self):
         """
         Test that the noupdate changes are loaded

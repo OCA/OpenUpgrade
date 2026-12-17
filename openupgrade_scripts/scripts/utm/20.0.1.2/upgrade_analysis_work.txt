@@ -6,7 +6,7 @@ obsolete model utm.source.mixin [abstract]
 ---XML records in module 'utm'---
 NEW utm.medium: utm.utm_medium_messaging (noupdate)
 NEW utm.medium: utm.utm_medium_social_media (noupdate)
-# NOTHING TO DO: new records are created by the module update
+# DONE: pre-migration: an existing medium with the same name gets the XML-ID (names are unique, the update would create a copy "<name> [2]"), else created by the module update
 
 DEL utm.medium: utm.utm_medium_banner (noupdate)
 DEL utm.medium: utm.utm_medium_facebook (noupdate)
@@ -18,14 +18,14 @@ DEL utm.medium: utm.utm_medium_twitter (noupdate)
 
 NEW utm.source: utm.utm_source_google (noupdate)
 NEW utm.source: utm.utm_source_instagram (noupdate)
-# NOTHING TO DO: new records are created by the module update
+# DONE: pre-migration: an existing source with the same name gets the XML-ID, else created by the module update
 
 NEW utm.source: utm.utm_source_livechat [renamed from crm_livechat module] (noupdate)
-# DONE: pre-migration: xmlid renamed from crm_livechat
+# DONE: pre-migration: xmlid renamed from crm_livechat; without crm_livechat, an existing source with the same name gets the XML-ID
 
 NEW utm.source: utm.utm_source_survey (noupdate)
 NEW utm.source: utm.utm_source_youtube (noupdate)
-# NOTHING TO DO: new records are created by the module update
+# DONE: pre-migration: an existing source with the same name gets the XML-ID, else created by the module update
 
 DEL utm.source: utm.utm_source_search_engine (noupdate)
 # DONE: post-migration: deleted unless a record uses it

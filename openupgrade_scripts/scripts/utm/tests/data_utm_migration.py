@@ -15,4 +15,16 @@ if livechat_source:
     env["ir.config_parameter"].set_param(
         "openupgrade_test_utm.livechat_source_id", livechat_source.id
     )
+# sources and a medium with the names of new v20 records
+for model, name in (
+    ("utm.source", "Google"),
+    ("utm.source", "Instagram"),
+    ("utm.medium", "Social Media"),
+):
+    record = env[model].search([("name", "=", name)], limit=1) or env[model].create(
+        {"name": name}
+    )
+    env["ir.config_parameter"].set_param(
+        f"openupgrade_test_utm.{name.lower().replace(' ', '_')}_id", record.id
+    )
 env.cr.commit()
