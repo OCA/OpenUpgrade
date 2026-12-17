@@ -34,12 +34,16 @@ lead.stage_id = stages[1]
 env.cr.commit()
 # the lead was created three days ago and changed its stage one day ago
 env.cr.execute(
-    "UPDATE crm_lead SET create_date=now() - interval '3 days' WHERE id=%s",
+    """
+    UPDATE crm_lead SET create_date=now() AT TIME ZONE 'UTC' - interval '3 days'
+    WHERE id=%s
+    """,
     (lead.id,),
 )
 env.cr.execute(
     """
-    UPDATE mail_tracking_value SET create_date=now() - interval '1 day'
+    UPDATE mail_tracking_value
+    SET create_date=now() AT TIME ZONE 'UTC' - interval '1 day'
     WHERE mail_message_id IN (
         SELECT id FROM mail_message WHERE model='crm.lead' AND res_id=%s
     )
