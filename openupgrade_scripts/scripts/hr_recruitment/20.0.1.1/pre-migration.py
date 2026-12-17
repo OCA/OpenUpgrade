@@ -51,8 +51,29 @@ def hr_applicant_recruiter_id(env):
         )
 
 
+def hr_recruitment_degree_diploma(env):
+    """
+    v20 adds the degree 'Diploma' (addons/hr_recruitment/data/
+    hr_recruitment_data.xml:10-14 @20.0); degree names are unique
+    (addons/hr_recruitment/models/hr_recruitment_degree.py:14-17 @20.0), so a
+    database with such a degree fails on the update. Give the existing degree the
+    XML-ID of the new one
+    """
+    openupgrade.logged_query(
+        env.cr,
+        """
+        INSERT INTO ir_model_data (module, name, model, res_id, noupdate)
+        SELECT 'hr_recruitment', 'degree_diploma', 'hr.recruitment.degree', id, TRUE
+        FROM hr_recruitment_degree WHERE name->>'en_US' = 'Diploma'
+        ORDER BY id LIMIT 1
+        ON CONFLICT DO NOTHING
+        """,
+    )
+
+
 @openupgrade.migrate()
 def migrate(env, version):
     openupgrade.add_columns(env, _added_columns)
     hr_applicant_recruiter_id(env)
     fill_duration_tracking(env, "hr.applicant", "hr_applicant")
+    hr_recruitment_degree_diploma(env)

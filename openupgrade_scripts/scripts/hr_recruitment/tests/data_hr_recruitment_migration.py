@@ -66,21 +66,45 @@ tracked = env["hr.applicant"].create(
         "stage_id": stages[0].id,
     }
 )
+# a degree with the name of a degree v20 adds
+diploma = env["hr.recruitment.degree"].search([("name", "=", "Diploma")], limit=1)
+if not diploma:
+    diploma = env["hr.recruitment.degree"].create({"name": "Diploma"})
+env["ir.config_parameter"].set_param(
+    "openupgrade_test_hr_recruitment.diploma_id", diploma.id
+)
 env.cr.commit()
 tracked.stage_id = stages[1]
 env.cr.commit()
 # the applicant was created three days ago and changed its stage one day ago
 env.cr.execute(
-    "UPDATE hr_applicant SET create_date=now() - interval '3 days' WHERE id=%s",
+    """
+    UPDATE hr_applicant SET create_date=now() AT TIME ZONE 'UTC' - interval '3 days'
+    WHERE id=%s
+    """,
     (tracked.id,),
 )
 env.cr.execute(
     """
-    UPDATE mail_tracking_value SET create_date=now() - interval '1 day'
+    UPDATE mail_tracking_value
+    SET create_date=now() AT TIME ZONE 'UTC' - interval '1 day'
     WHERE mail_message_id IN (
         SELECT id FROM mail_message WHERE model='hr.applicant' AND res_id=%s
     )
     """,
     (tracked.id,),
 )
+env.cr.commit()
+# translations of texts that v20 changes, written directly as the language doesn't
+# need to be installed
+for xml_id in ("hr_recruitment.applicant_hired_template",):
+    env.cr.execute(
+        """
+        UPDATE ir_ui_view
+        SET arch_db=COALESCE(arch_db, '{}'::jsonb)
+            || jsonb_build_object('fr_FR', '<div>OU20 translation</div>')
+        WHERE id=%s
+        """,
+        (env.ref(xml_id).id,),
+    )
 env.cr.commit()

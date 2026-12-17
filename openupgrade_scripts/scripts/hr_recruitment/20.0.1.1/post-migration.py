@@ -1,5 +1,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import ast
 import json
 
 from openupgradelib import openupgrade
@@ -135,9 +136,128 @@ def res_company_applicant_properties_definition(env):
         )
 
 
+def mail_alias_recruiter_id(env):
+    """
+    Aliases of job positions create applicants with the defaults of the alias. v19
+    stored the job's recruiter user as 'user_id' in them
+    (addons/hr_recruitment/models/hr_job.py:283 @19.0); hr.applicant has no user_id
+    in v20, and v20 only sets its own keys, now 'recruiter_id' (hr_job.py:315-320
+    @20.0), so mail to the alias fails on create. Replace 'user_id' by
+    'recruiter_id': the job's recruiter for aliases of jobs, as v20 sets it, else the
+    employee of the user (dropped and reported when there is none)
+    """
+    cr = env.cr
+    cr.execute(
+        """
+        SELECT mail_alias.id, mail_alias.alias_defaults, hr_job.id,
+            hr_job.recruiter_id
+        FROM mail_alias
+        JOIN ir_model ON ir_model.id = mail_alias.alias_model_id
+        LEFT JOIN hr_job ON hr_job.alias_id = mail_alias.id
+        WHERE ir_model.model = 'hr.applicant'
+        AND mail_alias.alias_defaults LIKE %s
+        """,
+        ("%user_id%",),
+    )
+    for alias_id, text, job_id, job_recruiter_id in cr.fetchall():
+        try:
+            defaults = ast.literal_eval(text)
+        except (ValueError, SyntaxError):
+            continue
+        if not isinstance(defaults, dict) or "user_id" not in defaults:
+            continue
+        user_id = defaults.pop("user_id")
+        if job_id:
+            defaults["recruiter_id"] = job_recruiter_id or False
+        elif user_id and not defaults.get("recruiter_id"):
+            cr.execute(
+                """
+                SELECT id FROM hr_employee
+                WHERE user_id = %s AND (company_id = %s OR %s IS NULL)
+                ORDER BY active DESC, id LIMIT 1
+                """,
+                (user_id, defaults.get("company_id"), defaults.get("company_id")),
+            )
+            row = cr.fetchone()
+            if row:
+                defaults["recruiter_id"] = row[0]
+            else:
+                openupgrade.message(
+                    cr,
+                    "hr_recruitment",
+                    "mail_alias",
+                    "alias_defaults",
+                    "Alias %s loses its recruiter, user %s has no employee",
+                    alias_id,
+                    user_id,
+                )
+        cr.execute(
+            "UPDATE mail_alias SET alias_defaults = %s WHERE id = %s",
+            (str(defaults), alias_id),
+        )
+
+
+def hr_recruitment_degree_graduate(env):
+    """
+    v20 renames the degree 'Graduate' to 'Secondary Education'
+    (addons/hr_recruitment/data/hr_recruitment_data.xml:5-9 @20.0); degree names are
+    unique (addons/hr_recruitment/models/hr_recruitment_degree.py:14-17 @20.0).
+    Rename it only when it still has its v19 name and the new name is free; the
+    translations of the old name are dropped, so that the new ones are loaded
+    """
+    degree = env.ref("hr_recruitment.degree_graduate", raise_if_not_found=False)
+    if not degree:
+        return
+    cr = env.cr
+    cr.execute(
+        """
+        SELECT
+            (SELECT name->>'en_US' FROM hr_recruitment_degree WHERE id = %(id)s),
+            EXISTS (
+                SELECT 1 FROM hr_recruitment_degree
+                WHERE id != %(id)s AND name->>'en_US' = 'Secondary Education'
+            )
+        """,
+        {"id": degree.id},
+    )
+    name, taken = cr.fetchone()
+    if name != "Graduate" or taken:
+        openupgrade.message(
+            cr,
+            "hr_recruitment",
+            "hr_recruitment_degree",
+            "name",
+            "Degree %s keeps its name %r, as it was renamed or the v20 name "
+            "'Secondary Education' is taken",
+            degree.id,
+            name,
+        )
+        return
+    openupgrade.logged_query(
+        cr,
+        """
+        UPDATE hr_recruitment_degree
+        SET name = jsonb_build_object('en_US', 'Secondary Education')
+        WHERE id = %s
+        """,
+        (degree.id,),
+    )
+    degree.invalidate_recordset(["name"])
+
+
 @openupgrade.migrate()
 def migrate(env, version):
-    openupgrade.load_data(env, "hr_recruitment", "20.0.1.1/noupdate_changes.xml")
+    # the transformation leaves out the name of degree_graduate, see
+    # hr_recruitment_degree_graduate
+    openupgrade.load_data(
+        env,
+        "hr_recruitment",
+        "20.0.1.1/noupdate_changes.xml",
+        xml_transformation_filename="20.0.1.1/noupdate_changes-transformation.xml",
+    )
+    openupgrade.delete_record_translations(
+        env.cr, "hr_recruitment", ["applicant_hired_template"], ["arch_db"]
+    )
     openupgrade.delete_record_translations(
         env.cr,
         "hr_recruitment",
@@ -149,8 +269,7 @@ def migrate(env, version):
         ],
         ["body_html"],
     )
-    openupgrade.delete_record_translations(
-        env.cr, "hr_recruitment", ["degree_graduate"], ["name"]
-    )
+    hr_recruitment_degree_graduate(env)
     hr_job_favorite_recruiter_ids(env)
     res_company_applicant_properties_definition(env)
+    mail_alias_recruiter_id(env)

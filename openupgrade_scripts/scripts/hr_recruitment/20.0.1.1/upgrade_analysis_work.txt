@@ -63,7 +63,7 @@ hr_recruitment / res.company              / applicant_properties_definition (pro
 
 ---XML records in module 'hr_recruitment'---
 NEW hr.recruitment.degree: hr_recruitment.degree_diploma (noupdate)
-# NOTHING TO DO: created by the data file
+# DONE: pre-migration: an existing degree named 'Diploma' gets the XML-ID (degree names are unique), else created by the data file
 
 NEW ir.access: hr_recruitment.access_applicant_refuse_single_interviewer
 NEW ir.access: hr_recruitment.access_hr_job_tag_interviewer
@@ -110,3 +110,9 @@ NEW ir.ui.view: hr_recruitment.hr_job_tag_view_list
 NEW ir.ui.view: hr_recruitment.job_add_applicants_from_job_view_form
 DEL ir.ui.view: hr_recruitment.applicant_send_mail_view_form
 # NOTHING TO DO
+
+# Not in the analysis: the noupdate change renames degree_graduate ('Graduate' to 'Secondary Education')
+# DONE: post-migration: renamed only when it still has its v19 name and no other degree has the new name, otherwise kept and reported; noupdate_changes-transformation.xml leaves the name out of the noupdate changes
+
+# Not in the analysis: aliases of job positions keep the recruiter user as 'user_id' in alias_defaults, which v20 does not replace and hr.applicant no longer has
+# DONE: post-migration: 'user_id' replaced by 'recruiter_id' (the job's recruiter; for other aliases of applicants the user's employee, else dropped and reported)

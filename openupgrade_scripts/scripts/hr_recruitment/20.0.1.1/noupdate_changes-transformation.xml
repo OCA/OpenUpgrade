@@ -1,0 +1,6 @@
+<odoo>
+    <!-- the name of degree_graduate is set by the post-migration, only while the
+         degree still has its v19 name and no other degree has the new one (degree
+         names are unique) -->
+    <xpath expr="//record[@id='degree_graduate']/field[@name='name']" position="replace" />
+</odoo>

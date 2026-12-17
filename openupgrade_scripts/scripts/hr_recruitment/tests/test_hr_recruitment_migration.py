@@ -1,3 +1,4 @@
+import ast
 from datetime import timedelta
 
 from odoo import fields
@@ -25,6 +26,45 @@ class TestHrRecruitmentMigration(TransactionCase):
         self.assertFalse(self._applicant("OU20 applicant no employee").recruiter_id)
         job = self.env["hr.job"].search([("name", "=", "OU20 recruitment job")])
         self.assertEqual(job.recruiter_id, employee)
+
+    def test_alias_defaults(self):
+        """
+        Test that the alias of a job position creates applicants: its defaults have
+        the job's recruiter instead of the v19 user
+        """
+        job = self.env["hr.job"].search([("name", "=", "OU20 recruitment job")])
+        self.assertTrue(job.alias_id, "test data missing")
+        defaults = ast.literal_eval(job.alias_id.alias_defaults)
+        self.assertNotIn("user_id", defaults)
+        self.assertEqual(defaults["recruiter_id"], job.recruiter_id.id)
+        applicant = self.env["hr.applicant"].create(
+            dict(defaults, partner_name="OU20 applicant from alias")
+        )
+        self.assertEqual(applicant.job_id, job)
+        self.assertEqual(applicant.recruiter_id, job.recruiter_id)
+
+    def test_degrees(self):
+        """
+        Test that an existing degree with the name of a new v20 degree becomes that
+        degree, and that 'Graduate' gets its v20 name
+        """
+        diploma_id = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_int("openupgrade_test_hr_recruitment.diploma_id")
+        )
+        self.assertTrue(diploma_id, "test data missing")
+        self.assertEqual(self.env.ref("hr_recruitment.degree_diploma").id, diploma_id)
+        self.assertEqual(
+            self.env["hr.recruitment.degree"].search_count([("name", "=", "Diploma")]),
+            1,
+        )
+        self.assertEqual(
+            self.env.ref("hr_recruitment.degree_graduate")
+            .with_context(lang="en_US")
+            .name,
+            "Secondary Education",
+        )
 
     def test_favorites(self):
         """
@@ -82,3 +122,17 @@ class TestHrRecruitmentMigration(TransactionCase):
         self.assertAlmostEqual(
             changed, fields.Datetime.now() - timedelta(days=1), delta=timedelta(hours=2)
         )
+
+    def test_outdated_translations_deleted(self):
+        """
+        Test that the outdated translations of the texts changed by the noupdate
+        changes are gone (the module's v20 translations are loaded after the
+        migration script)
+        """
+        self.env.flush_all()
+        for xml_id in ("hr_recruitment.applicant_hired_template",):
+            self.env.cr.execute(
+                "SELECT arch_db->>'fr_FR' FROM ir_ui_view WHERE id=%s",
+                (self.env.ref(xml_id).id,),
+            )
+            self.assertNotIn("OU20 translation", self.env.cr.fetchone()[0] or "")
