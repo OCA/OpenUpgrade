@@ -1,0 +1,50 @@
+---Models in module 'delivery'---
+new model delivery.note.wizard [transient]
+new model delivery.note.wizard.line [transient]
+# NOTHING TO DO: transient models
+
+---Fields in module 'delivery'---
+delivery     / payment.provider         / custom_mode (False)           : selection_keys added: [pay_on_invoice] (most likely nothing to do)
+# NOTHING TO DO: new key only
+
+delivery     / res.partner              / is_pickup_location (boolean)  : DEL
+# DONE: read in the post-migration of stock_delivery, which puts the pickup point data of
+# the orders on these addresses; without stock_delivery v20 has no field for it. The flag
+# itself has no successor in delivery (website_sale_stock flags pickup point addresses with
+# pickup_delivery_method_id)
+
+delivery     / sale.order               / pickup_location_data (json)   : DEL
+# DONE: moved to the pickup point address in the post-migration of stock_delivery, see
+# above; open quotations and carts choose their pickup point again in the end-migration
+# of website_sale_stock (creates the pickup point address as v20 does)
+
+---XML records in module 'delivery'---
+NEW ir.access: delivery.access_delivery_note_line_user
+NEW ir.access: delivery.access_delivery_note_user
+ir.access: delivery.delivery_carrier_comp_rule (noupdate switched, previous model was ir.rule)
+# NOTHING TO DO: ACLs and rules are converted by base
+
+NEW ir.actions.report: delivery.action_report_delivery_note
+# NOTHING TO DO: new data
+
+DEL ir.model.access: delivery.access_delivery_carrier_system
+DEL ir.model.access: delivery.access_delivery_price_rule_sale_manager
+# NOTHING TO DO: handled by base
+
+NEW ir.sequence: delivery.seq_delivery_note (noupdate)
+# NOTHING TO DO: new data
+
+NEW ir.ui.view: delivery.delivery_note_form_view
+NEW ir.ui.view: delivery.delivery_note_list_view
+NEW ir.ui.view: delivery.report_delivery_note
+NEW ir.ui.view: delivery.state_header
+NEW ir.ui.view: delivery.view_delivery_carrier_so_list
+# NOTHING TO DO: new views
+
+NEW mail.template: delivery.mail_template_data_delivery_note (noupdate)
+# NOTHING TO DO: new noupdate data, created by the update
+
+# DONE: post-migration loads noupdate_changes.xml with noupdate_changes-transformation.xml,
+# without is_published, is_live and payment_method_ids of the cash on delivery provider:
+# the post-migration of payment sets is_live (and active) from the v19 state, is_published
+# keeps its v19 value, and the methods are linked by their provider_id in v20
