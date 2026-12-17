@@ -175,8 +175,12 @@ if not env["product.category"].search([("name", "=", "OU20 standard cost")]):
 
     # closing entries of the inventory valuation: one posted on its date, one
     # dated some days before it was posted
+    # timezone of the company as res.company._get_company_tz computes it, which
+    # older 19.0 builds don't have (odoo/odoo@b408d8174f); company.tz is related
+    # to partner_id.tz in 19.0
     today = fields.Datetime.context_timestamp(
-        company.with_context(tz=company._get_company_tz()), fields.Datetime.now()
+        company.with_context(tz=company.partner_id.tz or env.user.tz or "UTC"),
+        fields.Datetime.now(),
     ).date()
     past = entry(
         "OU20 closing past",
