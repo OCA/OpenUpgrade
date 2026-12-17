@@ -1,0 +1,14 @@
+---Models in module 'digest'---
+new model digest.test [transient]
+# NOTHING TO DO
+
+---Fields in module 'digest'---
+digest       / res.users                / digest_ids (many2many)        : NEW relation: digest.digest
+# NOTHING TO DO: inverse of digest.digest user_ids, same relation table
+
+---XML records in module 'digest'---
+NEW ir.access: digest.access_digest_test
+# NOTHING TO DO: handled by base (ir.model.access/ir.rule to ir.access)
+
+NEW ir.ui.view: digest.digest_test_view_form
+# NOTHING TO DO
