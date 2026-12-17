@@ -1,5 +1,5 @@
 ---Models in module 'mail'---
-obsolete model mail.moderation (renamed to mail.group.moderation in module mail_group)
+obsolete model mail.moderation
 new model mail.channel.rtc.session
 new model mail.composer.mixin [abstract]
 new model mail.guest
@@ -86,12 +86,9 @@ mail         / mail.message.reaction    / content (char)                : NEW re
 mail         / mail.message.reaction    / guest_id (many2one)           : NEW relation: mail.guest
 mail         / mail.message.reaction    / message_id (many2one)         : NEW relation: mail.message, required
 mail         / mail.message.reaction    / partner_id (many2one)         : NEW relation: res.partner
-mail         / mail.moderation          / __last_update (datetime)      : module is now 'mail_group' ('mail')
-mail         / mail.moderation          / _order                        : module is now 'mail_group' ('mail')
 mail         / mail.moderation          / channel_id (many2one)         : DEL relation: mail.channel, required
-mail         / mail.moderation          / display_name (char)           : module is now 'mail_group' ('mail')
-mail         / mail.moderation          / email (char)                  : module is now 'mail_group' ('mail')
-mail         / mail.moderation          / status (selection)            : module is now 'mail_group' ('mail')
+mail         / mail.moderation          / email (char)                  : DEL required
+mail         / mail.moderation          / status (selection)            : DEL required, selection_keys: ['allow', 'ban']
 mail         / mail.notification        / failure_type (selection)      : selection_keys is now '['mail_email_invalid', 'mail_email_missing', 'mail_smtp', 'unknown']' ('['BOUNCE', 'RECIPIENT', 'SMTP', 'UNKNOWN']')
 mail         / mail.notification        / mail_id (many2one)            : DEL relation: mail.mail
 mail         / mail.notification        / mail_mail_id (many2one)       : NEW relation: mail.mail

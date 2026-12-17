@@ -1,10 +1,13 @@
 ---Models in module 'calendar'---
-obsolete model calendar.contacts (renamed to calendar.filters)
-new model calendar.filters (renamed from calendar.contacts)
+obsolete model calendar.contacts
+new model calendar.filters
 ---Fields in module 'calendar'---
 calendar     / calendar.alarm           / body (text)                   : NEW
 calendar     / calendar.alarm           / mail_template_id (many2one)   : NEW relation: mail.template, hasdefault: compute
 calendar     / calendar.attendee        / _order                        : _order is now 'create_date ASC' ('id')
+calendar     / calendar.contacts        / active (boolean)              : DEL
+calendar     / calendar.contacts        / partner_id (many2one)         : DEL relation: res.partner, required
+calendar     / calendar.contacts        / user_id (many2one)            : DEL relation: res.users, required
 calendar     / calendar.event           / description (text)            : type is now 'html' ('text')
 calendar     / calendar.event           / fr (boolean)                  : DEL
 calendar     / calendar.event           / fri (boolean)                 : NEW hasdefault: compute
@@ -23,7 +26,10 @@ calendar     / calendar.event           / we (boolean)                  : DEL
 calendar     / calendar.event           / wed (boolean)                 : NEW hasdefault: compute
 calendar     / calendar.event           / weekday (selection)           : selection_keys is now '['FRI', 'MON', 'SAT', 'SUN', 'THU', 'TUE', 'WED']' ('['FR', 'MO', 'SA', 'SU', 'TH', 'TU', 'WE']')
 calendar     / calendar.event.type      / color (integer)               : NEW hasdefault: default
+calendar     / calendar.filters         / active (boolean)              : NEW hasdefault: default
 calendar     / calendar.filters         / partner_checked (boolean)     : NEW hasdefault: default
+calendar     / calendar.filters         / partner_id (many2one)         : NEW relation: res.partner, required
+calendar     / calendar.filters         / user_id (many2one)            : NEW relation: res.users, required, hasdefault: default
 calendar     / calendar.recurrence      / fr (boolean)                  : DEL
 calendar     / calendar.recurrence      / fri (boolean)                 : NEW
 calendar     / calendar.recurrence      / mo (boolean)                  : DEL
