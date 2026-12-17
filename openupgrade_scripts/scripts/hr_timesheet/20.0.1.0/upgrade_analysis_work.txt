@@ -10,6 +10,9 @@ hr_timesheet / project.task             / portal_timesheet_ids (one2many): NEW r
 hr_timesheet / project.task             / show_portal_timesheets (boolean): NEW hasdefault: default, stored: False
 # NOTHING TO DO: new one2many and a field that is not stored
 
+# Not in the analysis: project.task remaining_hours (stored) of tasks without allocated time is no longer 0 when the parent task, or the project, has allocated time
+# DONE: post-migration: the v20 rule applied to the existing tasks (minus the time spent on the task and its subtasks)
+
 ---XML records in module 'hr_timesheet'---
 DEL digest.tip: hr_timesheet.digest_tip_hr_timesheet_0
 # NOTHING TO DO: removed by the module update
