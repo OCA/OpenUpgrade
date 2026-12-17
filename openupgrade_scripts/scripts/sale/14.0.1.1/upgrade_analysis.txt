@@ -22,7 +22,20 @@ sale         / sale.order               / currency_id (many2one)        : is now
 sale         / sale.order               / show_update_pricelist (boolean): NEW
 sale         / sale.order               / tag_ids (many2many)           : previously in module sale_crm
 ---XML records in module 'sale'---
+ir.actions.act_window: sale.action_account_invoice_report_salesteam (deleted domain)
+ir.actions.act_window: sale.action_invoice_salesteams (deleted domain)
+ir.actions.act_window: sale.action_order_report_quotation_salesteam (deleted domain)
+ir.actions.act_window: sale.action_order_report_so_salesteam (deleted domain)
+ir.actions.act_window: sale.action_orders (deleted domain)
+ir.actions.act_window: sale.action_orders_salesteams (deleted domain)
+ir.actions.act_window: sale.action_orders_to_invoice (deleted domain)
+ir.actions.act_window: sale.action_orders_to_invoice_salesteams (deleted domain)
+ir.actions.act_window: sale.action_orders_upselling (deleted domain)
+ir.actions.act_window: sale.mail_activity_type_action_config_sale (deleted domain)
+ir.actions.act_window: sales_team.mail_activity_type_action_config_sales (deleted domain)
 DEL ir.actions.act_window: sale.action_open_sale_onboarding_sample_quotation
+ir.actions.server: sale.model_sale_order_action_share (noupdate switched)
+ir.config_parameter: sale.default_confirmation_template (noupdate switched)
 NEW ir.model.access: sale.access_account_invoice_send_salesman
 NEW ir.model.access: sale.access_payment_link_wizard_sale
 NEW ir.model.access: sale.access_product_product_attribute_custom_value_sale_manager
@@ -34,20 +47,42 @@ NEW ir.model.access: sale.access_sale_payment_acquirer_onboarding_wizard
 DEL ir.model.access: sale.access_account_journal_sale_manager
 DEL ir.model.access: sale.access_ir_property_sales
 DEL ir.model.access: sale.access_product_product_attribute_custom_value
-NEW ir.rule: sale.account_invoice_line_rule_see_all (noupdate)
-NEW ir.rule: sale.account_invoice_line_rule_see_personal (noupdate)
-NEW ir.rule: sale.account_invoice_rule_see_all (noupdate)
-NEW ir.rule: sale.account_invoice_rule_see_personal (noupdate)
-NEW ir.rule: sale.account_invoice_send_rule_see_all (noupdate)
-NEW ir.rule: sale.account_invoice_send_rule_see_personal (noupdate)
-NEW ir.rule: sale.sale_advance_payment_inv_rule (noupdate)
-NEW ir.rule: sale.sale_order_cancel_rule (noupdate)
-NEW ir.rule: sale.sale_payment_acquirer_onboarding_wizard_rule (noupdate)
+ir.model.constraint: sale.constraint_product_attribute_custom_value_sol_custom_value_unique (changed definition: is now 'False' ('unique(custom_product_template_attribute_value_id,sale_order_line_id)'))
+ir.model.constraint: sale.constraint_res_company_check_quotation_validity_days (changed definition: is now 'False' ('check(quotation_validity_days > 0)'))
+ir.model.constraint: sale.constraint_sale_order_date_order_conditional_required (changed definition: is now 'False' ('check((state in('sale','done') and date_order is not null) or state not in('sale','done') )'))
+ir.model.constraint: sale.constraint_sale_order_line_accountable_required_fields (changed definition: is now 'False' ('check(display_type is not null or(product_id is not null and product_uom is not null))'))
+ir.model.constraint: sale.constraint_sale_order_line_non_accountable_null_fields (changed definition: is now 'False' ('check(display_type is null or(product_id is null and price_unit = 0 and product_uom_qty = 0 and product_uom is null and customer_lead = 0))'))
+NEW ir.rule: sale.account_invoice_line_rule_see_all
+NEW ir.rule: sale.account_invoice_line_rule_see_personal
+ir.rule: sale.account_invoice_report_rule_see_all (noupdate switched)
+ir.rule: sale.account_invoice_report_rule_see_personal (noupdate switched)
+NEW ir.rule: sale.account_invoice_rule_see_all
+NEW ir.rule: sale.account_invoice_rule_see_personal
+NEW ir.rule: sale.account_invoice_send_rule_see_all
+NEW ir.rule: sale.account_invoice_send_rule_see_personal
+ir.rule: sale.payment_token_salesman_rule (noupdate switched)
+ir.rule: sale.payment_transaction_salesman_rule (noupdate switched)
+NEW ir.rule: sale.sale_advance_payment_inv_rule
+NEW ir.rule: sale.sale_order_cancel_rule
+ir.rule: sale.sale_order_comp_rule (noupdate switched)
+ir.rule: sale.sale_order_line_comp_rule (noupdate switched)
+ir.rule: sale.sale_order_line_personal_rule (noupdate switched)
+ir.rule: sale.sale_order_line_rule_portal (noupdate switched)
+ir.rule: sale.sale_order_line_see_all (noupdate switched)
+ir.rule: sale.sale_order_personal_rule (noupdate switched)
+ir.rule: sale.sale_order_report_comp_rule (noupdate switched)
+ir.rule: sale.sale_order_report_personal_rule (noupdate switched)
+ir.rule: sale.sale_order_report_see_all (noupdate switched)
+ir.rule: sale.sale_order_rule_portal (noupdate switched)
+ir.rule: sale.sale_order_see_all (noupdate switched)
+NEW ir.rule: sale.sale_payment_acquirer_onboarding_wizard_rule
 DEL ir.rule: sale.account_move_line_personal_rule (noupdate)
 DEL ir.rule: sale.account_move_line_see_all (noupdate)
 DEL ir.rule: sale.account_move_personal_rule (noupdate)
 DEL ir.rule: sale.account_move_see_all (noupdate)
+ir.sequence: sale.seq_sale_order (noupdate switched)
 NEW ir.ui.menu: sale.menu_tag_config
+ir.ui.view: sale.mail_notification_paynow_online (noupdate switched)
 NEW ir.ui.view: sale.sale_order_cancel_view_form
 NEW ir.ui.view: sale.sale_order_line_view_kanban
 DEL ir.ui.view: sale.attribute_tree_view
@@ -56,3 +91,14 @@ DEL ir.ui.view: sale.product_template_attribute_line_form
 DEL ir.ui.view: sale.product_template_attribute_value_view_form_inherit
 DEL ir.ui.view: sale.product_template_attribute_value_view_tree_inherit
 DEL ir.ui.view: sale.sale_onboarding_sample_quotation_form
+mail.activity.type: sale.mail_act_sale_upsell (noupdate switched)
+mail.message.subtype: sale.mt_order_confirmed (noupdate switched)
+mail.message.subtype: sale.mt_order_sent (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_invoice_confirmed (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_invoice_created (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_order_confirmed (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_order_sent (noupdate switched)
+mail.template: sale.email_template_edi_sale (noupdate switched)
+mail.template: sale.mail_template_sale_confirmation (noupdate switched)
+res.users: base.user_admin (noupdate switched)
+res.users: base.user_root (noupdate switched)

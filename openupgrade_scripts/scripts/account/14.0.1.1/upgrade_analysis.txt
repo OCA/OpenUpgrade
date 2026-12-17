@@ -3,6 +3,7 @@ obsolete model account.accrual.accounting.wizard [transient]
 obsolete model account.fiscal.year
 obsolete model account.reconciliation.widget [abstract]
 obsolete model report.account.report_agedpartnerbalance [abstract]
+model account.analytic.default (moved from account_analytic_default)
 new model account.automatic.entry.wizard [transient]
 new model account.group.template
 new model account.reconcile.model.line
@@ -21,6 +22,19 @@ account      / account.account          / group_id (many2one)           : now a 
 account      / account.account          / is_off_balance (boolean)      : NEW isfunction: function, stored
 account      / account.account.template / group_id (many2one)           : DEL relation: account.group
 account      / account.account.template / root_id (many2one)            : DEL relation: account.root
+account      / account.analytic.default / __last_update (datetime)      : previously in module account_analytic_default
+account      / account.analytic.default / _order                        : previously in module account_analytic_default
+account      / account.analytic.default / account_id (many2one)         : previously in module account_analytic_default
+account      / account.analytic.default / analytic_id (many2one)        : previously in module account_analytic_default
+account      / account.analytic.default / analytic_tag_ids (many2many)  : previously in module account_analytic_default
+account      / account.analytic.default / company_id (many2one)         : previously in module account_analytic_default
+account      / account.analytic.default / date_start (date)             : previously in module account_analytic_default
+account      / account.analytic.default / date_stop (date)              : previously in module account_analytic_default
+account      / account.analytic.default / display_name (char)           : previously in module account_analytic_default
+account      / account.analytic.default / partner_id (many2one)         : previously in module account_analytic_default
+account      / account.analytic.default / product_id (many2one)         : previously in module account_analytic_default
+account      / account.analytic.default / sequence (integer)            : previously in module account_analytic_default
+account      / account.analytic.default / user_id (many2one)            : previously in module account_analytic_default
 account      / account.bank.statement   / _order                        : _order is now 'date desc, name desc, id desc' ('date desc, id desc')
 account      / account.bank.statement   / accounting_date (date)        : DEL
 account      / account.bank.statement   / is_valid_balance_start (boolean): NEW isfunction: function, stored
@@ -224,6 +238,7 @@ account      / account.reconcile.model.template / second_tax_ids (many2many)    
 account      / account.reconcile.model.template / tax_ids (many2many)           : DEL relation: account.tax.template
 account      / account.tax              / cash_basis_base_account_id (many2one): DEL relation: account.account
 account      / account.tax              / tax_scope (selection)         : NEW selection_keys: ['consu', 'service']
+account      / account.tax.group        / _order                        : _order is now 'sequence asc, id' ('sequence asc')
 account      / account.tax.repartition.line / company_id (many2one)         : now a function
 account      / account.tax.repartition.line / use_in_tax_closing (boolean)  : NEW
 account      / account.tax.repartition.line.template / use_in_tax_closing (boolean)  : NEW
@@ -252,8 +267,6 @@ account      / res.company              / expense_currency_exchange_account_id (
 account      / res.company              / expense_currency_exchange_account_id (many2one): not related anymore
 account      / res.company              / income_currency_exchange_account_id (many2one): is now stored
 account      / res.company              / income_currency_exchange_account_id (many2one): not related anymore
-account      / res.partner              / currency_id (many2one)        : module is now 'test_access_rights' ('account')
-account      / res.users                / currency_id (many2one)        : module is now 'test_access_rights' ('account')
 ---XML records in module 'account'---
 NEW account.incoterms: account.incoterm_DPU
 DEL account.incoterms: account.incoterm_DAF
@@ -282,9 +295,6 @@ DEL ir.actions.act_window: account.action_move_line_select_tax_audit
 DEL ir.actions.act_window: account.action_open_account_onboarding_sample_invoice
 DEL ir.actions.act_window: account.action_tax_group
 DEL ir.actions.act_window: account.actions_account_fiscal_year
-DEL ir.actions.act_window: account_analytic_default.action_analytic_default_list [renamed to account module]
-DEL ir.actions.act_window: account_analytic_default.action_product_default_list
-DEL ir.actions.act_window: account_analytic_default.analytic_rule_action_user [renamed to account module]
 DEL ir.actions.client: account.action_bank_reconcile
 DEL ir.actions.client: account.action_manual_reconcile
 DEL ir.actions.client: account.action_manual_reconciliation
@@ -351,9 +361,6 @@ DEL ir.model.access: account.access_account_payment_term
 DEL ir.model.access: account.access_account_payment_term_line
 DEL ir.model.access: account.access_account_tax
 DEL ir.model.access: account.access_account_tax_report_line_invoice
-DEL ir.model.access: account_analytic_default.access_account_analytic_default [renamed to account module]
-DEL ir.model.access: account_analytic_default.access_account_analytic_default_analytic [renamed to account module]
-DEL ir.model.access: account_analytic_default.access_account_analytic_default_invoice [renamed to account module]
 NEW ir.model.constraint: account.constraint_account_group_check_length_prefix
 ir.model.constraint: account.constraint_account_move_line_check_amount_currency_balance_sign (changed definition: is now 'check(   (    (currency_id != company_currency_id)    and    (    (debit - credit <= 0 and amount_currency <= 0)     or    (debit - credit >= 0 and amount_currency >= 0)    )    )    or   (    currency_id = company_currency_id    and    round(debit - credit - amount_currency,2) = 0    )   )' ('check(    currency_id is null    or    company_currency_id is null    or   (    (currency_id != company_currency_id)    and    (    (balance > 0 and amount_currency > 0)     or(balance <= 0 and amount_currency <= 0)     or(balance >= 0 and amount_currency >= 0)    )    )   )'))
 NEW ir.model.constraint: account.constraint_account_payment_check_amount_not_negative
@@ -368,7 +375,7 @@ NEW ir.rule: account.account_move_rule_group_invoice (noupdate)
 NEW ir.rule: account.account_move_rule_group_readonly (noupdate)
 NEW ir.rule: account.account_reconcile_model_line_template_comp_rule (noupdate)
 NEW ir.rule: account.analytic_default_comp_rule [renamed from account_analytic_default module] (noupdate)
-DEL ir.rule: account_analytic_default.analytic_default_comp_rule [renamed to account module] (noupdate)
+NEW ir.rule: account.tax_rep_comp_rule (noupdate)
 DEL ir.sequence: account.sequence_payment_customer_invoice (noupdate)
 DEL ir.sequence: account.sequence_payment_customer_refund (noupdate)
 DEL ir.sequence: account.sequence_payment_supplier_invoice (noupdate)
@@ -379,7 +386,6 @@ NEW ir.ui.menu: account.menu_analytic_default_list [renamed from account_analyti
 NEW ir.ui.menu: account.menu_product_product_categories
 DEL ir.ui.menu: account.menu_action_account_invoice_bank_journal_form
 DEL ir.ui.menu: account.menu_action_manual_reconciliation
-DEL ir.ui.menu: account_analytic_default.menu_analytic_default_list [renamed to account module]
 NEW ir.ui.view: account.account_automatic_entry_wizard_form
 NEW ir.ui.view: account.account_resequence_view
 NEW ir.ui.view: account.account_tax_report_form
@@ -414,10 +420,6 @@ DEL ir.ui.view: account.view_account_bank_journal_form
 DEL ir.ui.view: account.view_account_bank_journal_tree
 DEL ir.ui.view: account.view_account_payment_form_multi
 DEL ir.ui.view: account.view_account_payment_invoice_form
-DEL ir.ui.view: account_analytic_default.view_account_analytic_default_form
-DEL ir.ui.view: account_analytic_default.view_account_analytic_default_form_search
-DEL ir.ui.view: account_analytic_default.view_account_analytic_default_kanban
-DEL ir.ui.view: account_analytic_default.view_account_analytic_default_tree
 NEW res.groups: account.group_account_readonly
 NEW res.groups: account.group_purchase_receipts
 NEW res.groups: account.group_sale_receipts

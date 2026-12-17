@@ -80,9 +80,20 @@ mrp          / stock.move.line          / lot_produced_qty (float)      : DEL
 mrp          / stock.warehouse.orderpoint / bom_id (many2one)             : NEW relation: mrp.bom
 ---XML records in module 'mrp'---
 NEW digest.tip: mrp.digest_tip_mrp_0
+ir.actions.act_window: mrp.act_product_mrp_production_workcenter (deleted domain)
 NEW ir.actions.act_window: mrp.action_mrp_consumption_warning
 NEW ir.actions.act_window: mrp.action_mrp_production_backorder
+ir.actions.act_window: mrp.action_mrp_production_moves (deleted domain)
+ir.actions.act_window: mrp.action_mrp_routing_time (deleted domain)
+ir.actions.act_window: mrp.action_mrp_unbuild_moves (deleted domain)
+ir.actions.act_window: mrp.action_mrp_workorder_production (deleted domain)
+ir.actions.act_window: mrp.action_mrp_workorder_production_specific (deleted domain)
+ir.actions.act_window: mrp.action_work_orders (deleted domain)
+ir.actions.act_window: mrp.mrp_production_action (deleted domain)
+ir.actions.act_window: mrp.mrp_production_action_picking_deshboard (deleted domain)
+ir.actions.act_window: mrp.mrp_workcenter_productivity_report_oee (deleted domain)
 NEW ir.actions.act_window: mrp.mrp_workorder_mrp_production_form
+ir.actions.act_window: mrp.mrp_workorder_workcenter_report (deleted domain)
 DEL ir.actions.act_window: mrp.act_mrp_product_produce
 DEL ir.actions.act_window: mrp.act_product_mrp_production
 DEL ir.actions.act_window: mrp.action_mrp_unbuild_move_line
@@ -103,7 +114,20 @@ DEL ir.model.access: mrp.access_mrp_routing
 DEL ir.model.access: mrp.access_mrp_routing_manager
 DEL ir.model.access: mrp.access_mrp_workorder_line_mrp_manager
 DEL ir.model.access: mrp.access_mrp_workorder_line_mrp_user
+ir.model.constraint: mrp.constraint_mrp_bom_line_bom_qty_zero (changed definition: is now 'False' ('check(product_qty>=0)'))
 NEW ir.model.constraint: mrp.constraint_mrp_bom_qty_positive
+ir.model.constraint: mrp.constraint_mrp_production_name_uniq (changed definition: is now 'False' ('unique(name,company_id)'))
+ir.model.constraint: mrp.constraint_mrp_production_qty_positive (changed definition: is now 'False' ('check(product_qty > 0)'))
+ir.module.category: base.module_category_manufacturing_manufacturing (noupdate switched)
+ir.rule: mrp.mrp_bom_byproduct_rule (noupdate switched)
+ir.rule: mrp.mrp_bom_line_rule (noupdate switched)
+ir.rule: mrp.mrp_bom_rule (noupdate switched)
+ir.rule: mrp.mrp_production_rule (noupdate switched)
+ir.rule: mrp.mrp_routing_workcenter_rule (noupdate switched)
+ir.rule: mrp.mrp_unbuild_rule (noupdate switched)
+ir.rule: mrp.mrp_workcenter_productivity (noupdate switched)
+ir.rule: mrp.mrp_workcenter_rule (noupdate switched)
+ir.rule: mrp.mrp_workorder_rule (noupdate switched)
 DEL ir.rule: mrp.mrp_routing_rule (noupdate)
 DEL ir.sequence: mrp.sequence_mrp_route (noupdate)
 NEW ir.ui.menu: mrp.menu_procurement_compute_mrp
@@ -136,4 +160,18 @@ DEL ir.ui.view: mrp.view_move_kanban_inherit_mrp
 DEL ir.ui.view: mrp.view_mrp_product_produce_wizard
 DEL ir.ui.view: mrp.view_stock_move_lots
 DEL ir.ui.view: mrp.view_stock_move_raw_tree
+mrp.workcenter.productivity.loss: mrp.block_reason0 (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason1 (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason2 (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason4 (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason5 (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason6 (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason7 (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_availability (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_performance (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_productive (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_quality (noupdate switched)
 NEW res.groups: mrp.group_locked_by_default
+res.users: base.default_user (noupdate switched)
+stock.location.route: mrp.route_warehouse0_manufacture (noupdate switched)
+stock.warehouse: stock.warehouse0 (noupdate switched)

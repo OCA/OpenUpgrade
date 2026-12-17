@@ -1,11 +1,14 @@
 ---Models in module 'point_of_sale'---
 ---Fields in module 'point_of_sale'---
+point_of_sale / pos.config               / cash_rounding (boolean)       : previously in module pos_cash_rounding
 point_of_sale / pos.config               / iface_precompute_cash (boolean): DEL
 point_of_sale / pos.config               / manage_orders (boolean)       : NEW
 point_of_sale / pos.config               / manual_discount (boolean)     : NEW hasdefault: default
 point_of_sale / pos.config               / module_pos_reprint (boolean)  : DEL
+point_of_sale / pos.config               / only_round_cash_method (boolean): previously in module pos_cash_rounding
 point_of_sale / pos.config               / picking_type_id (many2one)    : now required
 point_of_sale / pos.config               / product_configurator (boolean): NEW
+point_of_sale / pos.config               / rounding_method (many2one)    : previously in module pos_cash_rounding
 point_of_sale / pos.order                / _order                        : _order is now 'date_order desc, name desc, id desc' ('id desc')
 point_of_sale / pos.order                / is_tipped (boolean)           : NEW
 point_of_sale / pos.order                / location_id (many2one)        : DEL relation: stock.location
@@ -29,9 +32,16 @@ point_of_sale / res.partner              / barcode (char)                : modul
 point_of_sale / res.partner              / barcode (char)                : not stored anymore
 point_of_sale / stock.picking            / pos_order_id (many2one)       : NEW relation: pos.order
 point_of_sale / stock.picking            / pos_session_id (many2one)     : NEW relation: pos.session
-pos_cash_rounding / account.cash.rounding    / loss_account_id (many2one)    : module is now 'account' ('pos_cash_rounding')
-pos_cash_rounding / account.cash.rounding    / loss_account_id (many2one)    : not stored anymore
 ---XML records in module 'point_of_sale'---
+barcode.rule: point_of_sale.barcode_rule_cashier (noupdate switched)
+barcode.rule: point_of_sale.barcode_rule_client (noupdate switched)
+barcode.rule: point_of_sale.barcode_rule_discount (noupdate switched)
+barcode.rule: point_of_sale.barcode_rule_price_two_dec (noupdate switched)
+digest.digest: digest.digest_digest_default (noupdate switched)
+ir.actions.act_window: point_of_sale.action_pos_config_kanban (deleted domain)
+ir.actions.act_window: point_of_sale.action_pos_order_line_day (deleted domain)
+ir.actions.act_window: point_of_sale.action_pos_sale_graph (deleted domain)
+ir.actions.client: point_of_sale.action_client_pos_menu (noupdate switched)
 NEW ir.model.access: point_of_sale.access_account_cash_rounding_pos_user
 NEW ir.model.access: point_of_sale.access_closing_balance_confirm_wizard
 NEW ir.model.access: point_of_sale.access_money_in_out_wizard
@@ -43,28 +53,18 @@ NEW ir.model.access: point_of_sale.access_product_attribute_value_pos_manager
 NEW ir.model.access: point_of_sale.access_product_product_attribute_pos_manager
 NEW ir.model.access: point_of_sale.access_product_template_attribute_exclusion_pos_manager
 NEW ir.model.access: point_of_sale.access_product_template_attribute_line_pos_manager
-DEL ir.model.access: pos_cash_rounding.access_account_cash_rounding
+ir.model.constraint: point_of_sale.constraint_pos_session_uniq_name (changed definition: is now 'False' ('unique(name)'))
 DEL ir.model.constraint: point_of_sale.constraint_res_partner_unique_barcode
-ir.rule: point_of_sale.rule_pos_bank_statement_account_user (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_bank_statement_line_account_user (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_bank_statement_line_user (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_bank_statement_user (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_cashbox_line_accountant (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_config_multi_company (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_multi_company (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_order_report_multi_company (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_payment_method_multi_company (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_payment_multi_company (noupdate) (noupdate switched)
-ir.rule: point_of_sale.rule_pos_session_multi_company (noupdate) (noupdate switched)
+ir.module.category: base.module_category_sales_point_of_sale (noupdate switched)
+ir.sequence: point_of_sale.seq_pos_session (noupdate switched)
 NEW ir.ui.view: point_of_sale.assets_common
 NEW ir.ui.view: point_of_sale.pos_rounding_form_view_inherited
 NEW ir.ui.view: point_of_sale.qunit_suite
 NEW ir.ui.view: point_of_sale.qunit_suite_assets
 NEW ir.ui.view: point_of_sale.qunit_suite_tests
-DEL ir.ui.view: pos_cash_rounding.assets
-DEL ir.ui.view: pos_cash_rounding.pos_config_view_form_inherit_cash_rounding
-DEL ir.ui.view: pos_cash_rounding.pos_order_view_form_inherit_cash_rounding
-DEL ir.ui.view: pos_cash_rounding.pos_rounding_form_view_inherited
-DEL ir.ui.view: pos_cash_rounding.res_config_view_form_inherit_pos_cash_rounding
-DEL ir.ui.view: pos_reprint.assets
-DEL ir.ui.view: pos_reprint.pos_config_view_form_inherit_pos_reprint
+pos.config: point_of_sale.pos_config_main (noupdate switched)
+product.category: point_of_sale.product_category_pos (noupdate switched)
+product.product: point_of_sale.product_product_consumable (noupdate switched)
+product.product: point_of_sale.product_product_tip (noupdate switched)
+res.users: base.default_user (noupdate switched)
+uom.category: uom.product_uom_categ_unit (noupdate switched)

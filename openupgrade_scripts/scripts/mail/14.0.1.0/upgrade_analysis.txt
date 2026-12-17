@@ -1,9 +1,9 @@
 ---Models in module 'mail'---
-obsolete model email_template.preview (renamed to mail.template.preview) [transient]
+obsolete model email_template.preview [transient]
 obsolete model mail.address.mixin [abstract]
 new model mail.blacklist.remove [transient]
 new model mail.render.mixin [abstract]
-new model mail.template.preview (renamed from email_template.preview) [transient]
+new model mail.template.preview [transient]
 ---Fields in module 'mail'---
 mail         / ir.ui.view               / type (False)                  : selection_keys is now '['activity', 'calendar', 'form', 'gantt', 'graph', 'kanban', 'pivot', 'qweb', 'search', 'tree']' ('['activity', 'calendar', 'diagram', 'form', 'gantt', 'graph', 'kanban', 'pivot', 'qweb', 'search', 'tree']')
 mail         / mail.activity            / request_partner_id (many2one) : NEW relation: res.partner

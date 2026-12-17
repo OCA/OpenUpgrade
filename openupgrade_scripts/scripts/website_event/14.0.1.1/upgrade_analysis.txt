@@ -17,6 +17,7 @@ website_event / website.event.menu       / menu_type (selection)         : previ
 website_event / website.visitor          / event_registration_ids (one2many): NEW relation: event.registration
 website_event / website.visitor          / parent_id (many2one)          : NEW relation: website.visitor
 ---XML records in module 'website_event'---
+ir.actions.act_url: website_event.action_open_website (noupdate switched)
 NEW ir.actions.act_window: website_event.event_registration_action_from_visitor
 NEW ir.actions.act_window: website_event.website_event_menu_action
 NEW ir.model.access: website_event.access_event_category_public
@@ -26,9 +27,8 @@ NEW ir.model.access: website_event.access_event_tag_public
 NEW ir.model.access: website_event.access_website_event_menu_manager [renamed from website_event_track module]
 NEW ir.model.access: website_event.access_website_event_menu_public [renamed from website_event_track module]
 NEW ir.model.access: website_event.website_visitor_access_event_user
-ir.rule: website_event.event_event_public (noupdate) (noupdate switched)
-NEW ir.rule: website_event.ir_rule_event_event_ticket_public (noupdate)
-NEW ir.rule: website_event.ir_rule_event_tag_public (noupdate)
+NEW ir.rule: website_event.ir_rule_event_event_ticket_public
+NEW ir.rule: website_event.ir_rule_event_tag_public
 NEW ir.ui.menu: website_event.menu_website_event_menu
 NEW ir.ui.view: website_event.assets_common
 NEW ir.ui.view: website_event.display_timer_widget
@@ -54,3 +54,6 @@ DEL ir.ui.view: website_event.event_type_view_form_inherit_website
 DEL ir.ui.view: website_event.index_sidebar_categories
 DEL ir.ui.view: website_event.remove_external_snippets
 DEL ir.ui.view: website_event.ticket
+mail.message.subtype: website_event.mt_event_published (noupdate switched)
+mail.message.subtype: website_event.mt_event_unpublished (noupdate switched)
+website.menu: website_event.menu_events (noupdate switched)

@@ -7,8 +7,10 @@ website_blog / blog.post                / seo_name (char)               : NEW
 website_blog / blog.post                / website_id (many2one)         : is now stored
 website_blog / blog.tag                 / seo_name (char)               : NEW
 ---XML records in module 'website_blog'---
-ir.rule: website_blog.website_blog_post_public (noupdate) (noupdate switched)
-NEW ir.rule: website_blog.website_blog_public (noupdate)
+blog.blog: website_blog.blog_blog_1 (noupdate switched)
+ir.model.constraint: website_blog.constraint_blog_tag_category_name_uniq (changed definition: is now 'False' ('unique(name)'))
+ir.model.constraint: website_blog.constraint_blog_tag_name_uniq (changed definition: is now 'False' ('unique(name)'))
+NEW ir.rule: website_blog.website_blog_public
 NEW ir.ui.view: website_blog.assets_snippet_s_latest_posts_css_000
 NEW ir.ui.view: website_blog.assets_snippet_s_latest_posts_css_001
 NEW ir.ui.view: website_blog.assets_snippet_s_latest_posts_js_000
@@ -18,3 +20,5 @@ NEW ir.ui.view: website_blog.s_latest_posts_horizontal_template
 NEW ir.ui.view: website_blog.snippet_options
 DEL ir.ui.view: website_blog._assets_primary_variables
 DEL ir.ui.view: website_blog.s_latest_posts_big_picture
+mail.message.subtype: website_blog.mt_blog_blog_published (noupdate switched)
+website.menu: website_blog.menu_blog (noupdate switched)

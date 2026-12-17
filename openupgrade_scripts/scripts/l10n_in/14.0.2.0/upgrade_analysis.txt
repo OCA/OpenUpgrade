@@ -23,6 +23,13 @@ NEW account.fiscal.position.tax.template: l10n_in.account_fiscal_position_tax_in
 NEW account.fiscal.position.tax.template: l10n_in.account_fiscal_position_tax_in_purchase_5_rc_inter_rc
 NEW account.fiscal.position.template: l10n_in.fiscal_position_in_reverse_charge_inter
 NEW account.fiscal.position.template: l10n_in.fiscal_position_in_reverse_charge_intra
+account.tax.group: l10n_in.cess_group (noupdate switched)
+account.tax.group: l10n_in.cgst_group (noupdate switched)
+account.tax.group: l10n_in.exempt_group (noupdate switched)
+account.tax.group: l10n_in.gst_group (noupdate switched)
+account.tax.group: l10n_in.igst_group (noupdate switched)
+account.tax.group: l10n_in.nil_rated_group (noupdate switched)
+account.tax.group: l10n_in.sgst_group (noupdate switched)
 NEW account.tax.report: l10n_in.tax_report
 NEW account.tax.report.line: l10n_in.tax_report_line_cess_rc
 NEW account.tax.report.line: l10n_in.tax_report_line_cgst_rc
@@ -56,4 +63,24 @@ NEW account.tax.template: l10n_in.sgst_purchase_2_rc
 NEW account.tax.template: l10n_in.sgst_purchase_5_rc
 NEW account.tax.template: l10n_in.sgst_purchase_6_rc
 NEW account.tax.template: l10n_in.sgst_purchase_9_rc
+ir.model.constraint: l10n_in.constraint_l10n_in_port_code_code_uniq (changed definition: is now 'False' ('unique(code)'))
 DEL ir.ui.view: l10n_in.l10n_in_view_company_form
+uom.uom: uom.product_uom_cm (noupdate switched)
+uom.uom: uom.product_uom_day (noupdate switched)
+uom.uom: uom.product_uom_dozen (noupdate switched)
+uom.uom: uom.product_uom_floz (noupdate switched)
+uom.uom: uom.product_uom_foot (noupdate switched)
+uom.uom: uom.product_uom_gal (noupdate switched)
+uom.uom: uom.product_uom_gram (noupdate switched)
+uom.uom: uom.product_uom_hour (noupdate switched)
+uom.uom: uom.product_uom_inch (noupdate switched)
+uom.uom: uom.product_uom_kgm (noupdate switched)
+uom.uom: uom.product_uom_km (noupdate switched)
+uom.uom: uom.product_uom_lb (noupdate switched)
+uom.uom: uom.product_uom_litre (noupdate switched)
+uom.uom: uom.product_uom_meter (noupdate switched)
+uom.uom: uom.product_uom_mile (noupdate switched)
+uom.uom: uom.product_uom_oz (noupdate switched)
+uom.uom: uom.product_uom_qt (noupdate switched)
+uom.uom: uom.product_uom_ton (noupdate switched)
+uom.uom: uom.product_uom_unit (noupdate switched)

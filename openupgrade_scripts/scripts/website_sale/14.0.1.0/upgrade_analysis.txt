@@ -1,14 +1,15 @@
 ---Models in module 'website_sale'---
-obsolete model product.style (renamed to product.ribbon)
-new model product.ribbon (renamed from product.style)
+obsolete model product.style
+new model product.ribbon
 new model website.sale.extra.field
 ---Fields in module 'website_sale'---
 website_sale / product.public.category  / _order                        : _order is now 'sequence, name, id' ('sequence, name')
 website_sale / product.public.category  / seo_name (char)               : NEW
 website_sale / product.ribbon           / bg_color (char)               : NEW
 website_sale / product.ribbon           / html (char)                   : NEW required
+website_sale / product.ribbon           / html_class (char)             : NEW required, hasdefault: default
 website_sale / product.ribbon           / text_color (char)             : NEW
-website_sale / product.style            / html_class (char)             : now required
+website_sale / product.style            / html_class (char)             : DEL
 website_sale / product.style            / name (char)                   : DEL required
 website_sale / product.template         / seo_name (char)               : NEW
 website_sale / product.template         / website_ribbon_id (many2one)  : NEW relation: product.ribbon
@@ -18,6 +19,18 @@ website_sale / website.sale.extra.field / field_id (many2one)           : NEW re
 website_sale / website.sale.extra.field / sequence (integer)            : NEW hasdefault: default
 website_sale / website.sale.extra.field / website_id (many2one)         : NEW relation: website
 ---XML records in module 'website_sale'---
+crm.team: sales_team.salesteam_website_sales (noupdate switched)
+digest.digest: digest.digest_digest_default (noupdate switched)
+ir.actions.act_url: website_sale.action_open_website (noupdate switched)
+ir.actions.act_window: website_sale.action_invoices_ecommerce (deleted domain)
+ir.actions.act_window: website_sale.action_unpaid_orders_ecommerce (deleted domain)
+ir.actions.act_window: website_sale.action_view_abandoned_tree (deleted domain)
+ir.actions.act_window: website_sale.action_view_unpaid_quotation_tree (deleted domain)
+ir.actions.act_window: website_sale.sale_order_action_to_invoice (deleted domain)
+ir.actions.act_window: website_sale.sale_report_action_carts (deleted domain)
+ir.actions.act_window: website_sale.sale_report_action_dashboard (deleted domain)
+ir.actions.act_window: website_sale.website_product_pricelist3 (deleted domain)
+ir.actions.act_window: website_sale.website_sale_visitor_product_action (deleted domain)
 DEL ir.actions.act_window: website_sale.action_abandoned_orders_ecommerce
 NEW ir.actions.server: website_sale.dynamic_snippet_products_action
 NEW ir.model.access: website_sale.access_ecom_extra_fields_public
@@ -28,6 +41,11 @@ NEW ir.model.access: website_sale.access_website_sale_payment_acquirer_onboardin
 DEL ir.model.access: website_sale.access_product_style
 DEL ir.model.access: website_sale.access_product_supplierinfo
 DEL ir.model.access: website_sale.access_product_supplierinfo_user
+ir.rule: product.product_pricelist_comp_rule (noupdate switched)
+ir.rule: product.product_pricelist_item_comp_rule (noupdate switched)
+ir.rule: website_sale.product_pricelist_comp_rule (noupdate switched)
+ir.rule: website_sale.product_pricelist_item_comp_rule (noupdate switched)
+ir.rule: website_sale.product_template_public (noupdate switched)
 DEL ir.rule: website_sale.product_supplierinfo_public (noupdate)
 NEW ir.ui.view: website_sale.assets_snippet_s_dynamic_snippet_products_js_000
 NEW ir.ui.view: website_sale.assets_snippet_s_products_searchbar_js_000
@@ -57,9 +75,14 @@ DEL ir.ui.view: website_sale.404
 DEL ir.ui.view: website_sale.header
 DEL ir.ui.view: website_sale.remove_external_snippets
 DEL ir.ui.view: website_sale.website_sale_pricelist_form_view2
-NEW product.ribbon: website_sale.new_ribbon (noupdate)
-NEW product.ribbon: website_sale.sale_ribbon (noupdate)
-NEW product.ribbon: website_sale.sold_out_ribbon (noupdate)
+mail.template: website_sale.mail_template_sale_cart_recovery (noupdate switched)
+product.pricelist: product.list0 (noupdate switched)
+NEW product.ribbon: website_sale.new_ribbon
+NEW product.ribbon: website_sale.sale_ribbon
+NEW product.ribbon: website_sale.sold_out_ribbon
 DEL product.style: website_sale.image_full (noupdate)
 DEL product.style: website_sale.image_promo (noupdate)
+res.groups: base.group_user (noupdate switched)
+website: website.default_website (noupdate switched)
+website.menu: website_sale.menu_shop (noupdate switched)
 NEW website.snippet.filter: website_sale.dynamic_filter_demo_products

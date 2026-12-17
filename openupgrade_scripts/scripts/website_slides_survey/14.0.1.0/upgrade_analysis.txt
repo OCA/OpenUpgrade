@@ -4,13 +4,19 @@ website_slides_survey / slide.slide.partner      / survey_quizz_passed (boolean)
 website_slides_survey / slide.slide.partner      / survey_scoring_success (boolean): NEW isfunction: function, stored
 website_slides_survey / survey.survey            / slide_ids (one2many)          : NEW relation: slide.slide
 ---XML records in module 'website_slides_survey'---
+ir.actions.act_window: website_slides_survey.slide_slide_action_certification (deleted domain)
+ir.actions.act_window: website_slides_survey.survey_survey_action_slides (deleted domain)
+ir.actions.act_window: website_slides_survey.survey_survey_action_slides_report (deleted domain)
 NEW ir.model.access: website_slides_survey.access_survey_question_answer_slides_officer
 NEW ir.model.access: website_slides_survey.access_survey_question_slides_officer
 NEW ir.model.access: website_slides_survey.access_survey_slides_officer
 NEW ir.model.access: website_slides_survey.access_survey_user_input_line_slides_officer
 NEW ir.model.access: website_slides_survey.access_survey_user_input_slides_officer
+ir.model.constraint: website_slides_survey.constraint_slide_slide_check_certification_preview (changed definition: is now 'False' ('check(slide_type != 'certification' or is_preview = false)'))
+ir.model.constraint: website_slides_survey.constraint_slide_slide_check_survey_id (changed definition: is now 'False' ('check(slide_type != 'certification' or survey_id is not null)'))
 NEW ir.ui.view: website_slides_survey.badge_content
 NEW ir.ui.view: website_slides_survey.course_slides_list_inherit_survey
 NEW ir.ui.view: website_slides_survey.survey_fill_form_done_inherit_website_slides
 NEW ir.ui.view: website_slides_survey.survey_survey_view_form
 DEL ir.ui.view: website_slides_survey.survey_templates_inherit_website_slides
+mail.template: website_slides_survey.mail_template_user_input_certification_failed (noupdate switched)

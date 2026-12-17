@@ -3,3 +3,32 @@
 l10n_mx      / account.tax              / l10n_mx_tax_type (selection)  : NEW selection_keys: ['Cuota', 'Exento', 'Tasa'], hasdefault: default
 l10n_mx      / account.tax.template     / l10n_mx_tax_type (selection)  : NEW selection_keys: ['Cuota', 'Exento', 'Tasa'], hasdefault: default
 ---XML records in module 'l10n_mx'---
+NEW account.account.template: l10n_mx.cuenta118_03
+NEW account.account.template: l10n_mx.cuenta119_03
+NEW account.account.template: l10n_mx.cuenta208_02
+NEW account.account.template: l10n_mx.cuenta209_02
+account.fiscal.position.tax.template: l10n_mx.account_fiscal_position0_purchase (noupdate switched)
+account.fiscal.position.tax.template: l10n_mx.account_fiscal_position0_sale (noupdate switched)
+account.fiscal.position.template: l10n_mx.account_fiscal_position_foreign (noupdate switched)
+NEW account.tax.group: l10n_mx.tax_group_ieps_25
+NEW account.tax.group: l10n_mx.tax_group_ieps_26_5
+NEW account.tax.group: l10n_mx.tax_group_ieps_30
+NEW account.tax.group: l10n_mx.tax_group_ieps_53
+NEW account.tax.group: l10n_mx.tax_group_ieps_8
+account.tax.group: l10n_mx.tax_group_isr_ret_10 (noupdate switched)
+account.tax.group: l10n_mx.tax_group_iva_0 (noupdate switched)
+account.tax.group: l10n_mx.tax_group_iva_16 (noupdate switched)
+account.tax.group: l10n_mx.tax_group_iva_8 (noupdate switched)
+account.tax.group: l10n_mx.tax_group_iva_ret_10 (noupdate switched)
+account.tax.group: l10n_mx.tax_group_iva_ret_1067 (noupdate switched)
+account.tax.group: l10n_mx.tax_group_iva_ret_4 (noupdate switched)
+NEW account.tax.template: l10n_mx.ieps_25_purchase
+NEW account.tax.template: l10n_mx.ieps_25_sale
+NEW account.tax.template: l10n_mx.ieps_26_5_purchase
+NEW account.tax.template: l10n_mx.ieps_26_5_sale
+NEW account.tax.template: l10n_mx.ieps_30_purchase
+NEW account.tax.template: l10n_mx.ieps_30_sale
+NEW account.tax.template: l10n_mx.ieps_53_purchase
+NEW account.tax.template: l10n_mx.ieps_53_sale
+NEW account.tax.template: l10n_mx.ieps_8_purchase
+NEW account.tax.template: l10n_mx.ieps_8_sale

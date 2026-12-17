@@ -1,6 +1,8 @@
 ---Models in module 'website_sale_slides'---
 ---Fields in module 'website_sale_slides'---
 ---XML records in module 'website_sale_slides'---
+ir.actions.act_window: website_sale_slides.sale_report_action_slides (deleted domain)
+ir.model.constraint: website_sale_slides.constraint_slide_channel_product_id_check (changed definition: is now 'False' ('check( enroll!='payment' or product_id is not null )'))
 NEW ir.ui.view: website_sale_slides.course_buy_course_button
 NEW ir.ui.view: website_sale_slides.course_buy_course_link
 NEW ir.ui.view: website_sale_slides.course_option_buy_course_now

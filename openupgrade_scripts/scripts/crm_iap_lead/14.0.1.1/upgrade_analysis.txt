@@ -5,5 +5,10 @@ crm_iap_lead / crm.iap.lead.mining.request / tag_ids (many2many)           : rel
 crm_iap_lead / crm.iap.lead.mining.request / tag_ids (many2many)           : table is now 'crm_iap_lead_mining_request_crm_tag_rel' ('crm_iap_lead_mining_request_crm_lead_tag_rel')
 crm_iap_lead / crm.lead                 / reveal_id (char)              : module is now 'iap_crm' ('crm_iap_lead')
 ---XML records in module 'crm_iap_lead'---
+ir.model.constraint: crm_iap_lead.constraint_crm_iap_lead_industry_name_uniq (changed definition: is now 'False' ('unique(name)'))
+ir.model.constraint: crm_iap_lead.constraint_crm_iap_lead_role_name_uniq (changed definition: is now 'False' ('unique(name)'))
+ir.model.constraint: crm_iap_lead.constraint_crm_iap_lead_seniority_name_uniq (changed definition: is now 'False' ('unique(name)'))
+ir.sequence: crm_iap_lead.seq_crm_iap_lead_mining_request (noupdate switched)
 NEW ir.ui.view: crm_iap_lead.enrich_company
 DEL ir.ui.view: crm_iap_lead.lead_message_template
+mail.template: crm_iap_lead.lead_generation_no_credits (noupdate switched)
