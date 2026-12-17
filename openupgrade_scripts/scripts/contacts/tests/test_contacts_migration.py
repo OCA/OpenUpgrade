@@ -18,3 +18,17 @@ class TestContactsMigration(TransactionCase):
         )
         self.assertTrue(hand_added, "test data missing")
         self.assertIn(hand_added, menu.group_ids)
+
+    def test_city_menu_moved(self):
+        """
+        Test that the city menu of base_address_extended is the city menu of
+        contacts
+        """
+        menu_id = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_int("openupgrade_test_contacts.city_menu_id")
+        )
+        if not menu_id:
+            self.skipTest("base_address_extended was not installed")
+        self.assertEqual(self.env.ref("contacts.menu_res_city").id, menu_id)

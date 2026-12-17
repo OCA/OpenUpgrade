@@ -2,7 +2,7 @@
 ---Fields in module 'contacts'---
 ---XML records in module 'contacts'---
 NEW ir.ui.menu: contacts.menu_res_city [renamed from base_address_extended module]
-# NOTHING TO DO: created by the update, the update of base_address_extended removes its menu
+# DONE: pre-migration: xmlid renamed from base_address_extended, the menu keeps its record
 
 DEL ir.ui.menu: contacts.menu_action_res_bank_form
 DEL ir.ui.menu: contacts.menu_config_bank_accounts
