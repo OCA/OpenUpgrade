@@ -26,12 +26,16 @@ env.cr.commit()
 task.stage_id = stages[1]
 env.cr.commit()
 env.cr.execute(
-    "UPDATE project_task SET create_date=now() - interval '5 days' WHERE id=%s",
+    """
+    UPDATE project_task SET create_date=now() AT TIME ZONE 'UTC' - interval '5 days'
+    WHERE id=%s
+    """,
     (task.id,),
 )
 env.cr.execute(
     """
-    UPDATE mail_tracking_value SET create_date=now() - interval '2 days'
+    UPDATE mail_tracking_value
+    SET create_date=now() AT TIME ZONE 'UTC' - interval '2 days'
     WHERE mail_message_id IN (
         SELECT id FROM mail_message WHERE model='project.task' AND res_id=%s
     )
@@ -77,4 +81,14 @@ hand_added_group = env["res.groups"].create(
 env.ref("project.menu_project_config_project_stage").group_ids = [
     (4, hand_added_group.id)
 ]
+# a translation of the assignment message that v20 changes, written directly as the
+# language doesn't need to be installed
+env.cr.execute(
+    """
+    UPDATE ir_ui_view
+    SET arch_db=arch_db || jsonb_build_object('fr_FR', '<div>OU20 translation</div>')
+    WHERE id=%s
+    """,
+    (env.ref("project.project_message_user_assigned").id,),
+)
 env.cr.commit()

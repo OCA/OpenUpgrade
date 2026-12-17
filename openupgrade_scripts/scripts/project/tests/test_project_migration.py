@@ -73,6 +73,14 @@ class TestProjectMigration(TransactionCase):
             self.env.ref("project.mail_template_data_project_task").email_layout_xmlid,
             "mail.mail_notification_light",
         )
+        # the outdated translation of the changed assignment message is gone (the
+        # module's v20 translations are loaded after the migration script)
+        self.env.flush_all()
+        self.env.cr.execute(
+            "SELECT arch_db->>'fr_FR' FROM ir_ui_view WHERE id=%s",
+            (self.env.ref("project.project_message_user_assigned").id,),
+        )
+        self.assertNotIn("OU20 translation", self.env.cr.fetchone()[0] or "")
 
     def test_menu_groups_v19_dropped(self):
         """

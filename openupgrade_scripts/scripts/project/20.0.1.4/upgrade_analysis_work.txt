@@ -208,5 +208,6 @@ NEW portal.entry: project.portal_tasks (noupdate)
 # NOTHING TO DO: new noupdate records, created by the module update
 
 # DONE: post-migration loads noupdate_changes.xml (layout of two mail templates, the
-# assignment message, the portal rule of project sharing on the new access_mode) and
+# assignment message, the portal rule of project sharing on the new access_mode),
+# deletes the outdated translations of the assignment message and
 # activates the project sharing rules where collaborators exist, as a new install does

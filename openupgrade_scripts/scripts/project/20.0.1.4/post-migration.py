@@ -68,6 +68,11 @@ def ir_ui_menu_dropped_groups(env):
 @openupgrade.migrate()
 def migrate(env, version):
     openupgrade.load_data(env, "project", "20.0.1.4/noupdate_changes.xml")
+    # load_data only writes en_US: drop the outdated translations of the changed
+    # assignment message, so that the v20 translations are loaded
+    openupgrade.delete_record_translations(
+        env.cr, "project", ["project_message_user_assigned"], ["arch_db"]
+    )
     # the portal rules of project sharing are new ir.access records, created inactive
     # by the data; a new install activates them when there are collaborators
     _check_exists_collaborators_for_project_sharing(env)
