@@ -1,13 +1,17 @@
 ---Models in module 'survey'---
-obsolete model survey.label (renamed to survey.question.answer)
-obsolete model survey.user_input_line (renamed to survey.user_input.line)
-new model survey.question.answer (renamed from survey.label)
-new model survey.user_input.line (renamed from survey.user_input_line)
+obsolete model survey.label
+obsolete model survey.user_input_line
+new model survey.question.answer
+new model survey.user_input.line
 ---Fields in module 'survey'---
 survey       / gamification.challenge   / category (False)              : DEL selection_keys: ['certification', 'hr', 'other'], mode: modify
 survey       / gamification.challenge   / challenge_category (False)    : NEW selection_keys: ['certification', 'hr', 'other'], mode: modify
-survey       / survey.label             / _order                        : _order is now 'sequence, id' ('sequence,id')
+survey       / survey.label             / answer_score (float)          : DEL
+survey       / survey.label             / is_correct (boolean)          : DEL
+survey       / survey.label             / question_id (many2one)        : DEL relation: survey.question
 survey       / survey.label             / question_id_2 (many2one)      : DEL relation: survey.question
+survey       / survey.label             / sequence (integer)            : DEL
+survey       / survey.label             / value (char)                  : DEL required
 survey       / survey.question          / allow_value_image (boolean)   : NEW
 survey       / survey.question          / answer_date (date)            : NEW
 survey       / survey.question          / answer_datetime (datetime)    : NEW
@@ -28,7 +32,12 @@ survey       / survey.question          / time_limit (integer)          : NEW
 survey       / survey.question          / triggering_answer_id (many2one): NEW relation: survey.question.answer, hasdefault: compute
 survey       / survey.question          / triggering_question_id (many2one): NEW relation: survey.question, hasdefault: compute
 survey       / survey.question          / user_input_line_ids (one2many): relation is now 'survey.user_input.line' ('survey.user_input_line') [nothing to do]
+survey       / survey.question.answer   / answer_score (float)          : NEW
+survey       / survey.question.answer   / is_correct (boolean)          : NEW
 survey       / survey.question.answer   / matrix_question_id (many2one) : NEW relation: survey.question
+survey       / survey.question.answer   / question_id (many2one)        : NEW relation: survey.question
+survey       / survey.question.answer   / sequence (integer)            : NEW hasdefault: default
+survey       / survey.question.answer   / value (char)                  : NEW required
 survey       / survey.question.answer   / value_image (binary)          : NEW attachment: True
 survey       / survey.survey            / background_image (binary)     : NEW attachment: True
 survey       / survey.survey            / category (selection)          : DEL required, selection_keys: ['default']
@@ -60,15 +69,30 @@ survey       / survey.user_input        / scoring_total (float)         : NEW is
 survey       / survey.user_input        / state (selection)             : selection_keys is now '['done', 'in_progress', 'new']' ('['done', 'new', 'skip']')
 survey       / survey.user_input        / token (char)                  : DEL required
 survey       / survey.user_input        / user_input_line_ids (one2many): relation is now 'survey.user_input.line' ('survey.user_input_line') [nothing to do]
+survey       / survey.user_input.line   / answer_is_correct (boolean)   : NEW
+survey       / survey.user_input.line   / answer_score (float)          : NEW
+survey       / survey.user_input.line   / answer_type (selection)       : NEW selection_keys: ['char_box', 'date', 'datetime', 'numerical_box', 'suggestion', 'text_box']
 survey       / survey.user_input.line   / matrix_row_id (many2one)      : NEW relation: survey.question.answer
+survey       / survey.user_input.line   / question_id (many2one)        : NEW relation: survey.question, required
+survey       / survey.user_input.line   / question_sequence (integer)   : NEW isrelated: related, stored
+survey       / survey.user_input.line   / skipped (boolean)             : NEW
 survey       / survey.user_input.line   / suggested_answer_id (many2one): NEW relation: survey.question.answer
+survey       / survey.user_input.line   / survey_id (many2one)          : NEW relation: survey.survey, isrelated: related, stored
+survey       / survey.user_input.line   / user_input_id (many2one)      : NEW relation: survey.user_input, required
 survey       / survey.user_input.line   / value_char_box (char)         : NEW
+survey       / survey.user_input.line   / value_date (date)             : NEW
+survey       / survey.user_input.line   / value_datetime (datetime)     : NEW
 survey       / survey.user_input.line   / value_numerical_box (float)   : NEW
 survey       / survey.user_input.line   / value_text_box (text)         : NEW
-survey       / survey.user_input_line   / _order                        : _order is now 'question_sequence, id' ('question_sequence,id')
-survey       / survey.user_input_line   / answer_is_correct (boolean)   : is now stored
-survey       / survey.user_input_line   / answer_is_correct (boolean)   : not a function anymore
-survey       / survey.user_input_line   / answer_type (selection)       : selection_keys is now '['char_box', 'date', 'datetime', 'numerical_box', 'suggestion', 'text_box']' ('['date', 'datetime', 'free_text', 'number', 'suggestion', 'text']')
+survey       / survey.user_input_line   / answer_score (float)          : DEL
+survey       / survey.user_input_line   / answer_type (selection)       : DEL selection_keys: ['date', 'datetime', 'free_text', 'number', 'suggestion', 'text']
+survey       / survey.user_input_line   / question_id (many2one)        : DEL relation: survey.question, required
+survey       / survey.user_input_line   / question_sequence (integer)   : DEL
+survey       / survey.user_input_line   / skipped (boolean)             : DEL
+survey       / survey.user_input_line   / survey_id (many2one)          : DEL relation: survey.survey
+survey       / survey.user_input_line   / user_input_id (many2one)      : DEL relation: survey.user_input, required
+survey       / survey.user_input_line   / value_date (date)             : DEL
+survey       / survey.user_input_line   / value_datetime (datetime)     : DEL
 survey       / survey.user_input_line   / value_free_text (text)        : DEL
 survey       / survey.user_input_line   / value_number (float)          : DEL
 survey       / survey.user_input_line   / value_suggested (many2one)    : DEL relation: survey.label

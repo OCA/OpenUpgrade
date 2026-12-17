@@ -1,4 +1,6 @@
 ---Models in module 'auth_signup'---
 ---Fields in module 'auth_signup'---
+auth_signup  / res.partner              / signup_token (char)           : not stored anymore
+auth_signup  / res.partner              / signup_token (char)           : now a function
 ---XML records in module 'auth_signup'---
 NEW ir.actions.server: auth_signup.action_send_password_reset_instructions

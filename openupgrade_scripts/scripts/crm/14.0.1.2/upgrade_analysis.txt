@@ -1,5 +1,5 @@
 ---Models in module 'crm'---
-obsolete model crm.lead.tag (renamed to crm.tag in module sales_team)
+obsolete model crm.lead.tag
 obsolete model crm.partner.binding [transient]
 new model crm.recurring.plan
 ---Fields in module 'crm'---
@@ -19,11 +19,8 @@ crm          / crm.lead                 / recurring_revenue_monthly (float): NEW
 crm          / crm.lead                 / recurring_revenue_monthly_prorated (float): NEW isfunction: function, stored
 crm          / crm.lead                 / tag_ids (many2many)           : relation is now 'crm.tag' ('crm.lead.tag') [nothing to do]
 crm          / crm.lead                 / tag_ids (many2many)           : table is now 'crm_tag_rel' ('crm_lead_tag_rel')
-crm          / crm.lead.tag             / __last_update (datetime)      : module is now 'sales_team' ('crm')
-crm          / crm.lead.tag             / _order                        : module is now 'sales_team' ('crm')
-crm          / crm.lead.tag             / color (integer)               : module is now 'sales_team' ('crm')
-crm          / crm.lead.tag             / display_name (char)           : module is now 'sales_team' ('crm')
-crm          / crm.lead.tag             / name (char)                   : module is now 'sales_team' ('crm')
+crm          / crm.lead.tag             / color (integer)               : DEL
+crm          / crm.lead.tag             / name (char)                   : DEL required
 crm          / crm.recurring.plan       / active (boolean)              : NEW hasdefault: default
 crm          / crm.recurring.plan       / name (char)                   : NEW required
 crm          / crm.recurring.plan       / number_of_months (integer)    : NEW required

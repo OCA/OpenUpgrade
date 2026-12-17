@@ -3,6 +3,7 @@ obsolete model stock.change.standard.price [transient]
 new model stock.valuation.layer.revaluation [transient]
 ---Fields in module 'stock_account'---
 ---XML records in module 'stock_account'---
+ir.actions.act_window: stock_account.stock_valuation_layer_action (deleted domain)
 DEL ir.actions.act_window: stock_account.action_stock_inventory_valuation
 DEL ir.actions.act_window: stock_account.action_view_change_standard_price
 NEW ir.model.access: stock_account.access_account_journal_stock_manager
@@ -10,7 +11,10 @@ NEW ir.model.access: stock_account.access_stock_move_invoicing_payments_readonly
 NEW ir.model.access: stock_account.access_stock_picking_invoicing_payments_readonly
 NEW ir.model.access: stock_account.access_stock_valuation_layer_revaluation
 DEL ir.model.access: stock_account.access_account_tag_stock_user
-ir.rule: stock_account.stock_valuation_layer_company_rule (noupdate) (noupdate switched)
+ir.property: stock_account.default_category_cost_method (noupdate switched)
+ir.property: stock_account.default_category_valuation (noupdate switched)
+ir.property: stock_account.property_stock_account_input_categ_id (noupdate switched)
+ir.property: stock_account.property_stock_account_output_categ_id (noupdate switched)
 NEW ir.ui.view: stock_account.stock_account_report_product_product_replenishment
 NEW ir.ui.view: stock_account.stock_valuation_layer_revaluation_form_view
 DEL ir.ui.view: stock_account.product_product_normal_form_view_inherit

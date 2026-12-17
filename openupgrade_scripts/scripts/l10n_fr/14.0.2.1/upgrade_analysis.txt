@@ -1,6 +1,8 @@
 ---Models in module 'l10n_fr'---
 ---Fields in module 'l10n_fr'---
 ---XML records in module 'l10n_fr'---
+account.account.tag: l10n_fr.account_fr_tag_charges_sociales (noupdate switched)
+account.account.tag: l10n_fr.account_fr_tag_salaires (noupdate switched)
 NEW account.account.template: l10n_fr.pcg_44521
 NEW account.account.template: l10n_fr.pcg_4453
 NEW account.account.template: l10n_fr.pcg_44531
@@ -235,6 +237,12 @@ NEW account.group.template: l10n_fr.pcg_787
 NEW account.group.template: l10n_fr.pcg_7872
 NEW account.group.template: l10n_fr.pcg_79
 NEW account.reconcile.model.line.template: l10n_fr.bank_charges_reconcile_model_line
+account.tax.group: l10n_fr.tax_group_tva_0 (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_10 (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_20 (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_21 (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_55 (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_85 (noupdate switched)
 DEL account.tax.group: l10n_fr.tax_group_intra_10 (noupdate)
 DEL account.tax.group: l10n_fr.tax_group_intra_20 (noupdate)
 DEL account.tax.group: l10n_fr.tax_group_intra_21 (noupdate)
@@ -302,6 +310,7 @@ NEW account.tax.report.line: l10n_fr.tax_report_F5
 NEW account.tax.report.line: l10n_fr.tax_report_F6
 NEW account.tax.report.line: l10n_fr.tax_report_F7
 NEW account.tax.report.line: l10n_fr.tax_report_F8
+NEW account.tax.report.line: l10n_fr.tax_report_F9
 NEW account.tax.report.line: l10n_fr.tax_report_I1_base
 NEW account.tax.report.line: l10n_fr.tax_report_I1_taxe
 NEW account.tax.report.line: l10n_fr.tax_report_I2_base
@@ -318,12 +327,52 @@ NEW account.tax.report.line: l10n_fr.tax_report_P1_base
 NEW account.tax.report.line: l10n_fr.tax_report_P1_taxe
 NEW account.tax.report.line: l10n_fr.tax_report_P2_base
 NEW account.tax.report.line: l10n_fr.tax_report_P2_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T1_base
+NEW account.tax.report.line: l10n_fr.tax_report_T1_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T2_base
+NEW account.tax.report.line: l10n_fr.tax_report_T2_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T3_base
+NEW account.tax.report.line: l10n_fr.tax_report_T3_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T4_base
+NEW account.tax.report.line: l10n_fr.tax_report_T4_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T5_base
+NEW account.tax.report.line: l10n_fr.tax_report_T5_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T6_base
+NEW account.tax.report.line: l10n_fr.tax_report_T6_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_T7_base
+NEW account.tax.report.line: l10n_fr.tax_report_T7_taxe
+NEW account.tax.report.line: l10n_fr.tax_report_TD
+NEW account.tax.report.line: l10n_fr.tax_report_TICC
+NEW account.tax.report.line: l10n_fr.tax_report_TICFE
+NEW account.tax.report.line: l10n_fr.tax_report_TICGN
+NEW account.tax.report.line: l10n_fr.tax_report_TIC_total
+NEW account.tax.report.line: l10n_fr.tax_report_X1
+NEW account.tax.report.line: l10n_fr.tax_report_X2
+NEW account.tax.report.line: l10n_fr.tax_report_X3
+NEW account.tax.report.line: l10n_fr.tax_report_X4
+NEW account.tax.report.line: l10n_fr.tax_report_X5
+NEW account.tax.report.line: l10n_fr.tax_report_Y1
+NEW account.tax.report.line: l10n_fr.tax_report_Y2
+NEW account.tax.report.line: l10n_fr.tax_report_Y3
+NEW account.tax.report.line: l10n_fr.tax_report_Y4
+NEW account.tax.report.line: l10n_fr.tax_report_Y5
+NEW account.tax.report.line: l10n_fr.tax_report_Y6
+NEW account.tax.report.line: l10n_fr.tax_report_Z1
+NEW account.tax.report.line: l10n_fr.tax_report_Z2
+NEW account.tax.report.line: l10n_fr.tax_report_Z3
+NEW account.tax.report.line: l10n_fr.tax_report_Z4
+NEW account.tax.report.line: l10n_fr.tax_report_Z5
 NEW account.tax.report.line: l10n_fr.tax_report_credit
+NEW account.tax.report.line: l10n_fr.tax_report_credit_constate
+NEW account.tax.report.line: l10n_fr.tax_report_credit_impute
 NEW account.tax.report.line: l10n_fr.tax_report_decompte_tva
+NEW account.tax.report.line: l10n_fr.tax_report_determination
 NEW account.tax.report.line: l10n_fr.tax_report_montant_op_realisees
 NEW account.tax.report.line: l10n_fr.tax_report_op_imposables_ht
 NEW account.tax.report.line: l10n_fr.tax_report_op_non_imposables
-NEW account.tax.report.line: l10n_fr.tax_report_taxes_a_payer
+NEW account.tax.report.line: l10n_fr.tax_report_regularisation
+NEW account.tax.report.line: l10n_fr.tax_report_reliquat
+NEW account.tax.report.line: l10n_fr.tax_report_tic_tax
 NEW account.tax.report.line: l10n_fr.tax_report_tva_brute
 NEW account.tax.report.line: l10n_fr.tax_report_tva_brute_autre
 NEW account.tax.report.line: l10n_fr.tax_report_tva_brute_dom
@@ -457,3 +506,4 @@ DEL account.tax.template: l10n_fr.tva_intra_normale
 DEL account.tax.template: l10n_fr.tva_intra_reduite
 DEL account.tax.template: l10n_fr.tva_intra_specifique
 DEL account.tax.template: l10n_fr.tva_intra_super_reduite
+NEW ir.config_parameter: l10n_fr.display_name_in_footer_param

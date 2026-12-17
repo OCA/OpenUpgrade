@@ -3,6 +3,9 @@
 sale_crm     / sale.order               / tag_ids (many2many)           : module is now 'sale' ('sale_crm')
 sale_crm     / sale.order               / tag_ids (many2many)           : relation is now 'crm.tag' ('crm.lead.tag') [nothing to do]
 ---XML records in module 'sale_crm'---
+ir.actions.act_window: crm.crm_lead_opportunities (deleted domain)
+ir.actions.act_window: sale_crm.sale_action_quotations_new (deleted domain)
+ir.actions.act_window: sales_team.mail_activity_type_action_config_sales (deleted domain)
 NEW ir.model.access: sale_crm.access_crm_quotation_partner
 DEL ir.ui.view: sale_crm.view_order_tree
 DEL ir.ui.view: sale_crm.view_quotation_tree

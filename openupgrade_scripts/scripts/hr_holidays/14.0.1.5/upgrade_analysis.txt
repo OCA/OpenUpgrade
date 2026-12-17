@@ -1,4 +1,5 @@
 ---Models in module 'hr_holidays'---
+model hr.leave.report.calendar (moved from hr_holidays_calendar) [sql_view]
 ---Fields in module 'hr_holidays'---
 hr_holidays  / hr.employee              / hr_icon_display (False)       : NEW selection_keys: ['presence_absent', 'presence_absent_active', 'presence_holiday_absent', 'presence_holiday_present', 'presence_present', 'presence_to_define', 'presence_undetermined'], mode: modify
 hr_holidays  / hr.leave                 / category_id (many2one)        : now a function
@@ -27,7 +28,6 @@ NEW ir.actions.act_window.view: hr_holidays.action_view_activity_manager_approve
 NEW ir.actions.act_window.view: hr_holidays.action_view_calendar_manager_approve
 NEW ir.model.access: hr_holidays.access_hr_holidays_summary_employee
 NEW ir.model.access: hr_holidays.access_hr_leave_report_calendar [renamed from hr_holidays_calendar module]
-DEL ir.model.access: hr_holidays_calendar.access_hr_leave_report_calendar [renamed to hr_holidays module]
 ir.rule: hr_holidays.hr_holidays_status_rule_multi_company (noupdate) (noupdate switched)
 NEW ir.rule: hr_holidays.hr_leav_allocation_rule_employee_unlink (noupdate)
 ir.rule: hr_holidays.hr_leave_allocation_rule_employee (noupdate) (noupdate switched)
@@ -48,7 +48,6 @@ ir.rule: hr_holidays.hr_leave_rule_responsible_update (noupdate) (noupdate switc
 ir.rule: hr_holidays.hr_leave_rule_user_read (noupdate) (noupdate switched)
 ir.rule: hr_holidays.resource_leaves_base_user (noupdate) (noupdate switched)
 ir.rule: hr_holidays.resource_leaves_holidays_user (noupdate) (noupdate switched)
-DEL ir.rule: hr_holidays_calendar.hr_leave_report_calendar_rule_multi_company [renamed to hr_holidays module]
 DEL ir.ui.menu: hr_holidays.hr_holidays_menu_manager_all
 DEL ir.ui.menu: hr_holidays.hr_holidays_menu_manager_all_allocations
 DEL ir.ui.menu: hr_holidays.hr_holidays_menu_manager_approve
@@ -66,5 +65,3 @@ NEW ir.ui.view: hr_holidays.hr_leave_view_search_manager
 NEW ir.ui.view: hr_holidays.hr_leave_view_search_my
 NEW ir.ui.view: hr_holidays.view_employee_tree_inherit_leave
 DEL ir.ui.view: hr_holidays.hr_leave_view_form_manager_approve
-DEL ir.ui.view: hr_holidays_calendar.hr_leave_report_calendar_view
-DEL ir.ui.view: hr_holidays_calendar.hr_leave_report_calendar_view_form

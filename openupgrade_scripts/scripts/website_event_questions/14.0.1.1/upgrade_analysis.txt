@@ -1,12 +1,18 @@
 ---Models in module 'website_event_questions'---
-obsolete model event.answer (renamed to event.question.answer)
+obsolete model event.answer
 obsolete model event.question.report [sql_view]
-new model event.question.answer (renamed from event.answer)
+new model event.question.answer
 ---Fields in module 'website_event_questions'---
+website_event_questions / event.answer             / name (char)                   : DEL required
+website_event_questions / event.answer             / question_id (many2one)        : DEL relation: event.question, required
+website_event_questions / event.answer             / sequence (integer)            : DEL
 website_event_questions / event.question           / answer_ids (one2many)         : relation is now 'event.question.answer' ('event.answer') [nothing to do]
 website_event_questions / event.question           / is_individual (boolean)       : DEL
 website_event_questions / event.question           / once_per_order (boolean)      : NEW
 website_event_questions / event.question           / question_type (selection)     : NEW required, selection_keys: ['simple_choice', 'text_box'], hasdefault: default
+website_event_questions / event.question.answer    / name (char)                   : NEW required
+website_event_questions / event.question.answer    / question_id (many2one)        : NEW relation: event.question, required
+website_event_questions / event.question.answer    / sequence (integer)            : NEW hasdefault: default
 website_event_questions / event.registration       / answer_ids (many2many)        : DEL relation: event.answer
 website_event_questions / event.registration       / registration_answer_ids (one2many): NEW relation: event.registration.answer
 website_event_questions / event.registration.answer / event_answer_id (many2one)    : DEL relation: event.answer, required
@@ -26,10 +32,10 @@ DEL ir.model.access: website_event_questions.event_answer_event_user
 DEL ir.model.access: website_event_questions.event_question_report_all
 DEL ir.model.access: website_event_questions.event_registration_answer_all
 NEW ir.model.constraint: website_event_questions.constraint_event_registration_answer_value_check
-NEW ir.rule: website_event_questions.ir_rule_event_question_answer_event_user (noupdate)
-NEW ir.rule: website_event_questions.ir_rule_event_question_answer_published (noupdate)
-NEW ir.rule: website_event_questions.ir_rule_event_question_event_user (noupdate)
-NEW ir.rule: website_event_questions.ir_rule_event_question_published (noupdate)
+NEW ir.rule: website_event_questions.ir_rule_event_question_answer_event_user
+NEW ir.rule: website_event_questions.ir_rule_event_question_answer_published
+NEW ir.rule: website_event_questions.ir_rule_event_question_event_user
+NEW ir.rule: website_event_questions.ir_rule_event_question_published
 DEL ir.ui.menu: website_event_questions.menu_report_event_questions
 NEW ir.ui.view: website_event_questions.assets_tests
 NEW ir.ui.view: website_event_questions.event_event_view_form

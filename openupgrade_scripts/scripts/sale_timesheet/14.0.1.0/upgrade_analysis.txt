@@ -39,7 +39,12 @@ sale_timesheet / sale.order.line          / is_service (boolean)          : modu
 sale_timesheet / sale.order.line          / project_id (many2one)         : module is now 'sale_project' ('sale_timesheet')
 sale_timesheet / sale.order.line          / task_id (many2one)            : module is now 'sale_project' ('sale_timesheet')
 ---XML records in module 'sale_timesheet'---
+ir.actions.act_window: sale_timesheet.action_timesheet_from_invoice (deleted domain)
 NEW ir.actions.act_window: sale_timesheet.project_task_action_multi_create_sale_order
+ir.actions.act_window: sale_timesheet.timesheet_action_billing_report (deleted domain)
+ir.actions.act_window: sale_timesheet.timesheet_action_from_plan (deleted domain)
+ir.actions.act_window: sale_timesheet.timesheet_action_from_sales_order (deleted domain)
+ir.actions.act_window: sale_timesheet.timesheet_action_plan_pivot (deleted domain)
 NEW ir.actions.act_window.view: sale_timesheet.timesheet_action_view_report_by_billing_rate_graph
 NEW ir.actions.act_window.view: sale_timesheet.timesheet_action_view_report_by_billing_rate_pivot
 DEL ir.filters: sale_timesheet.ir_filter_project_profitability_report_manager_and_product
@@ -50,7 +55,9 @@ NEW ir.model.access: sale_timesheet.access_project_create_sale_order_line
 NEW ir.model.access: sale_timesheet.access_project_task_create_sale_order
 DEL ir.model.access: sale_timesheet.access_sale_order_line_project_manager [renamed to sale_project module]
 DEL ir.model.access: sale_timesheet.access_sale_order_project_manager [renamed to sale_project module]
+ir.model.constraint: sale_timesheet.constraint_project_create_sale_order_line_unique_employee_per_wizard (changed definition: is now 'False' ('unique(wizard_id,employee_id)'))
 NEW ir.model.constraint: sale_timesheet.constraint_project_project_timesheet_product_required_if_billable_and_time
+ir.model.constraint: sale_timesheet.constraint_project_sale_line_employee_map_uniqueness_employee (changed definition: is now 'False' ('unique(project_id,employee_id)'))
 DEL ir.model.constraint: sale_timesheet.constraint_project_project_sale_order_required_if_sale_line [renamed to sale_project module]
 DEL ir.rule: sale_timesheet.sale_order_line_rule_project_manager [renamed to sale_project module] (noupdate)
 NEW ir.ui.view: sale_timesheet.portal_my_timesheets_inherit
@@ -68,4 +75,4 @@ NEW ir.ui.view: sale_timesheet.view_task_form2_inherit_sale_timesheet
 DEL ir.ui.view: sale_timesheet.project_task_view_form_inherit_sale_line_editable
 DEL ir.ui.view: sale_timesheet.project_task_view_form_sale_order
 DEL ir.ui.view: sale_timesheet.project_task_view_search
-NEW product.product: sale_timesheet.time_product (noupdate)
+NEW product.product: sale_timesheet.time_product
