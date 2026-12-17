@@ -57,7 +57,15 @@ NEW account.account.tag: l10n_in.tax_tag_state_cess
 NEW account.account.tag: l10n_in.tax_tag_zero_rated
 NEW account.account.template: l10n_in.p10059
 NEW account.account.template: l10n_in.p11239
-DEL account.tax.report: l10n_in.tax_report [renamed to l10n_hr_euro module]
+account.tax.group: l10n_in.cess_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.cgst_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.exempt_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.gst_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.igst_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.nil_rated_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.non_gst_supplies_group (noupdate) (noupdate switched)
+account.tax.group: l10n_in.sgst_group (noupdate) (noupdate switched)
+DEL account.tax.report: l10n_in.tax_report
 DEL account.tax.report.line: l10n_in.tax_report_line_cess
 DEL account.tax.report.line: l10n_in.tax_report_line_cess_rc
 DEL account.tax.report.line: l10n_in.tax_report_line_cgst
@@ -84,3 +92,28 @@ NEW ir.ui.menu: l10n_in.l10n_in_audit_trail_report_menu
 NEW ir.ui.view: l10n_in.place_of_supply
 NEW ir.ui.view: l10n_in.view_message_tree_audit_log
 NEW ir.ui.view: l10n_in.view_message_tree_audit_log_search
+uom.uom: uom.product_uom_cm (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_cubic_foot (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_cubic_inch (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_cubic_meter (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_day (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_dozen (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_floz (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_foot (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_gal (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_gram (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_hour (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_inch (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_kgm (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_km (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_lb (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_litre (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_meter (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_mile (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_millimeter (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_oz (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_qt (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_ton (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_unit (noupdate) (noupdate switched)
+uom.uom: uom.uom_square_foot (noupdate) (noupdate switched)
+uom.uom: uom.uom_square_meter (noupdate) (noupdate switched)

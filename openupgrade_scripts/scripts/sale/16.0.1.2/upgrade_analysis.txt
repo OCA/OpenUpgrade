@@ -1,14 +1,16 @@
 ---Models in module 'sale'---
 obsolete model report.all.channels.sales [sql_view]
 obsolete model report.sale.report_saleproforma [abstract]
-obsolete model sale.payment.acquirer.onboarding.wizard (renamed to sale.payment.provider.onboarding.wizard) [transient]
-new model sale.payment.provider.onboarding.wizard (renamed from sale.payment.acquirer.onboarding.wizard) [transient]
+obsolete model sale.payment.acquirer.onboarding.wizard [transient]
+new model sale.payment.provider.onboarding.wizard [transient]
 ---Fields in module 'sale'---
 sale         / account.analytic.applicability / business_domain (False)       : NEW selection_keys: ['bill', 'expense', 'general', 'invoice', 'purchase_order', 'sale_order'], mode: modify
 sale         / account.bank.statement.line / partner_shipping_id (many2one): module is now 'account' ('sale')
 sale         / account.move             / partner_shipping_id (many2one): module is now 'account' ('sale')
 sale         / account.move.line        / is_downpayment (boolean)      : NEW
 sale         / account.payment          / partner_shipping_id (many2one): module is now 'account' ('sale')
+sale         / payment.acquirer         / so_reference_type (selection) : DEL selection_keys: ['partner', 'so_name']
+sale         / payment.provider         / so_reference_type (selection) : NEW selection_keys: ['partner', 'so_name'], hasdefault: default
 sale         / sale.order               / show_update_fpos (boolean)    : NEW
 sale         / sale.order               / show_update_pricelist (boolean): not stored anymore
 sale         / sale.order.line          / analytic_distribution (json)  : NEW hasdefault: compute
@@ -23,8 +25,9 @@ sale         / sale.order.line          / qty_delivered_manual (float)  : DEL
 NEW ir.actions.act_window: sale.action_open_sale_payment_provider_onboarding_wizard
 DEL ir.actions.act_window: sale.action_open_sale_onboarding_payment_acquirer_wizard
 DEL ir.actions.act_window: sale.action_sale_order_form_view
-ir.actions.server: sale.model_sale_order_action_share (noupdate switched)
+ir.config_parameter: sale.default_confirmation_template (noupdate) (noupdate switched)
 NEW ir.config_parameter: sale.default_invoice_email_template (noupdate)
+ir.cron: sale.send_invoice_cron (noupdate) (noupdate switched)
 NEW ir.model.access: sale.access_product_product_attribute_custom_value_sale_user
 NEW ir.model.access: sale.access_product_tag_sale_manager
 NEW ir.model.access: sale.access_sale_payment_provider_onboarding_wizard
@@ -37,18 +40,50 @@ DEL ir.model.access: sale.access_product_product_attribute_custom_value_sale_man
 DEL ir.model.access: sale.access_report_all_channels_sales
 DEL ir.model.access: sale.access_sale_payment_acquirer_onboarding_wizard
 DEL ir.model.access: sale.access_sale_report_manager
-ir.model.constraint: sale.constraint_sale_order_date_order_conditional_required (changed definition: is now 'check((state in('sale','done') and date_order is not null) or state not in('sale','done'))' ('check((state in('sale','done') and date_order is not null) or state not in('sale','done') )'))
+ir.rule: sale.account_invoice_line_rule_see_all (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_line_rule_see_personal (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_report_rule_see_all (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_report_rule_see_personal (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_rule_see_all (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_rule_see_personal (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_send_rule_see_all (noupdate) (noupdate switched)
+ir.rule: sale.account_invoice_send_rule_see_personal (noupdate) (noupdate switched)
+ir.rule: sale.payment_token_salesman_rule (noupdate) (noupdate switched)
+ir.rule: sale.payment_transaction_salesman_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_advance_payment_inv_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_cancel_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_comp_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_line_comp_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_line_personal_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_line_rule_portal (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_line_see_all (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_personal_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_report_comp_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_report_personal_rule (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_report_see_all (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_rule_portal (noupdate) (noupdate switched)
+ir.rule: sale.sale_order_see_all (noupdate) (noupdate switched)
 NEW ir.rule: sale.sale_payment_provider_onboarding_wizard_rule (noupdate)
-DEL ir.rule: sale.sale_payment_acquirer_onboarding_wizard_rule (noupdate)
+DEL ir.rule: sale.sale_payment_acquirer_onboarding_wizard_rule
+ir.sequence: sale.seq_sale_order (noupdate) (noupdate switched)
 NEW ir.ui.menu: sale.menu_product_attribute_action [renamed from sale_management module]
 DEL ir.ui.menu: sale.menu_product
 DEL ir.ui.menu: sale.menu_report_product_all
 NEW ir.ui.view: sale.payment_provider_form
 DEL ir.ui.view: sale.acquirer_form_inherit_sale
-DEL ir.ui.view: sale.mail_notification_paynow_online (noupdate)
+DEL ir.ui.view: sale.mail_notification_paynow_online
 DEL ir.ui.view: sale.product_template_form_view_invoice_policy
 DEL ir.ui.view: sale.product_template_sale_form_view
 DEL ir.ui.view: sale.report_invoice_document_inherit_sale
 DEL ir.ui.view: sale.sale_onboarding_order_confirmation_form
+mail.activity.type: sale.mail_act_sale_upsell (noupdate) (noupdate switched)
+mail.message.subtype: sale.mt_order_confirmed (noupdate) (noupdate switched)
+mail.message.subtype: sale.mt_order_sent (noupdate) (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_invoice_confirmed (noupdate) (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_invoice_created (noupdate) (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_order_confirmed (noupdate) (noupdate switched)
+mail.message.subtype: sale.mt_salesteam_order_sent (noupdate) (noupdate switched)
+mail.template: sale.email_template_edi_sale (noupdate) (noupdate switched)
 NEW mail.template: sale.mail_template_sale_cancellation (noupdate)
+mail.template: sale.mail_template_sale_confirmation (noupdate) (noupdate switched)
 DEL res.groups: sale.group_delivery_invoice_address [renamed to account module]

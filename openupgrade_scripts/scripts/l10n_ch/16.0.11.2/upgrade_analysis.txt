@@ -2,6 +2,27 @@
 new model l10n_ch.qr_invoice.wizard [transient]
 ---Fields in module 'l10n_ch'---
 ---XML records in module 'l10n_ch'---
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_10 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_14 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_15 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_17 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_1_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_2_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_3 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_3_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_4 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_4_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_5 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_5_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_6 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_6_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_7_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_8_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_9 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_9_2024 (noupdate) (noupdate switched)
+account.fiscal.position.template: l10n_ch.fiscal_position_template_1 (noupdate) (noupdate switched)
+account.fiscal.position.template: l10n_ch.fiscal_position_template_import (noupdate) (noupdate switched)
+NEW account.report: l10n_ch.tax_report
 NEW account.report.column: l10n_ch.tax_report_balance
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_205_tag
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_220_289_tag
@@ -35,6 +56,103 @@ NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_500_formula
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_510_formula
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_900_tag
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_910_tag
+NEW account.report.line: l10n_ch.account_tax_report_line_calc_impot
+NEW account.report.line: l10n_ch.account_tax_report_line_chiffre_af
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_200
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_205
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_220_289
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_221
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_225
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_230
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_235
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_280
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_289
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_299
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_302a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_302b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_303a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_303b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_312a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_312b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_313a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_313b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_342a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_342b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_343a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_343b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_382a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_382b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_383a
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_383b
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_399
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_400
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_405
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_410
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_415
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_420
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_479
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_500
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_510
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_900
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_910
+NEW account.report.line: l10n_ch.account_tax_report_line_chtax_autres_mouv
+NEW account.report.line: l10n_ch.account_tax_report_line_supplies_1
+NEW account.report.line: l10n_ch.account_tax_report_line_supplies_2
+NEW account.report.line: l10n_ch.account_tax_report_line_tax_amount_1
+NEW account.report.line: l10n_ch.account_tax_report_line_tax_amount_2
+account.tax.group: l10n_ch.tax_group_tva_0 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_100 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_25 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_37 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_77 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_vat_26 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_vat_38 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_vat_81 (noupdate) (noupdate switched)
+DEL account.tax.report: l10n_ch.tax_report
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_calc_impot
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chiffre_af
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_200
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_205
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_220_289
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_221
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_225
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_230
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_235
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_280
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_289
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_299
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_302a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_302b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_303a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_303b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_312a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_312b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_313a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_313b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_342a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_342b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_343a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_343b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_382a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_382b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_383a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_383b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_399
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_400
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_405
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_410
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_415
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_420
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_479
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_500
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_510
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_900
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_910
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_autres_mouv
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_supplies_1
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_supplies_2
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_tax_amount_1
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_tax_amount_2
 NEW ir.actions.act_window: l10n_ch.l10n_ch_qr_invoice_wizard
 NEW ir.actions.report: l10n_ch.l10n_ch_qr_header
 NEW ir.actions.server: l10n_ch.l10n_ch_qr_server_action

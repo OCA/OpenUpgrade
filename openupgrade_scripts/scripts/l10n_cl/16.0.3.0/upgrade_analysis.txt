@@ -4,6 +4,7 @@ l10n_cl      / l10n_latam.document.type / internal_type (False)         : select
 l10n_cl      / l10n_latam.document.type / l10n_cl_active (boolean)      : NEW
 l10n_cl      / res.partner              / l10n_cl_activity_description (char): NEW
 ---XML records in module 'l10n_cl'---
+NEW account.report: l10n_cl.tax_report
 NEW account.report.column: l10n_cl.tax_report_balance
 NEW account.report.expression: l10n_cl.tax_report_base_ila_compras_tag
 NEW account.report.expression: l10n_cl.tax_report_base_ila_ventas_tag
@@ -35,6 +36,72 @@ NEW account.report.expression: l10n_cl.tax_report_tax_ila_compras_tag
 NEW account.report.expression: l10n_cl.tax_report_tax_ila_ventas_tag
 NEW account.report.expression: l10n_cl.tax_report_ventas_exentas_tag
 NEW account.report.expression: l10n_cl.tax_report_ventas_netas_gravadas_c_iva_tag
+NEW account.report.line: l10n_cl.tax_report_base_ila_compras
+NEW account.report.line: l10n_cl.tax_report_base_ila_ventas
+NEW account.report.line: l10n_cl.tax_report_base_imponible_ventas
+NEW account.report.line: l10n_cl.tax_report_base_retencion_segunda_categ
+NEW account.report.line: l10n_cl.tax_report_compras_activo_fijo
+NEW account.report.line: l10n_cl.tax_report_compras_activo_fijo_no_recup
+NEW account.report.line: l10n_cl.tax_report_compras_activo_fijo_uso_comun
+NEW account.report.line: l10n_cl.tax_report_compras_iva_activo_fijo
+NEW account.report.line: l10n_cl.tax_report_compras_iva_activo_fijo_no_recup
+NEW account.report.line: l10n_cl.tax_report_compras_iva_activo_fijo_uso_comun
+NEW account.report.line: l10n_cl.tax_report_compras_iva_no_recup
+NEW account.report.line: l10n_cl.tax_report_compras_iva_recup
+NEW account.report.line: l10n_cl.tax_report_compras_iva_supermercado
+NEW account.report.line: l10n_cl.tax_report_compras_iva_uso_comun
+NEW account.report.line: l10n_cl.tax_report_compras_netas_gr_iva_no_recuperable
+NEW account.report.line: l10n_cl.tax_report_compras_netas_gr_iva_recup
+NEW account.report.line: l10n_cl.tax_report_compras_netas_gr_iva_uso_comun
+NEW account.report.line: l10n_cl.tax_report_compras_no_gravadas_iva
+NEW account.report.line: l10n_cl.tax_report_compras_supermercado
+NEW account.report.line: l10n_cl.tax_report_impuestos_originados_venta
+NEW account.report.line: l10n_cl.tax_report_impuestos_pagados_compra
+NEW account.report.line: l10n_cl.tax_report_impuestos_renta
+NEW account.report.line: l10n_cl.tax_report_iva_debito_fiscal
+NEW account.report.line: l10n_cl.tax_report_ppm
+NEW account.report.line: l10n_cl.tax_report_retencion_segunda_categ
+NEW account.report.line: l10n_cl.tax_report_retencion_total_compras
+NEW account.report.line: l10n_cl.tax_report_tax_ila_compras
+NEW account.report.line: l10n_cl.tax_report_tax_ila_ventas
+NEW account.report.line: l10n_cl.tax_report_ventas_exentas
+NEW account.report.line: l10n_cl.tax_report_ventas_netas_gravadas_c_iva
+account.tax.group: l10n_cl.tax_group_2da_categ (noupdate) (noupdate switched)
+account.tax.group: l10n_cl.tax_group_ila (noupdate) (noupdate switched)
+account.tax.group: l10n_cl.tax_group_impuestos_especificos (noupdate) (noupdate switched)
+account.tax.group: l10n_cl.tax_group_iva_19 (noupdate) (noupdate switched)
+account.tax.group: l10n_cl.tax_group_retenciones (noupdate) (noupdate switched)
+DEL account.tax.report: l10n_cl.tax_report
+DEL account.tax.report.line: l10n_cl.tax_report_base_ila_compras
+DEL account.tax.report.line: l10n_cl.tax_report_base_ila_ventas
+DEL account.tax.report.line: l10n_cl.tax_report_base_imponible_ventas
+DEL account.tax.report.line: l10n_cl.tax_report_base_retencion_segunda_categ
+DEL account.tax.report.line: l10n_cl.tax_report_compras_activo_fijo
+DEL account.tax.report.line: l10n_cl.tax_report_compras_activo_fijo_no_recup
+DEL account.tax.report.line: l10n_cl.tax_report_compras_activo_fijo_uso_comun
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_activo_fijo
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_activo_fijo_no_recup
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_activo_fijo_uso_comun
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_no_recup
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_recup
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_supermercado
+DEL account.tax.report.line: l10n_cl.tax_report_compras_iva_uso_comun
+DEL account.tax.report.line: l10n_cl.tax_report_compras_netas_gr_iva_no_recuperable
+DEL account.tax.report.line: l10n_cl.tax_report_compras_netas_gr_iva_recup
+DEL account.tax.report.line: l10n_cl.tax_report_compras_netas_gr_iva_uso_comun
+DEL account.tax.report.line: l10n_cl.tax_report_compras_no_gravadas_iva
+DEL account.tax.report.line: l10n_cl.tax_report_compras_supermercado
+DEL account.tax.report.line: l10n_cl.tax_report_impuestos_originados_venta
+DEL account.tax.report.line: l10n_cl.tax_report_impuestos_pagados_compra
+DEL account.tax.report.line: l10n_cl.tax_report_impuestos_renta
+DEL account.tax.report.line: l10n_cl.tax_report_iva_debito_fiscal
+DEL account.tax.report.line: l10n_cl.tax_report_ppm
+DEL account.tax.report.line: l10n_cl.tax_report_retencion_segunda_categ
+DEL account.tax.report.line: l10n_cl.tax_report_retencion_total_compras
+DEL account.tax.report.line: l10n_cl.tax_report_tax_ila_compras
+DEL account.tax.report.line: l10n_cl.tax_report_tax_ila_ventas
+DEL account.tax.report.line: l10n_cl.tax_report_ventas_exentas
+DEL account.tax.report.line: l10n_cl.tax_report_ventas_netas_gravadas_c_iva
 NEW account.tax.template: l10n_cl.I_IR2C_2021
 NEW account.tax.template: l10n_cl.I_IR2C_2022
 NEW account.tax.template: l10n_cl.I_IR2C_2023
@@ -50,3 +117,230 @@ NEW l10n_latam.document.type: l10n_cl.dc_gd
 NEW l10n_latam.document.type: l10n_cl.dc_gd_dte
 NEW l10n_latam.document.type: l10n_cl.dc_pag
 NEW l10n_latam.document.type: l10n_cl.dc_res_vn_sf
+product.product: l10n_cl.product_product_ad_valorem (noupdate) (noupdate switched)
+res.country: base.ad (noupdate) (noupdate switched)
+res.country: base.af (noupdate) (noupdate switched)
+res.country: base.ag (noupdate) (noupdate switched)
+res.country: base.al (noupdate) (noupdate switched)
+res.country: base.am (noupdate) (noupdate switched)
+res.country: base.ao (noupdate) (noupdate switched)
+res.country: base.ar (noupdate) (noupdate switched)
+res.country: base.at (noupdate) (noupdate switched)
+res.country: base.au (noupdate) (noupdate switched)
+res.country: base.aw (noupdate) (noupdate switched)
+res.country: base.az (noupdate) (noupdate switched)
+res.country: base.bb (noupdate) (noupdate switched)
+res.country: base.bd (noupdate) (noupdate switched)
+res.country: base.be (noupdate) (noupdate switched)
+res.country: base.bf (noupdate) (noupdate switched)
+res.country: base.bg (noupdate) (noupdate switched)
+res.country: base.bi (noupdate) (noupdate switched)
+res.country: base.bj (noupdate) (noupdate switched)
+res.country: base.bm (noupdate) (noupdate switched)
+res.country: base.bo (noupdate) (noupdate switched)
+res.country: base.br (noupdate) (noupdate switched)
+res.country: base.bs (noupdate) (noupdate switched)
+res.country: base.bw (noupdate) (noupdate switched)
+res.country: base.by (noupdate) (noupdate switched)
+res.country: base.ca (noupdate) (noupdate switched)
+res.country: base.cg (noupdate) (noupdate switched)
+res.country: base.ch (noupdate) (noupdate switched)
+res.country: base.ci (noupdate) (noupdate switched)
+res.country: base.ck (noupdate) (noupdate switched)
+res.country: base.cl (noupdate) (noupdate switched)
+res.country: base.cn (noupdate) (noupdate switched)
+res.country: base.co (noupdate) (noupdate switched)
+res.country: base.cr (noupdate) (noupdate switched)
+res.country: base.cu (noupdate) (noupdate switched)
+res.country: base.cv (noupdate) (noupdate switched)
+res.country: base.cy (noupdate) (noupdate switched)
+res.country: base.de (noupdate) (noupdate switched)
+res.country: base.dj (noupdate) (noupdate switched)
+res.country: base.dk (noupdate) (noupdate switched)
+res.country: base.dm (noupdate) (noupdate switched)
+res.country: base.dz (noupdate) (noupdate switched)
+res.country: base.ec (noupdate) (noupdate switched)
+res.country: base.ee (noupdate) (noupdate switched)
+res.country: base.eg (noupdate) (noupdate switched)
+res.country: base.er (noupdate) (noupdate switched)
+res.country: base.es (noupdate) (noupdate switched)
+res.country: base.fi (noupdate) (noupdate switched)
+res.country: base.fj (noupdate) (noupdate switched)
+res.country: base.fm (noupdate) (noupdate switched)
+res.country: base.fr (noupdate) (noupdate switched)
+res.country: base.ga (noupdate) (noupdate switched)
+res.country: base.gd (noupdate) (noupdate switched)
+res.country: base.ge (noupdate) (noupdate switched)
+res.country: base.gg (noupdate) (noupdate switched)
+res.country: base.gh (noupdate) (noupdate switched)
+res.country: base.gi (noupdate) (noupdate switched)
+res.country: base.gl (noupdate) (noupdate switched)
+res.country: base.gm (noupdate) (noupdate switched)
+res.country: base.gn (noupdate) (noupdate switched)
+res.country: base.gq (noupdate) (noupdate switched)
+res.country: base.gr (noupdate) (noupdate switched)
+res.country: base.gt (noupdate) (noupdate switched)
+res.country: base.gu (noupdate) (noupdate switched)
+res.country: base.gy (noupdate) (noupdate switched)
+res.country: base.hn (noupdate) (noupdate switched)
+res.country: base.hr (noupdate) (noupdate switched)
+res.country: base.ht (noupdate) (noupdate switched)
+res.country: base.id (noupdate) (noupdate switched)
+res.country: base.ie (noupdate) (noupdate switched)
+res.country: base.il (noupdate) (noupdate switched)
+res.country: base.in (noupdate) (noupdate switched)
+res.country: base.iq (noupdate) (noupdate switched)
+res.country: base.ir (noupdate) (noupdate switched)
+res.country: base.is (noupdate) (noupdate switched)
+res.country: base.it (noupdate) (noupdate switched)
+res.country: base.je (noupdate) (noupdate switched)
+res.country: base.jm (noupdate) (noupdate switched)
+res.country: base.jo (noupdate) (noupdate switched)
+res.country: base.jp (noupdate) (noupdate switched)
+res.country: base.ke (noupdate) (noupdate switched)
+res.country: base.kh (noupdate) (noupdate switched)
+res.country: base.ki (noupdate) (noupdate switched)
+res.country: base.kp (noupdate) (noupdate switched)
+res.country: base.kr (noupdate) (noupdate switched)
+res.country: base.kw (noupdate) (noupdate switched)
+res.country: base.la (noupdate) (noupdate switched)
+res.country: base.li (noupdate) (noupdate switched)
+res.country: base.lk (noupdate) (noupdate switched)
+res.country: base.lr (noupdate) (noupdate switched)
+res.country: base.ls (noupdate) (noupdate switched)
+res.country: base.lt (noupdate) (noupdate switched)
+res.country: base.lv (noupdate) (noupdate switched)
+res.country: base.ly (noupdate) (noupdate switched)
+res.country: base.ma (noupdate) (noupdate switched)
+res.country: base.mc (noupdate) (noupdate switched)
+res.country: base.md (noupdate) (noupdate switched)
+res.country: base.me (noupdate) (noupdate switched)
+res.country: base.mg (noupdate) (noupdate switched)
+res.country: base.mh (noupdate) (noupdate switched)
+res.country: base.ml (noupdate) (noupdate switched)
+res.country: base.mn (noupdate) (noupdate switched)
+res.country: base.mo (noupdate) (noupdate switched)
+res.country: base.mp (noupdate) (noupdate switched)
+res.country: base.mq (noupdate) (noupdate switched)
+res.country: base.mr (noupdate) (noupdate switched)
+res.country: base.mt (noupdate) (noupdate switched)
+res.country: base.mu (noupdate) (noupdate switched)
+res.country: base.mw (noupdate) (noupdate switched)
+res.country: base.mx (noupdate) (noupdate switched)
+res.country: base.my (noupdate) (noupdate switched)
+res.country: base.mz (noupdate) (noupdate switched)
+res.country: base.na (noupdate) (noupdate switched)
+res.country: base.nc (noupdate) (noupdate switched)
+res.country: base.ne (noupdate) (noupdate switched)
+res.country: base.ng (noupdate) (noupdate switched)
+res.country: base.ni (noupdate) (noupdate switched)
+res.country: base.nl (noupdate) (noupdate switched)
+res.country: base.no (noupdate) (noupdate switched)
+res.country: base.np (noupdate) (noupdate switched)
+res.country: base.nr (noupdate) (noupdate switched)
+res.country: base.nu (noupdate) (noupdate switched)
+res.country: base.om (noupdate) (noupdate switched)
+res.country: base.pa (noupdate) (noupdate switched)
+res.country: base.pe (noupdate) (noupdate switched)
+res.country: base.pf (noupdate) (noupdate switched)
+res.country: base.ph (noupdate) (noupdate switched)
+res.country: base.pk (noupdate) (noupdate switched)
+res.country: base.pl (noupdate) (noupdate switched)
+res.country: base.pr (noupdate) (noupdate switched)
+res.country: base.pt (noupdate) (noupdate switched)
+res.country: base.py (noupdate) (noupdate switched)
+res.country: base.qa (noupdate) (noupdate switched)
+res.country: base.ro (noupdate) (noupdate switched)
+res.country: base.rs (noupdate) (noupdate switched)
+res.country: base.rw (noupdate) (noupdate switched)
+res.country: base.sc (noupdate) (noupdate switched)
+res.country: base.sd (noupdate) (noupdate switched)
+res.country: base.se (noupdate) (noupdate switched)
+res.country: base.sg (noupdate) (noupdate switched)
+res.country: base.si (noupdate) (noupdate switched)
+res.country: base.sl (noupdate) (noupdate switched)
+res.country: base.sm (noupdate) (noupdate switched)
+res.country: base.sn (noupdate) (noupdate switched)
+res.country: base.so (noupdate) (noupdate switched)
+res.country: base.sr (noupdate) (noupdate switched)
+res.country: base.sv (noupdate) (noupdate switched)
+res.country: base.sy (noupdate) (noupdate switched)
+res.country: base.td (noupdate) (noupdate switched)
+res.country: base.tg (noupdate) (noupdate switched)
+res.country: base.tm (noupdate) (noupdate switched)
+res.country: base.tt (noupdate) (noupdate switched)
+res.country: base.tv (noupdate) (noupdate switched)
+res.country: base.tw (noupdate) (noupdate switched)
+res.country: base.tz (noupdate) (noupdate switched)
+res.country: base.ua (noupdate) (noupdate switched)
+res.country: base.ug (noupdate) (noupdate switched)
+res.country: base.uk (noupdate) (noupdate switched)
+res.country: base.us (noupdate) (noupdate switched)
+res.country: base.uy (noupdate) (noupdate switched)
+res.country: base.uz (noupdate) (noupdate switched)
+res.country: base.vc (noupdate) (noupdate switched)
+res.country: base.ve (noupdate) (noupdate switched)
+res.country: base.vn (noupdate) (noupdate switched)
+res.country: base.vu (noupdate) (noupdate switched)
+res.country: base.za (noupdate) (noupdate switched)
+res.country: base.zm (noupdate) (noupdate switched)
+res.country: base.zw (noupdate) (noupdate switched)
+res.currency: base.AED (noupdate) (noupdate switched)
+res.currency: base.ARS (noupdate) (noupdate switched)
+res.currency: base.AUD (noupdate) (noupdate switched)
+res.currency: base.BOB (noupdate) (noupdate switched)
+res.currency: base.BRL (noupdate) (noupdate switched)
+res.currency: base.CAD (noupdate) (noupdate switched)
+res.currency: base.CHF (noupdate) (noupdate switched)
+res.currency: base.CLP (noupdate) (noupdate switched)
+res.currency: base.CNY (noupdate) (noupdate switched)
+res.currency: base.COP (noupdate) (noupdate switched)
+res.currency: base.EUR (noupdate) (noupdate switched)
+res.currency: base.GBP (noupdate) (noupdate switched)
+res.currency: base.HKD (noupdate) (noupdate switched)
+res.currency: base.INR (noupdate) (noupdate switched)
+res.currency: base.JPY (noupdate) (noupdate switched)
+res.currency: base.MXN (noupdate) (noupdate switched)
+res.currency: base.NOK (noupdate) (noupdate switched)
+res.currency: base.NZD (noupdate) (noupdate switched)
+res.currency: base.PEN (noupdate) (noupdate switched)
+res.currency: base.PYG (noupdate) (noupdate switched)
+res.currency: base.SEK (noupdate) (noupdate switched)
+res.currency: base.SGD (noupdate) (noupdate switched)
+res.currency: base.TWD (noupdate) (noupdate switched)
+res.currency: base.USD (noupdate) (noupdate switched)
+res.currency: base.UYU (noupdate) (noupdate switched)
+res.currency: base.VEF (noupdate) (noupdate switched)
+res.currency: base.ZAR (noupdate) (noupdate switched)
+res.currency: l10n_cl.OTR (noupdate) (noupdate switched)
+res.currency: l10n_cl.UF (noupdate) (noupdate switched)
+res.currency: l10n_cl.UTM (noupdate) (noupdate switched)
+res.partner: l10n_cl.par_cfa (noupdate) (noupdate switched)
+res.partner: l10n_cl.par_sii (noupdate) (noupdate switched)
+res.partner: l10n_cl.par_tgr (noupdate) (noupdate switched)
+uom.category: l10n_cl.uom_categ_energy (noupdate) (noupdate switched)
+uom.category: l10n_cl.uom_categ_others (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_bar (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_carton (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_hl (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_knfc (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_kwh (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_mcub (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_mkwh (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_mm (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_mt2 (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_par (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_qmb (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_qnt (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_sum (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_sum_99 (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_tmb (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_tmn (noupdate) (noupdate switched)
+uom.uom: l10n_cl.product_uom_u (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_dozen (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_foot (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_gram (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_kgm (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_litre (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_meter (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_unit (noupdate) (noupdate switched)

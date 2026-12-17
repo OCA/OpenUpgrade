@@ -1,4 +1,5 @@
 ---Models in module 'stock_dropshipping'---
 ---Fields in module 'stock_dropshipping'---
 ---XML records in module 'stock_dropshipping'---
----nothing has changed in this module--
+DEL stock.location.route: stock_dropshipping.route_drop_shipping
+NEW stock.route: stock_dropshipping.route_drop_shipping (noupdate)

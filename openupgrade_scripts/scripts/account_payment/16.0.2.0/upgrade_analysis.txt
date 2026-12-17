@@ -18,7 +18,6 @@ account_payment / account.payment          / suitable_payment_token_ids (many2ma
 account_payment / account.payment          / transaction_ids (many2many)   : previously in module payment
 account_payment / account.payment          / use_electronic_payment_method (boolean): previously in module payment
 account_payment / account.payment.method.line / payment_provider_id (many2one): NEW relation: payment.provider, hasdefault: compute
-account_payment / payment.acquirer         / journal_id (many2one)         : previously in module payment
 account_payment / payment.transaction      / invoice_ids (many2many)       : previously in module payment
 account_payment / payment.transaction      / invoices_count (integer)      : previously in module payment
 account_payment / payment.transaction      / payment_id (many2one)         : previously in module payment
@@ -26,8 +25,8 @@ account_payment / payment.transaction      / payment_id (many2one)         : pre
 NEW ir.actions.act_window: account_payment.action_invoice_order_generate_link [renamed from payment module]
 NEW ir.model.access: account_payment.payment_link_wizard [renamed from payment module]
 NEW ir.model.access: account_payment.payment_refund_wizard [renamed from payment module]
-NEW ir.rule: account_payment.payment_token_billing_rule [renamed from payment module] (noupdate)
-NEW ir.rule: account_payment.payment_transaction_billing_rule [renamed from payment module] (noupdate)
+NEW ir.rule: account_payment.payment_token_billing_rule [renamed from payment module] (noupdate) (noupdate switched)
+NEW ir.rule: account_payment.payment_transaction_billing_rule [renamed from payment module] (noupdate) (noupdate switched)
 NEW ir.ui.menu: account_payment.payment_icon_menu [renamed from payment module]
 NEW ir.ui.menu: account_payment.payment_provider_menu
 NEW ir.ui.menu: account_payment.payment_token_menu [renamed from payment module]

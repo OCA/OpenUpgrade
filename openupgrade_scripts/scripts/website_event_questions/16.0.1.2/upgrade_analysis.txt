@@ -2,4 +2,8 @@
 ---Fields in module 'website_event_questions'---
 website_event_questions / event.question           / is_mandatory_answer (boolean) : NEW
 ---XML records in module 'website_event_questions'---
+ir.rule: website_event_questions.ir_rule_event_question_answer_event_user (noupdate) (noupdate switched)
+ir.rule: website_event_questions.ir_rule_event_question_answer_published (noupdate) (noupdate switched)
+ir.rule: website_event_questions.ir_rule_event_question_event_user (noupdate) (noupdate switched)
+ir.rule: website_event_questions.ir_rule_event_question_published (noupdate) (noupdate switched)
 NEW ir.ui.view: website_event_questions.event_registration_view_tree

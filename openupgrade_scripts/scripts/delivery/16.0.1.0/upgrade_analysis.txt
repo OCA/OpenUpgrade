@@ -10,6 +10,7 @@ delivery     / delivery.zip.prefix      / name (char)                   : NEW re
 delivery     / product.template         / country_of_origin (many2one)  : NEW relation: res.country
 delivery     / stock.move.line          / carrier_name (char)           : NEW isrelated: related, stored
 ---XML records in module 'delivery'---
+delivery.carrier: delivery.free_delivery_carrier (noupdate) (noupdate switched)
 NEW ir.actions.act_window: delivery.action_delivery_zip_prefix_list
 NEW ir.model.access: delivery.access_choose_delivery_carrier_salesman
 NEW ir.model.access: delivery.access_delivery_carrier_system
@@ -17,9 +18,12 @@ NEW ir.model.access: delivery.access_delivery_zip_prefix
 NEW ir.model.access: delivery.access_delivery_zip_prefix_stock_manager
 NEW ir.model.constraint: delivery.constraint_delivery_carrier_shipping_insurance_is_percentage
 NEW ir.model.constraint: delivery.constraint_delivery_zip_prefix_name_uniq
+ir.rule: delivery.delivery_carrier_comp_rule (noupdate) (noupdate switched)
 NEW ir.ui.menu: delivery.menu_delivery_zip_prefix
 NEW ir.ui.view: delivery.delivery_report_saleorder_document
 NEW ir.ui.view: delivery.label_package_template_view_delivery
 NEW ir.ui.view: delivery.stock_move_line_view_search_delivery
 NEW ir.ui.view: delivery.view_picking_type_form_delivery
 NEW ir.ui.view: delivery.view_stock_rule_form_delivery
+product.category: delivery.product_category_deliveries (noupdate) (noupdate switched)
+product.product: delivery.product_product_delivery (noupdate) (noupdate switched)

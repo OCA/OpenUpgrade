@@ -2,6 +2,7 @@
 ---Fields in module 'l10n_rs'---
 l10n_rs      / res.partner              / l10n_rs_company_registry (char): DEL
 ---XML records in module 'l10n_rs'---
+NEW account.report: l10n_rs.tax_report_vat
 NEW account.report.column: l10n_rs.tax_report_vat_balance
 NEW account.report.expression: l10n_rs.tax_report_line_001_tag
 NEW account.report.expression: l10n_rs.tax_report_line_002_tag
@@ -20,5 +21,58 @@ NEW account.report.expression: l10n_rs.tax_report_line_107_tag
 NEW account.report.expression: l10n_rs.tax_report_line_108_tag
 NEW account.report.expression: l10n_rs.tax_report_line_109_formula
 NEW account.report.expression: l10n_rs.tax_report_line_110_formula
+NEW account.report.line: l10n_rs.tax_report_line_001
+NEW account.report.line: l10n_rs.tax_report_line_002
+NEW account.report.line: l10n_rs.tax_report_line_003
+NEW account.report.line: l10n_rs.tax_report_line_004
+NEW account.report.line: l10n_rs.tax_report_line_005
+NEW account.report.line: l10n_rs.tax_report_line_006
+NEW account.report.line: l10n_rs.tax_report_line_007
+NEW account.report.line: l10n_rs.tax_report_line_008
+NEW account.report.line: l10n_rs.tax_report_line_009
+NEW account.report.line: l10n_rs.tax_report_line_103
+NEW account.report.line: l10n_rs.tax_report_line_104
+NEW account.report.line: l10n_rs.tax_report_line_105
+NEW account.report.line: l10n_rs.tax_report_line_106
+NEW account.report.line: l10n_rs.tax_report_line_107
+NEW account.report.line: l10n_rs.tax_report_line_108
+NEW account.report.line: l10n_rs.tax_report_line_109
+NEW account.report.line: l10n_rs.tax_report_line_110
+NEW account.report.line: l10n_rs.tax_report_title_VAT
+NEW account.report.line: l10n_rs.tax_report_title_VAT_liability
+NEW account.report.line: l10n_rs.tax_report_title_VAT_previous_tax
+NEW account.report.line: l10n_rs.tax_report_title_VAT_turnover
+NEW account.report.line: l10n_rs.tax_report_title_operations
+NEW account.report.line: l10n_rs.tax_report_title_operations_previous_tax
+NEW account.report.line: l10n_rs.tax_report_title_operations_turnover
+account.tax.group: l10n_rs.tax_group_vat_0 (noupdate) (noupdate switched)
+account.tax.group: l10n_rs.tax_group_vat_10 (noupdate) (noupdate switched)
+account.tax.group: l10n_rs.tax_group_vat_20 (noupdate) (noupdate switched)
+account.tax.group: l10n_rs.tax_group_vat_compensation (noupdate) (noupdate switched)
+DEL account.tax.report: l10n_rs.tax_report_vat
+DEL account.tax.report.line: l10n_rs.tax_report_line_001
+DEL account.tax.report.line: l10n_rs.tax_report_line_002
+DEL account.tax.report.line: l10n_rs.tax_report_line_003
+DEL account.tax.report.line: l10n_rs.tax_report_line_004
+DEL account.tax.report.line: l10n_rs.tax_report_line_005
+DEL account.tax.report.line: l10n_rs.tax_report_line_006
+DEL account.tax.report.line: l10n_rs.tax_report_line_007
+DEL account.tax.report.line: l10n_rs.tax_report_line_008
+DEL account.tax.report.line: l10n_rs.tax_report_line_009
+DEL account.tax.report.line: l10n_rs.tax_report_line_103
+DEL account.tax.report.line: l10n_rs.tax_report_line_104
+DEL account.tax.report.line: l10n_rs.tax_report_line_105
+DEL account.tax.report.line: l10n_rs.tax_report_line_106
+DEL account.tax.report.line: l10n_rs.tax_report_line_107
+DEL account.tax.report.line: l10n_rs.tax_report_line_108
+DEL account.tax.report.line: l10n_rs.tax_report_line_109
+DEL account.tax.report.line: l10n_rs.tax_report_line_110
+DEL account.tax.report.line: l10n_rs.tax_report_title_VAT
+DEL account.tax.report.line: l10n_rs.tax_report_title_VAT_liability
+DEL account.tax.report.line: l10n_rs.tax_report_title_VAT_previous_tax
+DEL account.tax.report.line: l10n_rs.tax_report_title_VAT_turnover
+DEL account.tax.report.line: l10n_rs.tax_report_title_operations
+DEL account.tax.report.line: l10n_rs.tax_report_title_operations_previous_tax
+DEL account.tax.report.line: l10n_rs.tax_report_title_operations_turnover
 DEL ir.model.constraint: l10n_rs.constraint_res_partner_company_registry_country_uniq
 DEL ir.ui.view: l10n_rs.view_partner_form_inherit

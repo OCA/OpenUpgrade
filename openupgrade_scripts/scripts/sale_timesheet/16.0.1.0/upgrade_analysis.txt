@@ -24,6 +24,7 @@ NEW ir.actions.report: sale_timesheet.timesheet_report_account_move
 NEW ir.actions.report: sale_timesheet.timesheet_report_sale_order
 DEL ir.filters: sale_timesheet.ir_filter_project_profitability_report_costs_and_revenues
 DEL ir.model.access: sale_timesheet.access_project_profitability_report_analysis_manager
+ir.rule: account.account_analytic_line_rule_billing_user (noupdate) (noupdate switched)
 NEW ir.ui.view: sale_timesheet.hr_timesheet_report_search_sale_timesheet
 NEW ir.ui.view: sale_timesheet.project_project_view_kanban_inherit_sale_timesheet_so_button
 NEW ir.ui.view: sale_timesheet.project_sharing_inherit_project_task_view_tree_sale_timesheet
@@ -48,3 +49,5 @@ DEL ir.ui.view: sale_timesheet.project_profitability_report_view_tree
 DEL ir.ui.view: sale_timesheet.project_project_view_form_salesman
 DEL ir.ui.view: sale_timesheet.project_task_view_form_inherit_sale_timesheet_editable
 DEL ir.ui.view: sale_timesheet.timesheet_view_pivot_revenue
+product.product: sale_timesheet.time_product (noupdate) (noupdate switched)
+res.groups: base.group_user (noupdate) (noupdate switched)

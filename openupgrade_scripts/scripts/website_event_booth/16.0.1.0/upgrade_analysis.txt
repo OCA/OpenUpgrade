@@ -2,4 +2,5 @@
 ---Fields in module 'website_event_booth'---
 ---XML records in module 'website_event_booth'---
 NEW ir.model.access: website_event_booth.access_event_booth_category
+ir.rule: website_event_booth.ir_rule_event_booth_public (noupdate) (noupdate switched)
 DEL ir.ui.view: website_event_booth.event_booth_registration_complete

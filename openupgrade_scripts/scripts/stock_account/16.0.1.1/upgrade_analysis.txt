@@ -6,6 +6,12 @@ stock_account / stock.valuation.layer    / account_move_line_id (many2one): NEW 
 stock_account / stock.valuation.layer    / price_diff_value (float)      : NEW
 ---XML records in module 'stock_account'---
 NEW ir.actions.act_window: stock_account.stock_valuation_layer_report_action
+ir.property: stock_account.default_category_cost_method (noupdate) (noupdate switched)
+ir.property: stock_account.default_category_valuation (noupdate) (noupdate switched)
+ir.property: stock_account.property_stock_account_input_categ_id (noupdate) (noupdate switched)
+ir.property: stock_account.property_stock_account_output_categ_id (noupdate) (noupdate switched)
+ir.rule: stock_account.stock_valuation_layer_company_rule (noupdate) (noupdate switched)
 NEW ir.ui.view: stock_account.product_product_stock_tree_inherit_stock_account
 NEW ir.ui.view: stock_account.stock_valuation_layer_report_tree
 NEW ir.ui.view: stock_account.view_stock_quantity_history_inherit_stock_account
+res.groups: stock_account.group_lot_on_invoice (noupdate) (noupdate switched)
