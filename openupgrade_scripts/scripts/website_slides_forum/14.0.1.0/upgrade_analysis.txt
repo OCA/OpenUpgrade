@@ -2,11 +2,15 @@
 ---Fields in module 'website_slides_forum'---
 website_slides_forum / forum.forum              / slide_channel_id (many2one)   : is now stored
 ---XML records in module 'website_slides_forum'---
+ir.actions.act_window: website_slides_forum.forum_forum_action_channel (deleted domain)
+ir.actions.act_window: website_slides_forum.forum_post_action_channel (deleted domain)
+ir.actions.act_window: website_slides_forum.forum_post_action_report (deleted domain)
 NEW ir.model.access: website_slides_forum.access_forum_forum_website_slides_officer
 DEL ir.model.access: website_slides_forum.access_forum_forum_website_publisher
-NEW ir.rule: website_slides_forum.website_slides_forum_public (noupdate)
-NEW ir.rule: website_slides_forum.website_slides_forum_public_post (noupdate)
-NEW ir.rule: website_slides_forum.website_slides_forum_public_tag (noupdate)
-NEW ir.rule: website_slides_forum.website_slides_forum_website_slides_officer (noupdate)
-NEW ir.rule: website_slides_forum.website_slides_forum_website_slides_officer_post (noupdate)
-NEW ir.rule: website_slides_forum.website_slides_forum_website_slides_officer_tag (noupdate)
+ir.model.constraint: website_slides_forum.constraint_slide_channel_forum_uniq (changed definition: is now 'False' ('unique(forum_id)'))
+NEW ir.rule: website_slides_forum.website_slides_forum_public
+NEW ir.rule: website_slides_forum.website_slides_forum_public_post
+NEW ir.rule: website_slides_forum.website_slides_forum_public_tag
+NEW ir.rule: website_slides_forum.website_slides_forum_website_slides_officer
+NEW ir.rule: website_slides_forum.website_slides_forum_website_slides_officer_post
+NEW ir.rule: website_slides_forum.website_slides_forum_website_slides_officer_tag

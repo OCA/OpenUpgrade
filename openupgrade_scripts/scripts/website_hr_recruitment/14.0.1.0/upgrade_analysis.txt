@@ -2,10 +2,7 @@
 ---Fields in module 'website_hr_recruitment'---
 website_hr_recruitment / hr.job                   / seo_name (char)               : NEW
 ---XML records in module 'website_hr_recruitment'---
-ir.rule: website_hr_recruitment.hr_department_public (noupdate) (noupdate switched)
-ir.rule: website_hr_recruitment.hr_job_officer (noupdate) (noupdate switched)
-ir.rule: website_hr_recruitment.hr_job_portal (noupdate) (noupdate switched)
-ir.rule: website_hr_recruitment.hr_job_public (noupdate) (noupdate switched)
+ir.actions.act_url: website_hr_recruitment.action_open_website (noupdate switched)
 NEW ir.ui.view: website_hr_recruitment.assets_frontend
 NEW ir.ui.view: website_hr_recruitment.job_edit_options
 NEW ir.ui.view: website_hr_recruitment.job_filter_by_countries
@@ -16,4 +13,5 @@ NEW ir.ui.view: website_hr_recruitment.view_hr_job_kanban_referal_extends
 DEL ir.ui.view: website_hr_recruitment.job_countries
 DEL ir.ui.view: website_hr_recruitment.job_departments
 DEL ir.ui.view: website_hr_recruitment.job_offices
+res.groups: hr_recruitment.group_hr_recruitment_manager (noupdate switched)
 DEL website.menu: website_hr_recruitment.menu_jobs (noupdate)

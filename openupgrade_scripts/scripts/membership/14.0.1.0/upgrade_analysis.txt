@@ -1,5 +1,8 @@
 ---Models in module 'membership'---
 ---Fields in module 'membership'---
 ---XML records in module 'membership'---
+ir.actions.act_window: membership.action_membership_products (deleted domain)
+ir.cron: membership.ir_cron_update_membership (noupdate switched)
 NEW ir.model.access: membership.access_membership_invoice
+ir.model.constraint: membership.constraint_product_template_membership_date_greater (changed definition: is now 'False' ('check(membership_date_to >= membership_date_from)'))
 NEW ir.ui.menu: membership.menu_membership_products

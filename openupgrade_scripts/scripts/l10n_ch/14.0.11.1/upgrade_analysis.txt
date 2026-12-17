@@ -1,0 +1,73 @@
+---Models in module 'l10n_ch'---
+new model report.l10n_ch.qr_report_main [abstract]
+---Fields in module 'l10n_ch'---
+l10n_ch      / account.journal          / invoice_reference_model (False): selection_keys is now '['be', 'ch', 'euro', 'odoo']' ('['ch', 'euro', 'odoo']')
+---XML records in module 'l10n_ch'---
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_10 (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_14 (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_15 (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_17 (noupdate switched)
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_1_2024
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_2_2024
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_3 (noupdate switched)
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_3_2024
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_4 (noupdate switched)
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_4_2024
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_5 (noupdate switched)
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_5_2024
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_6 (noupdate switched)
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_6_2024
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_7_2024
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_8_2024
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_9 (noupdate switched)
+NEW account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_9_2024
+account.fiscal.position.template: l10n_ch.fiscal_position_template_1 (noupdate switched)
+account.fiscal.position.template: l10n_ch.fiscal_position_template_import (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_0 (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_25 (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_37 (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_77 (noupdate switched)
+NEW account.tax.group: l10n_ch.tax_group_vat_26
+NEW account.tax.group: l10n_ch.tax_group_vat_38
+NEW account.tax.group: l10n_ch.tax_group_vat_81
+NEW account.tax.report: l10n_ch.tax_report
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_205
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_303a
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_303b
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_313a
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_313b
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_343a
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_343b
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_383a
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_chtax_383b
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_supplies_1
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_supplies_2
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_tax_amount_1
+NEW account.tax.report.line: l10n_ch.account_tax_report_line_tax_amount_2
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_calc_impot_base
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_calc_impot_chiffre
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_381a
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_381b
+DEL account.tax.report.line: l10n_ch.account_tax_report_line_chtax_solde
+NEW account.tax.template: l10n_ch.vat_purchase_26
+NEW account.tax.template: l10n_ch.vat_purchase_26_incl
+NEW account.tax.template: l10n_ch.vat_purchase_26_invest
+NEW account.tax.template: l10n_ch.vat_purchase_26_invest_incl
+NEW account.tax.template: l10n_ch.vat_purchase_38
+NEW account.tax.template: l10n_ch.vat_purchase_38_incl
+NEW account.tax.template: l10n_ch.vat_purchase_38_invest
+NEW account.tax.template: l10n_ch.vat_purchase_38_invest_incl
+NEW account.tax.template: l10n_ch.vat_purchase_81
+NEW account.tax.template: l10n_ch.vat_purchase_81_incl
+NEW account.tax.template: l10n_ch.vat_purchase_81_invest
+NEW account.tax.template: l10n_ch.vat_purchase_81_invest_incl
+NEW account.tax.template: l10n_ch.vat_purchase_81_return
+NEW account.tax.template: l10n_ch.vat_purchase_81_reverse
+NEW account.tax.template: l10n_ch.vat_sale_26
+NEW account.tax.template: l10n_ch.vat_sale_26_incl
+NEW account.tax.template: l10n_ch.vat_sale_38
+NEW account.tax.template: l10n_ch.vat_sale_38_incl
+NEW account.tax.template: l10n_ch.vat_sale_81
+NEW account.tax.template: l10n_ch.vat_sale_81_incl
+ir.actions.act_window: account.action_move_out_invoice_type (deleted domain)
+NEW ir.ui.view: l10n_ch.l10n_ch_report_invoice_document

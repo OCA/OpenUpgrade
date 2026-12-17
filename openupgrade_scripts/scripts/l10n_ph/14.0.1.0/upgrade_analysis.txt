@@ -3,7 +3,7 @@ new model l10n_ph_2307.wizard [transient]
 ---Fields in module 'l10n_ph'---
 l10n_ph      / account.tax              / l10n_ph_atc (char)            : NEW
 l10n_ph      / account.tax.template     / l10n_ph_atc (char)            : NEW
-l10n_ph      / res.partner              / branch_code (char)            : NEW required, hasdefault: default
+l10n_ph      / res.partner              / branch_code (char)            : NEW isfunction: function, stored
 l10n_ph      / res.partner              / first_name (char)             : NEW
 l10n_ph      / res.partner              / last_name (char)              : NEW
 l10n_ph      / res.partner              / middle_name (char)            : NEW
@@ -112,14 +112,14 @@ NEW account.fiscal.position.tax.template: l10n_ph.l10n_ph_fiscal_position_tax_sa
 NEW account.fiscal.position.tax.template: l10n_ph.l10n_ph_fiscal_position_tax_sale_vat_registered_vat_exempt
 NEW account.fiscal.position.template: l10n_ph.l10n_ph_fiscal_position_vat_exempt
 NEW account.fiscal.position.template: l10n_ph.l10n_ph_fiscal_position_vat_registered
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_vat_12 (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_vat_exempt (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_1 (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_10 (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_15 (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_2 (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_5 (noupdate)
-NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_p5 (noupdate)
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_vat_12
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_vat_exempt
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_1
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_10
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_15
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_2
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_5
+NEW account.tax.group: l10n_ph.l10n_ph_tax_group_wht_p5
 NEW account.tax.template: l10n_ph.l10n_ph_tax_purchase_vat_12
 NEW account.tax.template: l10n_ph.l10n_ph_tax_purchase_vat_exempt
 NEW account.tax.template: l10n_ph.l10n_ph_tax_purchase_wc010
