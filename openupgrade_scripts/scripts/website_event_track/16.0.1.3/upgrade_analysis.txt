@@ -4,7 +4,19 @@ website_event_track / event.track.location     / _order                        :
 website_event_track / event.track.location     / sequence (integer)            : NEW hasdefault: default
 website_event_track / website.event.menu       / menu_type (False)             : selection_keys is now '['booth', 'community', 'introduction', 'location', 'register', 'track', 'track_proposal']' ('['booth', 'community', 'exhibitor', 'introduction', 'location', 'meeting_room', 'register', 'track', 'track_proposal']')
 ---XML records in module 'website_event_track'---
+event.track.stage: website_event_track.event_track_stage0 (noupdate) (noupdate switched)
+event.track.stage: website_event_track.event_track_stage1 (noupdate) (noupdate switched)
+event.track.stage: website_event_track.event_track_stage2 (noupdate) (noupdate switched)
+event.track.stage: website_event_track.event_track_stage3 (noupdate) (noupdate switched)
+event.track.stage: website_event_track.event_track_stage4 (noupdate) (noupdate switched)
+event.track.stage: website_event_track.event_track_stage5 (noupdate) (noupdate switched)
+ir.rule: website_event_track.event_track_public (noupdate) (noupdate switched)
+ir.rule: website_event_track.ir_rule_event_track_tag_public (noupdate) (noupdate switched)
 NEW ir.ui.view: website_event_track.event_track_content_partner_info
 NEW ir.ui.view: website_event_track.event_track_view_form_quick_create
 NEW ir.ui.view: website_event_track.snippet_options
 DEL ir.ui.view: website_event_track.track_edit_options
+mail.message.subtype: website_event_track.mt_event_track (noupdate) (noupdate switched)
+mail.message.subtype: website_event_track.mt_track_blocked (noupdate) (noupdate switched)
+mail.message.subtype: website_event_track.mt_track_ready (noupdate) (noupdate switched)
+mail.template: website_event_track.mail_template_data_track_confirmation (noupdate) (noupdate switched)

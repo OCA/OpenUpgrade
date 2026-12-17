@@ -57,11 +57,31 @@ NEW ir.model.constraint: website_slides.constraint_slide_slide_partner_check_vot
 NEW ir.model.constraint: website_slides.constraint_slide_slide_partner_slide_partner_uniq
 NEW ir.model.constraint: website_slides.constraint_slide_slide_resource_check_file_type
 NEW ir.model.constraint: website_slides.constraint_slide_slide_resource_check_url
+ir.module.category: base.module_category_website_elearning (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_global (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_manager (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_not_website (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_officer_cw (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_officer_r (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_partner_manager (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_partner_officer (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_channel_tag_public (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_global (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_manager (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_not_website (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_officer_cw (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_officer_r (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_partner_manager (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_partner_officer (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_resource_downloadable (noupdate) (noupdate switched)
 NEW ir.rule: website_slides.rule_slide_slide_resource_downloadable_manager (noupdate)
-DEL ir.rule: website_slides.rule_slide_slide_resource_manager (noupdate)
+ir.rule: website_slides.rule_slide_slide_resource_officer_crud (noupdate) (noupdate switched)
+ir.rule: website_slides.rule_slide_slide_resource_officer_read (noupdate) (noupdate switched)
+DEL ir.rule: website_slides.rule_slide_slide_resource_manager
 NEW ir.ui.menu: website_slides.menu_slide_channel_pages
 DEL ir.ui.menu: website_slides.website_slides_menu_courses_reviews
 NEW ir.ui.view: website_slides.course_join
+ir.ui.view: website_slides.mail_notification_channel_invite (noupdate) (noupdate switched)
 NEW ir.ui.view: website_slides.rating_rating_view_form_slides
 NEW ir.ui.view: website_slides.rating_rating_view_tree_slide_channel
 NEW ir.ui.view: website_slides.slide_channel_pages_kanban_view
@@ -79,4 +99,18 @@ NEW ir.ui.view: website_slides.snippet_options
 DEL ir.ui.view: website_slides.rating_rating_view_kanban_slide_channel
 DEL ir.ui.view: website_slides.slide_edit_options
 DEL ir.ui.view: website_slides.user_navbar_inherit_website_slides
+mail.activity.type: website_slides.mail_activity_data_access_request (noupdate) (noupdate switched)
+mail.message.subtype: website_slides.mt_channel_slide_published (noupdate) (noupdate switched)
+mail.template: website_slides.mail_template_channel_completed (noupdate) (noupdate switched)
 NEW mail.template: website_slides.mail_template_channel_shared (noupdate)
+mail.template: website_slides.mail_template_slide_channel_invite (noupdate) (noupdate switched)
+mail.template: website_slides.slide_template_published (noupdate) (noupdate switched)
+mail.template: website_slides.slide_template_shared (noupdate) (noupdate switched)
+res.users: base.default_user (noupdate) (noupdate switched)
+slide.channel.tag: website_slides.slide_channel_tag_level_advanced (noupdate) (noupdate switched)
+slide.channel.tag: website_slides.slide_channel_tag_level_basic (noupdate) (noupdate switched)
+slide.channel.tag: website_slides.slide_channel_tag_level_intermediate (noupdate) (noupdate switched)
+slide.channel.tag.group: website_slides.slide_channel_tag_group_data_other (noupdate) (noupdate switched)
+slide.channel.tag.group: website_slides.slide_channel_tag_group_level (noupdate) (noupdate switched)
+website: website.default_website (noupdate) (noupdate switched)
+website.menu: website_slides.website_menu_slides (noupdate) (noupdate switched)

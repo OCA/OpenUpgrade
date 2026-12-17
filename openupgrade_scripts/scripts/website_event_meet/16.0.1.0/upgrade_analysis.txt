@@ -2,4 +2,5 @@
 ---Fields in module 'website_event_meet'---
 website_event_meet / website.event.menu       / menu_type (False)             : selection_keys is now '['booth', 'community', 'exhibitor', 'introduction', 'location', 'meeting_room', 'register', 'track', 'track_proposal']' ('['booth', 'community', 'exhibitor', 'introduction', 'location', 'meeting_room', 'register']')
 ---XML records in module 'website_event_meet'---
+ir.rule: website_event_meet.event_meeting_room_rule_share (noupdate) (noupdate switched)
 NEW ir.ui.view: website_event_meet.snippet_options

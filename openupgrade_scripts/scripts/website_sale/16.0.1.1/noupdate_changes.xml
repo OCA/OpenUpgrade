@@ -38,7 +38,6 @@
     <field name="name">Ecommerce: Cart Recovery</field>
     <field name="description">If the setting is set, sent to authenticated visitors who abandoned their cart</field>
   </record>
-<!-- Keep the ribbons as they were customized in v15
   <record id="new_ribbon" model="product.ribbon">
     <field name="html_class">o_ribbon_left</field>
     <field name="bg_color">rgb(0, 123, 255)</field>
@@ -53,13 +52,13 @@
     <field name="html_class">o_ribbon_left</field>
     <field name="bg_color">rgb(40, 167, 69)</field>
     <field name="text_color">white</field>
-  </record>-->
+  </record>
   <record id="sales_team.group_sale_manager" model="res.groups">
     <field name="implied_ids" eval="[(4, ref('website.group_website_restricted_editor'))]"/>
   </record>
-  <!--<record id="sold_out_ribbon" model="product.ribbon">
+  <record id="sold_out_ribbon" model="product.ribbon">
     <field name="html_class">o_ribbon_left</field>
     <field name="bg_color">rgb(220, 53, 69)</field>
     <field name="text_color">white</field>
-  </record>> -->
+  </record>
 </odoo>

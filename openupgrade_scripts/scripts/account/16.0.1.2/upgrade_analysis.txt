@@ -7,17 +7,17 @@ obsolete model account.cashbox.line
 obsolete model account.common.journal.report [transient]
 obsolete model account.common.report [transient]
 obsolete model account.print.journal [transient]
-obsolete model account.tax.carryover.line (renamed to account.report.external.value)
-obsolete model account.tax.report (renamed to account.report)
-obsolete model account.tax.report.line (renamed to account.report.line)
+obsolete model account.tax.carryover.line
+obsolete model account.tax.report
+obsolete model account.tax.report.line
 obsolete model cash.box.out [transient]
 obsolete model report.account.report_journal [abstract]
 obsolete model tax.adjustments.wizard [transient]
-new model account.report (renamed from account.tax.report)
+new model account.report
 new model account.report.column
 new model account.report.expression
-new model account.report.external.value (renamed from account.tax.carryover.line)
-new model account.report.line (renamed from account.tax.report.line)
+new model account.report.external.value
+new model account.report.line
 ---Fields in module 'account'---
 account      / account.account          / account_type (selection)      : NEW required, selection_keys: ['asset_cash', 'asset_current', 'asset_fixed', 'asset_non_current', 'asset_prepayments', 'asset_receivable', 'equity', 'equity_unaffected', 'expense', 'expense_depreciation', 'expense_direct_cost', 'income', 'income_other', 'liability_credit_card', 'liability_current', 'liability_non_current', 'liability_payable', 'off_balance'], hasdefault: compute
 account      / account.account          / include_initial_balance (boolean): NEW isfunction: function, stored
@@ -177,6 +177,7 @@ account      / account.reconcile.model.line / analytic_tag_ids (many2many)  : DE
 account      / account.report           / availability_condition (selection): NEW selection_keys: ['always', 'coa', 'country'], hasdefault: compute
 account      / account.report           / chart_template_id (many2one)  : NEW relation: account.chart.template
 account      / account.report           / column_ids (one2many)         : NEW relation: account.report.column
+account      / account.report           / country_id (many2one)         : NEW relation: res.country
 account      / account.report           / default_opening_date_filter (selection): NEW selection_keys: ['last_month', 'last_quarter', 'last_year', 'this_month', 'this_quarter', 'this_year', 'today'], hasdefault: compute
 account      / account.report           / filter_account_type (boolean) : NEW hasdefault: compute
 account      / account.report           / filter_analytic (boolean)     : NEW hasdefault: compute
@@ -191,7 +192,9 @@ account      / account.report           / filter_period_comparison (boolean): NE
 account      / account.report           / filter_show_draft (boolean)   : NEW hasdefault: compute
 account      / account.report           / filter_unfold_all (boolean)   : NEW hasdefault: compute
 account      / account.report           / filter_unreconciled (boolean) : NEW hasdefault: compute
+account      / account.report           / line_ids (one2many)           : NEW relation: account.report.line
 account      / account.report           / load_more_limit (integer)     : NEW
+account      / account.report           / name (char)                   : NEW required
 account      / account.report           / only_tax_exigible (boolean)   : NEW hasdefault: compute
 account      / account.report           / root_report_id (many2one)     : NEW relation: account.report
 account      / account.report           / search_bar (boolean)          : NEW
@@ -217,43 +220,59 @@ account      / account.report.expression / report_line_id (many2one)     : NEW r
 account      / account.report.expression / subformula (char)             : NEW
 account      / account.report.external.value / carryover_origin_expression_label (char): NEW
 account      / account.report.external.value / carryover_origin_report_line_id (many2one): NEW relation: account.report.line
+account      / account.report.external.value / company_id (many2one)         : NEW relation: res.company, required, hasdefault: default
+account      / account.report.external.value / date (date)                   : NEW required
+account      / account.report.external.value / foreign_vat_fiscal_position_id (many2one): NEW relation: account.fiscal.position
+account      / account.report.external.value / name (char)                   : NEW required
 account      / account.report.external.value / target_report_expression_id (many2one): NEW relation: account.report.expression, required
 account      / account.report.external.value / value (float)                 : NEW required
 account      / account.report.line      / account_codes_formula (char)  : NEW
 account      / account.report.line      / action_id (many2one)          : NEW relation: ir.actions.actions
 account      / account.report.line      / aggregation_formula (char)    : NEW
 account      / account.report.line      / children_ids (one2many)       : NEW relation: account.report.line
+account      / account.report.line      / code (char)                   : NEW
 account      / account.report.line      / domain_formula (char)         : NEW
 account      / account.report.line      / expression_ids (one2many)     : NEW relation: account.report.expression
 account      / account.report.line      / foldable (boolean)            : NEW
 account      / account.report.line      / groupby (char)                : NEW
 account      / account.report.line      / hide_if_zero (boolean)        : NEW
 account      / account.report.line      / hierarchy_level (integer)     : NEW required, hasdefault: compute
+account      / account.report.line      / name (char)                   : NEW required
+account      / account.report.line      / parent_id (many2one)          : NEW relation: account.report.line
 account      / account.report.line      / print_on_new_page (boolean)   : NEW
+account      / account.report.line      / report_id (many2one)          : NEW relation: account.report, required, hasdefault: compute
+account      / account.report.line      / sequence (integer)            : NEW
 account      / account.report.line      / tax_tags_formula (char)       : NEW
 account      / account.tax              / name_searchable (char)        : NEW
 account      / account.tax              / real_amount (float)           : NEW isfunction: function, stored
-account      / account.tax.carryover.line / _order                        : _order is now 'date, id' ('id')
 account      / account.tax.carryover.line / amount (float)                : DEL required
+account      / account.tax.carryover.line / company_id (many2one)         : DEL relation: res.company, required
+account      / account.tax.carryover.line / date (date)                   : DEL required
+account      / account.tax.carryover.line / foreign_vat_fiscal_position_id (many2one): DEL relation: account.fiscal.position
+account      / account.tax.carryover.line / name (char)                   : DEL required
 account      / account.tax.carryover.line / tax_report_line_id (many2one) : DEL relation: account.tax.report.line
 account      / account.tax.repartition.line.template / minus_report_expression_ids (many2many): NEW relation: account.report.expression
 account      / account.tax.repartition.line.template / minus_report_line_ids (many2many): DEL relation: account.tax.report.line
 account      / account.tax.repartition.line.template / plus_report_expression_ids (many2many): NEW relation: account.report.expression
 account      / account.tax.repartition.line.template / plus_report_line_ids (many2many): DEL relation: account.tax.report.line
-account      / account.tax.report       / _order                        : _order is now 'id' ('country_id, name')
-account      / account.tax.report       / line_ids (one2many)           : relation is now 'account.report.line' ('account.tax.report.line') [nothing to do]
+account      / account.tax.report       / country_id (many2one)         : DEL relation: res.country, required
+account      / account.tax.report       / line_ids (one2many)           : DEL relation: account.tax.report.line
+account      / account.tax.report       / name (char)                   : DEL required
 account      / account.tax.report       / root_line_ids (one2many)      : DEL relation: account.tax.report.line
 account      / account.tax.report.line  / carry_over_condition_method (selection): DEL selection_keys: ['always_carry_over_and_set_to_0', 'no_negative_amount_carry_over_condition']
 account      / account.tax.report.line  / carry_over_destination_line_id (many2one): DEL relation: account.tax.report.line
 account      / account.tax.report.line  / carryover_line_ids (one2many) : DEL relation: account.tax.carryover.line
 account      / account.tax.report.line  / children_line_ids (one2many)  : DEL relation: account.tax.report.line
+account      / account.tax.report.line  / code (char)                   : DEL
 account      / account.tax.report.line  / formula (char)                : DEL
 account      / account.tax.report.line  / is_carryover_persistent (boolean): DEL
 account      / account.tax.report.line  / is_carryover_used_in_balance (boolean): DEL
-account      / account.tax.report.line  / parent_id (many2one)          : relation is now 'account.report.line' ('account.tax.report.line') [nothing to do]
+account      / account.tax.report.line  / name (char)                   : DEL required
+account      / account.tax.report.line  / parent_id (many2one)          : DEL relation: account.tax.report.line
 account      / account.tax.report.line  / parent_path (char)            : DEL
 account      / account.tax.report.line  / report_action_id (many2one)   : DEL relation: ir.actions.act_window
-account      / account.tax.report.line  / report_id (many2one)          : relation is now 'account.report' ('account.tax.report') [nothing to do]
+account      / account.tax.report.line  / report_id (many2one)          : DEL relation: account.tax.report, required
+account      / account.tax.report.line  / sequence (integer)            : DEL required
 account      / account.tax.report.line  / tag_ids (many2many)           : DEL relation: account.account.tag
 account      / account.tax.report.line  / tag_name (char)               : DEL
 account      / res.company              / account_journal_early_pay_discount_gain_account_id (many2one): NEW relation: account.account
@@ -271,12 +290,14 @@ account      / res.company              / quick_edit_mode (selection)   : NEW se
 account      / res.company              / website_message_ids (one2many): NEW relation: mail.message
 account      / res.partner              / credit_limit (float)          : previously in module base
 account      / res.partner              / is_coa_installed (boolean)    : NEW hasdefault: default
+account      / res.partner              / supplier_invoice_count (integer): previously in module purchase
 account      / res.partner.bank         / activity_ids (one2many)       : NEW relation: mail.activity
 account      / res.partner.bank         / message_follower_ids (one2many): NEW relation: mail.followers
 account      / res.partner.bank         / message_ids (one2many)        : NEW relation: mail.message
 account      / res.partner.bank         / message_main_attachment_id (many2one): NEW relation: ir.attachment
 account      / res.partner.bank         / website_message_ids (one2many): NEW relation: mail.message
 account      / res.users                / credit_limit (float)          : previously in module base
+account      / res.users                / supplier_invoice_count (integer): previously in module purchase
 ---XML records in module 'account'---
 DEL account.account.type: account.data_account_off_sheet (noupdate)
 DEL account.account.type: account.data_account_type_credit_card (noupdate)
@@ -308,6 +329,7 @@ NEW account.report.column: account.generic_tax_report_column_tax
 NEW account.report.column: account.generic_tax_report_tax_account_column_net
 NEW account.report.column: account.generic_tax_report_tax_account_column_tax
 NEW ir.actions.act_window: account.action_account_moves_all_grouped_matching
+NEW ir.actions.act_window: account.res_partner_action_supplier_bills
 DEL ir.actions.act_window: account.action_account_chart_template_form
 DEL ir.actions.act_window: account.action_account_moves_ledger_general
 DEL ir.actions.act_window: account.action_account_type_form
@@ -360,6 +382,7 @@ ir.model.constraint: account.constraint_account_move_line_check_amount_currency_
 ir.model.constraint: account.constraint_account_move_line_check_credit_debit (changed definition: is now 'check(display_type in('line_section','line_note') or credit * debit=0)' ('check(credit + debit>=0 and credit * debit=0)'))
 NEW ir.model.constraint: account.constraint_account_reconcile_model_name_unique
 NEW ir.model.constraint: account.constraint_account_report_line_code_uniq
+NEW ir.rule: account.account_analytic_line_rule_readonly_user (noupdate)
 NEW ir.rule: account.ir_rule_res_partner_bank_billing_officers (noupdate)
 NEW ir.rule: account.report_external_value_comp_rule (noupdate)
 DEL ir.rule: account.account_tax_carryover_line_comp_rule (noupdate)

@@ -4,6 +4,10 @@ website_crm_partner_assign / res.partner              / implemented_count (integ
 website_crm_partner_assign / res.partner              / implemented_partner_count (integer): NEW isfunction: function, stored
 website_crm_partner_assign / res.partner.activation   / active (boolean)              : NEW hasdefault: default
 ---XML records in module 'website_crm_partner_assign'---
+ir.rule: website_crm_partner_assign.assigned_lead_portal_rule_1 (noupdate) (noupdate switched)
+ir.rule: website_crm_partner_assign.ir_rule_crm_partner_report_assign_all (noupdate) (noupdate switched)
+ir.rule: website_crm_partner_assign.ir_rule_crm_partner_report_assign_salesman (noupdate) (noupdate switched)
+ir.rule: website_crm_partner_assign.res_partner_grade_rule_portal_public (noupdate) (noupdate switched)
 NEW ir.ui.view: website_crm_partner_assign.crm_lead_merge_summary_inherit_partner_assign
 NEW ir.ui.view: website_crm_partner_assign.crm_lead_view_graph_forecast
 NEW ir.ui.view: website_crm_partner_assign.crm_lead_view_kanban

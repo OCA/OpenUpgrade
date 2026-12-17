@@ -58,6 +58,16 @@ DEL ir.model.access: mrp.access_stock_warehouse
 DEL ir.model.access: mrp.access_stock_warehouse_orderpoint_user
 NEW ir.model.constraint: mrp.constraint_mrp_workcenter_capacity_positive_capacity
 NEW ir.model.constraint: mrp.constraint_mrp_workcenter_capacity_unique_product
+ir.module.category: base.module_category_manufacturing_manufacturing (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_bom_byproduct_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_bom_line_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_bom_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_production_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_routing_workcenter_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_unbuild_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_workcenter_productivity (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_workcenter_rule (noupdate) (noupdate switched)
+ir.rule: mrp.mrp_workorder_rule (noupdate) (noupdate switched)
 NEW ir.ui.view: mrp.report_mrp_production_components
 NEW ir.ui.view: mrp.report_mrp_workorder
 NEW ir.ui.view: mrp.view_mrp_production_split_form
@@ -67,5 +77,20 @@ DEL ir.ui.view: mrp.report_mrp_bom_pdf
 DEL ir.ui.view: mrp.report_mrp_byproduct_line
 DEL ir.ui.view: mrp.report_mrp_operation_line
 DEL ir.ui.view: mrp.report_reception_report_label_mrp
+mrp.workcenter.productivity.loss: mrp.block_reason0 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason1 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason2 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason4 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason5 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason6 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss: mrp.block_reason7 (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_availability (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_performance (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_productive (noupdate) (noupdate switched)
+mrp.workcenter.productivity.loss.type: mrp.category_quality (noupdate) (noupdate switched)
 NEW res.groups: mrp.group_mrp_reception_report
 NEW res.groups: mrp.group_mrp_workorder_dependencies
+res.users: base.default_user (noupdate) (noupdate switched)
+DEL stock.location.route: mrp.route_warehouse0_manufacture
+NEW stock.route: mrp.route_warehouse0_manufacture (noupdate)
+stock.warehouse: stock.warehouse0 (noupdate) (noupdate switched)
