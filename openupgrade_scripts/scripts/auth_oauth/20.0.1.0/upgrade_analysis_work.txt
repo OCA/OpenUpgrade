@@ -1,0 +1,6 @@
+---Models in module 'auth_oauth'---
+---Fields in module 'auth_oauth'---
+auth_oauth   / auth.oauth.provider      / icon (char)                   : NEW hasdefault: default
+# DONE: post-migration: the Font Awesome or Odoo icon class of a provider becomes its icon, with Odoo's mapping (odoo/upgrade_code); the v19 default class gives the v20 defaults; classes without a known icon are kept and reported; other providers get the default
+
+---XML records in module 'auth_oauth'---
