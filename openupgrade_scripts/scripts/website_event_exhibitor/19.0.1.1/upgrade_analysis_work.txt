@@ -1,0 +1,20 @@
+---Models in module 'website_event_exhibitor'---
+---Fields in module 'website_event_exhibitor'---
+website_event_exhibitor / event.sponsor            / chat_room_id (many2one)       : DEL relation: chat.room
+# NOTHING TO DO: website_jitsi (chat.room) is removed in 19.0
+
+website_event_exhibitor / event.sponsor            / mobile (char)                 : DEL
+# DONE: post-migration: mobile merged into phone (phone // mobile when both are set)
+
+website_event_exhibitor / event.sponsor            / show_on_ticket (boolean)      : NEW hasdefault: default
+# NOTHING TO DO: new column filled with its default by the ORM
+
+website_event_exhibitor / website.event.menu       / menu_type (False)             : selection_keys added: [other], removed: [location, track, track_proposal]
+# NOTHING TO DO: location -> other is done in website_event; track and track_proposal now belong to website_event_track
+
+---XML records in module 'website_event_exhibitor'---
+DEL ir.model.access: website_event_exhibitor.chat_room_access_event_manager
+# NOTHING TO DO
+
+DEL ir.ui.view: website_event_exhibitor.snippet_options
+# NOTHING TO DO
