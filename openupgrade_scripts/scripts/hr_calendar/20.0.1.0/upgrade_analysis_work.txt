@@ -1,0 +1,25 @@
+---Models in module 'hr_calendar'---
+---Fields in module 'hr_calendar'---
+---XML records in module 'hr_calendar'---
+
+NEW ir.actions.act_window: hr_calendar.set_location_wizard_action [renamed from hr_homeworking_calendar module]
+DEL ir.actions.act_window: hr_homeworking_calendar.set_location_wizard_action [renamed to hr_calendar module]
+DEL ir.model.access: hr_homeworking_calendar.access_homework_location_wizard
+
+# NOTHING TO DO: taken care of by merging
+
+NEW ir.ui.menu: hr_calendar.menu_hr_homeworking_location_menu
+NEW ir.ui.view: hr_calendar.homework_location_wizard_view_form
+
+# NOTHING TO DO
+
+DEL ir.ui.view: hr_homeworking_calendar.homework_location_wizard_view_form
+
+# NOTHING TO DO: taken care of by merging
+
+NEW ir.access: hr_calendar.homeworking_location_wizard_admin_rule [renamed from hr_homeworking_calendar module] (noupdate switched, previous model was ir.rule)
+NEW ir.access: hr_calendar.homeworking_location_wizard_own_rule [renamed from hr_homeworking_calendar module] (noupdate switched, previous model was ir.rule)
+DEL ir.rule: hr_homeworking_calendar.homeworking_location_wizard_admin_rule [renamed to hr_calendar module] (noupdate)
+DEL ir.rule: hr_homeworking_calendar.homeworking_location_wizard_own_rule [renamed to hr_calendar module] (noupdate)
+
+# NOTHING TO DO: handled in base
