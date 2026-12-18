@@ -29,6 +29,14 @@ class TestSaleManagementMigration(TransactionCase):
             map(lambda x: x._is_line_optional(), order.order_line),
             (False, False, False, True, True),
         )
+        # "some option" was added to the order in 18.0 and keeps its quantity,
+        # "another option" wasn't and must not count in the order total
+        self.assertItemsEqual(
+            order.order_line.filtered(lambda x: x._is_line_optional()).mapped(
+                "product_uom_qty"
+            ),
+            (42, 0),
+        )
         self.assertItemsEqual(
             template.sale_order_template_line_ids.mapped("name"),
             ("/", "some option", "another option"),
@@ -36,6 +44,10 @@ class TestSaleManagementMigration(TransactionCase):
         self.assertItemsEqual(
             template.sale_order_template_line_ids.mapped("is_optional"),
             (True, False, False),
+        )
+        self.assertItemsEqual(
+            template.sale_order_template_line_ids.mapped("product_uom_qty"),
+            (0, 0, 0),
         )
 
 
