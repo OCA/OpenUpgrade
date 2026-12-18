@@ -4,6 +4,19 @@
 from openupgradelib import openupgrade
 
 
+def stock_reference_sale_ids(env):
+    """Preserve inverse links not represented by sale_order.procurement_group_id."""
+    env.cr.execute(
+        """
+        INSERT INTO stock_reference_sale_rel (reference_id, sale_id)
+        SELECT sr.id, so.id
+        FROM stock_reference sr
+        JOIN sale_order so ON so.id = sr.sale_id
+        ON CONFLICT DO NOTHING
+        """
+    )
+
+
 def sale_order_delivery_status(env):
     """Set the new 'cancel' status on orders with all their pickings cancelled"""
     openupgrade.logged_query(
@@ -33,6 +46,7 @@ def migrate(env, version):
         "stock_reference_ids",
         "procurement_group_id",
     )
+    stock_reference_sale_ids(env)
     openupgrade.m2o_to_x2m(
         env.cr, env["sale.order.line"], "sale_order_line", "route_ids", "route_id"
     )
