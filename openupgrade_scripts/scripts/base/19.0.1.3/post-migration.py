@@ -4,6 +4,7 @@
 from openupgradelib import openupgrade
 
 from odoo.fields import Command
+from odoo.tools import SQL
 
 
 def _ir_actions_act_window_target(env):
@@ -14,6 +15,58 @@ def _ir_actions_act_window_target(env):
         env.cr,
         "UPDATE ir_act_window SET target='current' WHERE target='inline'",
     )
+
+
+def _copy_ir_actions_server(env, action_id, parent_id):
+    """
+    Duplicate a server action under a new parent, with its many2many relations
+    and its children, using SQL only. The ORM copy cannot be used here: the
+    registry only holds base at this point, so the fields of later modules would
+    be lost and the value of a Reference field to a later model would fail.
+    """
+    cr = env.cr
+    cr.execute(
+        """
+        SELECT column_name FROM information_schema.columns
+        WHERE table_schema = current_schema() AND table_name = 'ir_act_server'
+            AND column_name NOT IN ('id', 'parent_id', 'path')
+        """
+    )
+    columns = SQL(", ").join(SQL.identifier(name) for (name,) in cr.fetchall())
+    cr.execute(
+        SQL(
+            "INSERT INTO ir_act_server (%(columns)s, parent_id) "
+            "SELECT %(columns)s, %(parent_id)s FROM ir_act_server "
+            "WHERE id = %(action_id)s RETURNING id",
+            columns=columns,
+            parent_id=parent_id,
+            action_id=action_id,
+        )
+    )
+    new_id = cr.fetchone()[0]
+    cr.execute(
+        """
+        SELECT DISTINCT relation_table, column1, column2 FROM ir_model_fields
+        WHERE model = 'ir.actions.server' AND ttype = 'many2many' AND store
+            AND to_regclass(relation_table) IS NOT NULL
+        """
+    )
+    for table, column1, column2 in cr.fetchall():
+        cr.execute(
+            SQL(
+                "INSERT INTO %(table)s (%(column1)s, %(column2)s) "
+                "SELECT %(new_id)s, %(column2)s FROM %(table)s "
+                "WHERE %(column1)s = %(action_id)s",
+                table=SQL.identifier(table),
+                column1=SQL.identifier(column1),
+                column2=SQL.identifier(column2),
+                new_id=new_id,
+                action_id=action_id,
+            )
+        )
+    cr.execute("SELECT id FROM ir_act_server WHERE parent_id = %s", (action_id,))
+    for (child_id,) in cr.fetchall():
+        _copy_ir_actions_server(env, child_id, new_id)
 
 
 def _ir_actions_server_child_ids(env):
@@ -27,12 +80,15 @@ def _ir_actions_server_child_ids(env):
         FROM rel_server_actions GROUP BY action_id
         """
     )
+    copies = []
     for action_id, parent_ids in env.cr.fetchall():
-        action = env["ir.actions.server"].browse(action_id)
-        parents = env["ir.actions.server"].browse(parent_ids)
-        action.parent_id = parents[0]
-        for parent in parents[1:]:
-            action.copy({"name": action.name, "parent_id": parent.id})
+        env.cr.execute(
+            "UPDATE ir_act_server SET parent_id = %s WHERE id = %s",
+            (parent_ids[0], action_id),
+        )
+        copies.extend((action_id, parent_id) for parent_id in parent_ids[1:])
+    for action_id, parent_id in copies:
+        _copy_ir_actions_server(env, action_id, parent_id)
 
 
 def _ir_actions_server_html_value(env):
