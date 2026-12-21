@@ -39,7 +39,7 @@ hr           / hr.employee.type         / employee_ids (one2many)       : NEW re
 hr           / hr.job                   / company_id (many2one)         : now required
 hr           / hr.job                   / contract_type_id (many2one)   : DEL relation: hr.contract.type
 hr           / hr.job                   / employee_type_id (many2one)   : NEW relation: hr.employee.type
-hr           / hr.job                   / recruiter_id (many2one)       : NEW relation: hr.employee, hasdefault: default
+hr           / hr.job                   / recruiter_id (many2one)       : NEW relation: hr.employee, hasdefault: compute
 hr           / hr.job                   / user_id (many2one)            : DEL relation: res.users
 hr           / hr.job                   / website_message_ids (one2many): DEL relation: mail.message
 hr           / hr.version               / additional_note (text)        : DEL
