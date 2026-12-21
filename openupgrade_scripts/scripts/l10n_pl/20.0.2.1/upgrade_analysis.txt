@@ -2,9 +2,13 @@
 ---Fields in module 'l10n_pl'---
 ---XML records in module 'l10n_pl'---
 NEW ir.access: l10n_pl.access_l10n_pl_bank_account_verification [renamed from l10n_pl_bank_verification module] (previous model was ir.model.access)
+NEW ir.cron: l10n_pl.ir_cron_l10n_pl_bank_verification_pending [renamed from l10n_pl_bank_verification module]
+DEL ir.cron: l10n_pl_bank_verification.ir_cron_l10n_pl_bank_verification_pending [renamed to l10n_pl module]
 DEL ir.model.access: l10n_pl_bank_verification.access_l10n_pl_bank_account_verification [renamed to l10n_pl module]
 NEW ir.model.constraint: l10n_pl.constraint_l10n_pl_bank_account_verification_verification_index
 NEW ir.ui.view: l10n_pl.l10n_pl_view_account_payment_register_form
 NEW ir.ui.view: l10n_pl.view_account_payment_form_inherit_l10n_pl
+NEW ir.ui.view: l10n_pl.view_account_payment_search_inherit_l10n_pl
 DEL ir.ui.view: l10n_pl_bank_verification.l10n_pl_view_account_payment_register_form
 DEL ir.ui.view: l10n_pl_bank_verification.view_account_payment_form_inherit_l10n_pl
+DEL ir.ui.view: l10n_pl_bank_verification.view_account_payment_search_inherit_l10n_pl
