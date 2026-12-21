@@ -1,0 +1,7 @@
+---Models in module 'l10n_pl_bank_verification'---
+---Fields in module 'l10n_pl_bank_verification'---
+l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_date (date)      : not a function anymore
+l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_status (selection): selection_keys added: [incorrect_data, pending] (most likely nothing to do)
+---XML records in module 'l10n_pl_bank_verification'---
+NEW ir.cron: l10n_pl_bank_verification.ir_cron_l10n_pl_bank_verification_pending
+NEW ir.ui.view: l10n_pl_bank_verification.view_account_payment_search_inherit_l10n_pl

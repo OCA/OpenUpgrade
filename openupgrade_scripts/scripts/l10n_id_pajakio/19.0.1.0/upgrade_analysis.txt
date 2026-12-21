@@ -1,0 +1,27 @@
+---Models in module 'l10n_id_pajakio'---
+new model l10n_id_pajakio.invoice.cancel [transient]
+new model l10n_id_pajakio.registration.form [transient]
+---Fields in module 'l10n_id_pajakio'---
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / document_type (selection)     : NEW selection_keys: ['coretax', 'pajakio'], hasdefault: default
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_cancel_reason (char): NEW
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_file (binary) : NEW attachment: True
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_invoice_number (char): NEW
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_reject_reason (text): NEW
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_status (selection): NEW selection_keys: ['approved', 'cancel', 'draft', 'rejected', 'waiting']
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_transaction_id (char): NEW
+l10n_id_pajakio / l10n_id_efaktur_coretax.document / l10n_id_pajakio_transaction_url (char): NEW
+l10n_id_pajakio / res.company              / l10n_id_pajakio_active (boolean): NEW
+l10n_id_pajakio / res.company              / l10n_id_pajakio_company_registered (boolean): NEW
+l10n_id_pajakio / res.company              / l10n_id_pajakio_email (char)  : NEW
+l10n_id_pajakio / res.company              / l10n_id_pajakio_key_identifier (char): NEW
+l10n_id_pajakio / res.company              / l10n_id_pajakio_mode (selection): NEW selection_keys: ['prod', 'test'], hasdefault: default
+---XML records in module 'l10n_id_pajakio'---
+NEW iap.service: l10n_id_pajakio.iap_service_pajakio
+NEW ir.cron: l10n_id_pajakio.ir_cron_l10n_id_pajakio_update_status
+NEW ir.model.access: l10n_id_pajakio.l10n_id_pajakio_invoice_cancel_user
+NEW ir.model.access: l10n_id_pajakio.registration_form_access
+NEW ir.ui.view: l10n_id_pajakio.iap_account_view_form_inherit_pajakio
+NEW ir.ui.view: l10n_id_pajakio.l10n_id_efaktur_document_pajakio_form_view
+NEW ir.ui.view: l10n_id_pajakio.l10n_id_pajakio_invoice_cancel_form
+NEW ir.ui.view: l10n_id_pajakio.pajakio_registration_form_view
+NEW ir.ui.view: l10n_id_pajakio.res_config_settings_view_form

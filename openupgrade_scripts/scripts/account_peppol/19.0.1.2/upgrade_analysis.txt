@@ -9,6 +9,7 @@ account_peppol / res.company              / peppol_external_provider (char): NEW
 account_peppol / res.company              / peppol_metadata (json)        : NEW
 account_peppol / res.company              / peppol_metadata_updated_at (datetime): NEW
 account_peppol / res.company              / peppol_self_billing_reception_journal_id (many2one): NEW relation: account.journal, isfunction: function, stored
+account_peppol / res.partner              / peppol_eas (False)            : selection_keys added: [0248] (most likely nothing to do)
 account_peppol_selfbilling / account.journal          / is_self_billing (boolean)     : module is now 'account' ('account_peppol_selfbilling')
 ---XML records in module 'account_peppol'---
 NEW ir.actions.client: account_peppol.action_peppol_auth_callback
