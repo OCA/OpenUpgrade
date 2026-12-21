@@ -21,13 +21,11 @@ def fill_hr_version(env):
     hr.version
     """
     fields = (
-        "active",
         "additional_note",
         "address_id",
         "children",
         "country_id",
         "company_id",
-        "department_id",
         "departure_date",
         "departure_description",
         "departure_reason_id",
@@ -38,11 +36,9 @@ def fill_hr_version(env):
         "identification_id",
         "is_flexible",
         "is_fully_flexible",
-        "job_id",
         "job_title",
         "km_home_work",
         "marital",
-        "name",
         "passport_id",
         "private_city",
         "private_country_id",
@@ -55,6 +51,9 @@ def fill_hr_version(env):
         "ssnid",
         "work_location_id",
     )
+    # hr.contract carried these: keep the contracts' values, except for the employee's
+    # current department and job on the current version
+    contract_fields = ("department_id", "job_id")
     link_column = openupgrade.get_legacy_name("contract_id")
     env.cr.execute(
         f"ALTER TABLE hr_version ADD COLUMN IF NOT EXISTS {link_column} int",
@@ -81,21 +80,36 @@ def fill_hr_version(env):
     )
     env.cr.execute(
         f"""
+        UPDATE hr_version
+        SET {", ".join(f"{field}=hr_employee.{field}" for field in contract_fields)}
+        FROM hr_employee
+        WHERE
+        hr_version.employee_id=hr_employee.id
+        AND hr_version.id IN (
+            SELECT DISTINCT ON (employee_id) id FROM hr_version
+            WHERE active
+            ORDER BY employee_id, date_version > CURRENT_DATE,
+            ABS(date_version - CURRENT_DATE)
+        )
+        """
+    )
+    env.cr.execute(
+        f"""
         INSERT INTO hr_version
         (
-            employee_id, date_version, contract_date_start,
+            employee_id, date_version, active,
             last_modified_uid, last_modified_date, hr_responsible_id,
             resource_calendar_id,
-            {", ".join(fields)}
+            {", ".join(fields + contract_fields)}
         )
         SELECT
-            id, create_date, create_date,
+            id, create_date, TRUE,
             write_uid, write_date, {env.ref("base.user_admin").id},
             resource_calendar_id,
-            {", ".join(fields)}
+            {", ".join(fields + contract_fields)}
         FROM hr_employee
-        WHERE id NOT IN (
-            SELECT employee_id FROM hr_version
+        WHERE NOT EXISTS (
+            SELECT 1 FROM hr_version WHERE hr_version.employee_id=hr_employee.id
         )
         """
     )
@@ -106,7 +120,9 @@ def fill_hr_version(env):
         WHERE hr_responsible_id IS NULL
         """
     )
-    env["hr.employee"]._cron_update_current_version_id()
+    # include archived employees, but not archived versions
+    employees = env["hr.employee"].with_context(active_test=False).search([])
+    employees.with_context(active_test=True)._compute_current_version_id()
 
 
 def hr_employee_bank_account_ids(env):
