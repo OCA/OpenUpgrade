@@ -19,10 +19,27 @@ def _mail_message_link_preview(env):
     )
 
 
+def _remove_mail_alias_alias_incoming_local(env):
+    """
+    Set to False any alias_incoming_local from mail_alias when
+    the system parameter mail.catchall.domain.allowed is not set.
+    To avoid issues with mail delivery not retrieving the default recipients
+    """
+    if not env["ir.config_parameter"].sudo().get_param("mail.catchall.domain.allowed"):
+        env.cr.execute(
+            """
+            UPDATE mail_alias
+            SET alias_incoming_local = FALSE
+            WHERE alias_incoming_local IS TRUE
+            """
+        )
+
+
 @openupgrade.migrate()
 def migrate(env, version):
     openupgrade.load_data(env, "mail", "19.0.1.19/noupdate_changes.xml")
     _mail_message_link_preview(env)
+    _remove_mail_alias_alias_incoming_local(env)
     openupgrade.delete_records_safely_by_xml_id(
         env,
         [
