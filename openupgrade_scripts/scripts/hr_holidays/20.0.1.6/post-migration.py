@@ -6,12 +6,20 @@ from openupgradelib import openupgrade
 @openupgrade.migrate()
 def migrate(env, version):
     # hr_holidays has now added its fields to hr_work_entry_type.
+    # Convert OCA/hr_holidays_natural_period while copying the leave policy.
     openupgrade.logged_query(
         env.cr,
         """
         UPDATE hr_work_entry_type w
-           SET request_unit = l.request_unit,
-               count_days_as = 'working',
+           SET request_unit = CASE l.request_unit
+                   WHEN 'natural_day' THEN 'day'
+                   WHEN 'natural_day_half_day' THEN 'half_day'
+                   ELSE l.request_unit
+               END,
+               count_days_as = CASE
+                   WHEN l.request_unit IN ('natural_day', 'natural_day_half_day')
+                   THEN 'calendar' ELSE 'working'
+               END,
                unit_of_measure = CASE WHEN l.request_unit = 'hour'
                                       THEN 'hour' ELSE 'day' END,
                time_off_selectable = true,

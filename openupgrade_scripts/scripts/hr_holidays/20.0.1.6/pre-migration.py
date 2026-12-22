@@ -102,7 +102,7 @@ def _migrate_leave_references(env):
            SET request_duration = CASE
                WHEN h.request_date_from <> h.request_date_to THEN 'full'
                WHEN l.request_unit = 'hour' THEN 'specific'
-               WHEN l.request_unit = 'half_day'
+               WHEN l.request_unit IN ('half_day', 'natural_day_half_day')
                     AND h.request_date_from_period = h.request_date_to_period
                THEN h.request_date_from_period
                ELSE 'full'
