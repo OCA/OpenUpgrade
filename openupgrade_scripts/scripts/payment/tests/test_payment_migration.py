@@ -21,8 +21,12 @@ class TestPaymentMigration(TransactionCase):
         """
         self.assertEqual((self.live.active, self.live.is_live), (True, True))
         self.assertEqual((self.test.active, self.test.is_live), (True, False))
-        # new in v20, no v19 state: nobody enabled it, archived
-        self.assertFalse(self.env.ref("payment.payment_provider_pay_on_invoice").active)
+        # new in v20, no v19 state: nobody enabled it, archived if its module is
+        # installed, else it stays listed
+        pay_on_invoice = self.env.ref("payment.payment_provider_pay_on_invoice")
+        self.assertEqual(
+            pay_on_invoice.active, pay_on_invoice.module_id.state == "uninstalled"
+        )
         # disabled provider of an installed module (here without module)
         disabled = (
             self.env["payment.provider"]
