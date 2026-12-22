@@ -58,6 +58,8 @@ merged_modules = {
     "iot_base": "iot",
     # OCA/crm
     "crm_stage_multi_team": "crm",
+    # OCA/project
+    "project_stage_last_update_date": "project",
     # OCA/stock-logistics-warehouse
     "stock_move_quantity_product_uom": "stock",
 }
