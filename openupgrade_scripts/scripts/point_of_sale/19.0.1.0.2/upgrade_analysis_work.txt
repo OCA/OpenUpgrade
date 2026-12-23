@@ -244,4 +244,4 @@ DEL ir.rule: point_of_sale.product_attribute_custom_value_pos_rule (noupdate)
 DEL mail.template: point_of_sale.pos_email_marketing_template (noupdate)
 DEL product.category: point_of_sale.product_category_pos (noupdate)
 
-# DONE: deleted in pre-migration
+# DONE: deleted in pre-migration if no product uses it, otherwise only its xmlid is removed
