@@ -303,6 +303,27 @@ def payment_method_module_data(env):
         _drop_methods(env, dropped_ids)
 
 
+def payment_crons(env):
+    """
+    The module data creates the crons of v20 inactive and leaves it to the
+    providers to enable them. During an update that does not happen: the
+    providers of modules still to be upgraded do not count for the
+    post-processing cron, and the one confirming wire transfers is only
+    enabled when a provider is set up. Without them, failed post-processings
+    are not retried and paid wire transfers are not confirmed. Set both again
+    now that all modules are loaded.
+
+    The providers disabled in v19 are archived in v20 and count as well:
+    unarchiving a provider does not enable the crons.
+    """
+    Provider = env["payment.provider"].with_context(active_test=False)
+    Provider._toggle_post_processing_cron()
+    # comes with account_payment_custom
+    if hasattr(Provider, "_toggle_confirm_wire_transfer_transactions_cron"):
+        Provider._toggle_confirm_wire_transfer_transactions_cron()
+
+
 @openupgrade.migrate()
 def migrate(env, version):
     payment_method_module_data(env)
+    payment_crons(env)

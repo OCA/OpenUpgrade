@@ -65,7 +65,11 @@ ir.access: payment.transaction_company_rule (noupdate switched, previous model w
 
 NEW ir.actions.server: payment.action_add_payment_method
 NEW ir.actions.server: payment.action_confirm_payment_transaction
+# NOTHING TO DO
+
 NEW ir.cron: payment.post_processing_cron
+# DONE: end-migration: enabled as v20 does for installed providers (also account_payment_custom's)
+
 NEW ir.cron: payment.processing_cron
 DEL ir.cron: payment.cron_post_process_payment_tx
 # NOTHING TO DO

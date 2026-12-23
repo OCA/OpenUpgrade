@@ -95,3 +95,32 @@ class TestPaymentMigration(TransactionCase):
                 [("module", "=", "payment"), ("model", "=", "payment.method")]
             )
         )
+
+
+@openupgrade_test
+class TestPaymentMigrationCrons(TransactionCase):
+    """The state after the end-migration (post_install)"""
+
+    test_tags = {"openupgrade", "post_install"}
+
+    def test_crons(self):
+        """
+        Test that the crons that post-process transactions and confirm paid
+        wire transfers are active when there are providers for them, archived or not
+        """
+        Provider = self.env["payment.provider"].with_context(active_test=False)
+        # the providers of the test data have no module
+        self.assertTrue(Provider.search_count([("module_id", "=", False)]))
+        self.assertTrue(self.env.ref("payment.post_processing_cron").active)
+        cron = self.env.ref(
+            "account_payment_custom.cron_auto_confirm_paid_wire_transfer_txs", False
+        )
+        if not cron:
+            self.skipTest("account_payment_custom is not installed")
+        self.assertEqual(
+            cron.active,
+            bool(
+                # an archived provider counts, unarchiving does not enable the cron
+                Provider.search_count([("custom_mode", "=", "wire_transfer")])
+            ),
+        )
