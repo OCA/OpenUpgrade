@@ -16,4 +16,9 @@ env[action["res_model"]].with_context(**action["context"]).create(
         "checkbox_download": False,
     }
 ).action_send_and_print()
+# reports with an opening date filter whose option is renamed in 18.0
+for option in ("last_month", "last_quarter", "last_year", "last_tax_period"):
+    env["account.report"].create(
+        {"name": f"Test report {option}", "default_opening_date_filter": option}
+    )
 env.cr.commit()
