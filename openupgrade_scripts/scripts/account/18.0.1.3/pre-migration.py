@@ -65,9 +65,9 @@ def rename_selection_option(env):
         env.cr,
         """
         UPDATE account_report
-        SET default_opening_date_filter = 'last_' || substr(
-            default_opening_date_filter, 10)
-        WHERE left(default_opening_date_filter, 9) = 'previous_'""",
+        SET default_opening_date_filter = 'previous_' || substr(
+            default_opening_date_filter, 6)
+        WHERE left(default_opening_date_filter, 5) = 'last_'""",
     )
     openupgrade.logged_query(
         env.cr,
