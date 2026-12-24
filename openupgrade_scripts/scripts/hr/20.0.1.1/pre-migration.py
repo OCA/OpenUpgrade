@@ -120,8 +120,18 @@ def hr_job_recruiter(env):
         _logger.warning("%s jobs have a recruiter without employee: dropped", lost)
 
 
+def hr_employee_first_contract_date(env):
+    """Stored in hr_contract until 18.0, not in 19.0, stored again in 20.0: with the
+    left over column the ORM would keep the 18.0 dates instead of computing them."""
+    if openupgrade.column_exists(env.cr, "hr_employee", "first_contract_date"):
+        openupgrade.rename_columns(
+            env.cr, {"hr_employee": [("first_contract_date", None)]}
+        )
+
+
 @openupgrade.migrate()
 def migrate(env, version):
+    hr_employee_first_contract_date(env)
     openupgrade.rename_models(env.cr, _renamed_models)
     openupgrade.rename_tables(env.cr, _renamed_tables)
     openupgrade.rename_fields(env, _renamed_fields)

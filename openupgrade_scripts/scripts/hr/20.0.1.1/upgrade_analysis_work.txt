@@ -105,7 +105,8 @@ hr           / hr.employee              / birthday_month (selection)    : NEW se
 hr           / hr.employee              / first_contract_date (date)    : NEW isfunction: function, stored
 hr           / hr.employee              / phone_sanitized (char)        : NEW isfunction: function, stored
 
-# NOTHING TO DO: computed by ORM
+# DONE: computed by ORM (pre-migration: rename the first_contract_date column left over
+# from v18)
 
 hr           / hr.employee              / private_car_plate (char)      : DEL
 hr           / hr.employee              / study_school (char)           : DEL
