@@ -51,7 +51,6 @@ sale         / utm.campaign             / company_id (many2one)         : DEL re
 sale         / utm.campaign             / currency_id (many2one)        : not related anymore
 sale         / utm.campaign             / currency_id (many2one)        : now a function
 sale         / utm.campaign             / invoiced_amount (integer)     : type is now 'float' ('integer')
-sale_stock   / sale.order               / delivery_status (selection)   : selection_keys removed: [cancel]
 sale_timesheet / account.analytic.line    / order_id (many2one)           : not related anymore
 stock        / product.template         / sale_delay (integer)          : now company_dependent
 ---XML records in module 'sale'---

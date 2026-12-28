@@ -66,6 +66,7 @@
     <field name="provider_id" ref="payment.payment_provider_xendit"/>
   </record>
   <record id="payment_method_cebuana" model="payment.method">
+    <field name="name">Cebuana Lhuillier</field>
     <field name="support_manual_capture" eval="'none'"/>
     <field name="support_refund" eval="'none'"/>
     <field name="supported_country_ids" eval="[Command.set([ref('base.ph')])]"/>
