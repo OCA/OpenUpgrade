@@ -35,6 +35,7 @@ new model account.edi.ubl [module account_edi_ubl_cii]
 new model account.edi.ubl_cen_en16931 [module account_edi_ubl_cii]
 new model account.edi.ubl_pint [module account_edi_ubl_cii]
 new model account.edi.ubl_pint_eu [module account_edi_ubl_cii]
+new model account.edi.ubl_pint_my [module l10n_my_ubl_pint]
 new model account.edi.xml.oioubl_21 [module l10n_dk_nemhandel]
 new model account.edi.xml.pint_ae [module l10n_ae_ubl_pint]
 new model account.edi.xml.ubl_hr [module l10n_hr_edi]
@@ -147,13 +148,13 @@ new model website.custom_blocked_third_party_domains [module website]
 new model website.page.properties [module website]
 new model website.page.properties.base [module website]
 ---Fields in module 'general'---
-# 13629 fields matched,
-# Direct match: 13526
+# 13631 fields matched,
+# Direct match: 13528
 # Found in other module with different type: 0
 # Found in other module: 95
 # Found with different type: 8
 # In obsolete models: 34
-# New columns: 2040
+# New columns: 2039
 # Not matched: 866
 ---XML records in module 'general'---
 ERROR: module not in list of installed modules:
