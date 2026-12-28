@@ -111,6 +111,7 @@ new model l10n_fr_pdp.partner.lookup [module l10n_fr_pdp]
 new model l10n_hu_edi.receive.bills.wizard (renamed from l10n_hu_edi_receive.bills.wizard) [module l10n_hu_edi]
 new model l10n_in.boe.wizard [module l10n_in_boe]
 new model l10n_in.boe.wizard.line [module l10n_in_boe]
+new model l10n_kr_edi.document [module l10n_kr_edi_barobill]
 new model l10n_pa.res.city.corregimiento [module l10n_pa]
 new model l10n_ph.discount.privilege [module l10n_ph_invoice]
 new model l10n_ph.discount.privilege.line.mixin [module l10n_ph_invoice]
@@ -187,13 +188,13 @@ new model withdrawal.request [module website_sale]
 new model zatca.mixin [module l10n_sa]
 new model zatca.ubl.mixin [module l10n_sa_edi]
 ---Fields in module 'general'---
-# 15476 fields matched,
-# Direct match: 15264
+# 15490 fields matched,
+# Direct match: 15278
 # Found in other module with different type: 0
 # Found in other module: 164
 # Found with different type: 48
 # In obsolete models: 139
-# New columns: 2266
+# New columns: 2293
 # Not matched: 1019
 ---XML records in module 'general'---
 ---Probably obsolete module account_peppol_advanced_fields---

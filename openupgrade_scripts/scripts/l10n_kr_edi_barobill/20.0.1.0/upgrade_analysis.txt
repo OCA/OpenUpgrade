@@ -1,0 +1,34 @@
+---Models in module 'l10n_kr_edi_barobill'---
+new model l10n_kr_edi.document
+---Fields in module 'l10n_kr_edi_barobill'---
+l10n_kr_edi_barobill / account.move             / l10n_kr_edi_amendment_code (selection): NEW selection_keys: ['1', '2', '3', '4', '5', '6']
+l10n_kr_edi_barobill / account.move             / l10n_kr_edi_document_ids (one2many): NEW relation: l10n_kr_edi.document
+l10n_kr_edi_barobill / account.move             / l10n_kr_edi_nts_send_date (datetime): NEW isfunction: function, stored
+l10n_kr_edi_barobill / account.move             / l10n_kr_edi_reversal_move_id (many2one): NEW relation: account.move
+l10n_kr_edi_barobill / account.move             / l10n_kr_edi_status (selection): NEW selection_keys: ['canceled', 'error', 'issued', 'sent', 'success'], isfunction: function, stored
+l10n_kr_edi_barobill / account.move.line        / l10n_kr_edi_supply_date (date): NEW
+l10n_kr_edi_barobill / l10n_kr_edi.document     / company_id (many2one)         : NEW relation: res.company, isrelated: related, stored
+l10n_kr_edi_barobill / l10n_kr_edi.document     / document_type (selection)     : NEW required, selection_keys: ['cash_receipt', 'tax_exempt_invoice', 'tax_invoice']
+l10n_kr_edi_barobill / l10n_kr_edi.document     / mgt_num (char)                : NEW required
+l10n_kr_edi_barobill / l10n_kr_edi.document     / move_id (many2one)            : NEW relation: account.move, required
+l10n_kr_edi_barobill / l10n_kr_edi.document     / nts_send_date (datetime)      : NEW
+l10n_kr_edi_barobill / l10n_kr_edi.document     / status (selection)            : NEW selection_keys: ['canceled', 'error', 'issued', 'sent', 'success']
+l10n_kr_edi_barobill / res.company              / l10n_kr_edi_barobill_id (char): NEW
+l10n_kr_edi_barobill / res.company              / l10n_kr_edi_certificate_key (char): NEW
+l10n_kr_edi_barobill / res.company              / l10n_kr_edi_staging_mode (boolean): NEW
+l10n_kr_edi_barobill / res.partner              / l10n_kr_representative_name (char): NEW
+---XML records in module 'l10n_kr_edi_barobill'---
+NEW ir.access: l10n_kr_edi_barobill.access_l10n_kr_edi_document_invoice
+NEW ir.access: l10n_kr_edi_barobill.access_l10n_kr_edi_document_readonly
+NEW ir.access: l10n_kr_edi_barobill.l10n_kr_edi_document_company_rule
+NEW ir.actions.server: l10n_kr_edi_barobill.action_l10n_kr_edi_print_cash_receipt
+NEW ir.actions.server: l10n_kr_edi_barobill.action_l10n_kr_edi_print_tax_invoice
+NEW ir.actions.server: l10n_kr_edi_barobill.action_l10n_kr_edi_refresh_status
+NEW ir.cron: l10n_kr_edi_barobill.ir_cron_l10n_kr_edi_refresh_status
+NEW ir.ui.view: l10n_kr_edi_barobill.res_config_settings_view_form
+NEW ir.ui.view: l10n_kr_edi_barobill.view_account_invoice_filter_l10n_kr_edi
+NEW ir.ui.view: l10n_kr_edi_barobill.view_account_move_reversal_l10n_kr_edi
+NEW ir.ui.view: l10n_kr_edi_barobill.view_company_form_l10n_kr_edi
+NEW ir.ui.view: l10n_kr_edi_barobill.view_invoice_list_l10n_kr_edi
+NEW ir.ui.view: l10n_kr_edi_barobill.view_move_form_l10n_kr_edi
+NEW ir.ui.view: l10n_kr_edi_barobill.view_partner_form_l10n_kr_edi

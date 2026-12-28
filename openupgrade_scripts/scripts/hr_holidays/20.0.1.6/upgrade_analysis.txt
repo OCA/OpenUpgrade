@@ -30,6 +30,7 @@ hr_holidays  / hr.leave.allocation      / allocation_type (selection)   : DEL re
 hr_holidays  / hr.leave.allocation      / already_accrued (boolean)     : DEL
 hr_holidays  / hr.leave.allocation      / expiring_carryover_days (float): DEL
 hr_holidays  / hr.leave.allocation      / holiday_status_id (many2one)  : DEL relation: hr.leave.type, required
+hr_holidays  / hr.leave.allocation      / is_name_custom (boolean)      : now a function
 hr_holidays  / hr.leave.allocation      / last_accrual (date)           : NEW
 hr_holidays  / hr.leave.allocation      / last_executed_carryover_date (date): DEL
 hr_holidays  / hr.leave.allocation      / number_of_hours (float)       : NEW isfunction: function, stored
