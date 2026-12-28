@@ -6,11 +6,13 @@ l10n_pl_bank_verification / l10n_pl.bank.account.verification / partner_bank_acc
 l10n_pl_bank_verification / l10n_pl.bank.account.verification / partner_bank_id (many2one)    : NEW relation: res.partner.bank
 l10n_pl_bank_verification / l10n_pl.bank.account.verification / partner_id (many2one)         : NEW relation: res.partner
 l10n_pl_bank_verification / l10n_pl.bank.account.verification / partner_vat (char)            : NEW isfunction: function, stored
-l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_date (date)      : NEW isfunction: function, stored
+l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_date (date)      : NEW
 l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_request_id (char): NEW
-l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_status (selection): NEW required, selection_keys: ['error', 'incomplete_partner', 'invalid', 'not_found_partner', 'valid']
+l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_status (selection): NEW required, selection_keys: ['error', 'incomplete_partner', 'incorrect_data', 'invalid', 'not_found_partner', 'pending', 'valid']
 l10n_pl_bank_verification / l10n_pl.bank.account.verification / verification_timestamp (datetime): NEW
 ---XML records in module 'l10n_pl_bank_verification'---
+NEW ir.cron: l10n_pl_bank_verification.ir_cron_l10n_pl_bank_verification_pending
 NEW ir.model.access: l10n_pl_bank_verification.access_l10n_pl_bank_account_verification
 NEW ir.ui.view: l10n_pl_bank_verification.l10n_pl_view_account_payment_register_form
 NEW ir.ui.view: l10n_pl_bank_verification.view_account_payment_form_inherit_l10n_pl
+NEW ir.ui.view: l10n_pl_bank_verification.view_account_payment_search_inherit_l10n_pl
