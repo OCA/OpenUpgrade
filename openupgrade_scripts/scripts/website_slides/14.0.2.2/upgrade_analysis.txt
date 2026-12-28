@@ -21,6 +21,9 @@ website_slides / slide.slide.resource     / data (binary)                 : NEW 
 website_slides / slide.slide.resource     / name (char)                   : NEW required
 website_slides / slide.slide.resource     / slide_id (many2one)           : NEW relation: slide.slide, required
 ---XML records in module 'website_slides'---
+ir.actions.act_window: website_slides.rating_rating_action_slide_channel (deleted domain)
+ir.actions.act_window: website_slides.rating_rating_action_slide_channel_report (deleted domain)
+ir.actions.act_window: website_slides.slide_slide_action (deleted domain)
 NEW ir.model.access: website_slides.access_slide_answer_officer
 NEW ir.model.access: website_slides.access_slide_channel_invite
 NEW ir.model.access: website_slides.access_slide_channel_manager
@@ -41,24 +44,22 @@ DEL ir.model.access: website_slides.access_slide_question_publisher
 DEL ir.model.access: website_slides.access_slide_slide_link_publisher
 DEL ir.model.access: website_slides.access_slide_slide_publisher
 DEL ir.model.access: website_slides.access_slide_tag_publisher
-ir.rule: website_slides.rule_slide_channel_global (noupdate) (noupdate switched)
-NEW ir.rule: website_slides.rule_slide_channel_manager (noupdate)
-ir.rule: website_slides.rule_slide_channel_not_website (noupdate) (noupdate switched)
-NEW ir.rule: website_slides.rule_slide_channel_officer_cw (noupdate)
-NEW ir.rule: website_slides.rule_slide_channel_officer_r (noupdate)
-NEW ir.rule: website_slides.rule_slide_channel_partner_manager (noupdate)
-NEW ir.rule: website_slides.rule_slide_channel_partner_officer (noupdate)
-ir.rule: website_slides.rule_slide_slide_global (noupdate) (noupdate switched)
-NEW ir.rule: website_slides.rule_slide_slide_manager (noupdate)
-ir.rule: website_slides.rule_slide_slide_not_website (noupdate) (noupdate switched)
-NEW ir.rule: website_slides.rule_slide_slide_officer_cw (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_officer_r (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_partner_manager (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_partner_officer (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_resource_downloadable (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_resource_manager (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_resource_officer_crud (noupdate)
-NEW ir.rule: website_slides.rule_slide_slide_resource_officer_read (noupdate)
+ir.model.constraint: website_slides.constraint_slide_slide_exclusion_html_content_and_url (changed definition: is now 'False' ('check(html_content is null or url is null)'))
+ir.model.constraint: website_slides.constraint_slide_tag_slide_tag_unique (changed definition: is now 'False' ('unique(name)'))
+NEW ir.rule: website_slides.rule_slide_channel_manager
+NEW ir.rule: website_slides.rule_slide_channel_officer_cw
+NEW ir.rule: website_slides.rule_slide_channel_officer_r
+NEW ir.rule: website_slides.rule_slide_channel_partner_manager
+NEW ir.rule: website_slides.rule_slide_channel_partner_officer
+NEW ir.rule: website_slides.rule_slide_slide_manager
+NEW ir.rule: website_slides.rule_slide_slide_officer_cw
+NEW ir.rule: website_slides.rule_slide_slide_officer_r
+NEW ir.rule: website_slides.rule_slide_slide_partner_manager
+NEW ir.rule: website_slides.rule_slide_slide_partner_officer
+NEW ir.rule: website_slides.rule_slide_slide_resource_downloadable
+NEW ir.rule: website_slides.rule_slide_slide_resource_manager
+NEW ir.rule: website_slides.rule_slide_slide_resource_officer_crud
+NEW ir.rule: website_slides.rule_slide_slide_resource_officer_read
 DEL ir.rule: website_slides.rule_slide_channel_website
 DEL ir.rule: website_slides.rule_slide_slide_website
 NEW ir.ui.menu: website_slides.website_slides_menu_config_course_groups
@@ -70,7 +71,7 @@ NEW ir.ui.view: website_slides.course_slides_list_sample
 NEW ir.ui.view: website_slides.join_course_link
 NEW ir.ui.view: website_slides.lesson_content_quiz_add_buttons
 NEW ir.ui.view: website_slides.lesson_content_quiz_question
-NEW ir.ui.view: website_slides.mail_notification_channel_invite (noupdate)
+NEW ir.ui.view: website_slides.mail_notification_channel_invite
 NEW ir.ui.view: website_slides.slide_share_link
 NEW ir.ui.view: website_slides.slide_share_modal
 NEW ir.ui.view: website_slides.slide_share_modal_body
@@ -79,10 +80,17 @@ NEW ir.ui.view: website_slides.slide_share_social
 NEW ir.ui.view: website_slides.website_slides_tests
 DEL ir.ui.view: website_slides.slide_social_media
 DEL ir.ui.view: website_slides.slides_share
-NEW mail.activity.type: website_slides.mail_activity_data_access_request (noupdate)
+NEW mail.activity.type: website_slides.mail_activity_data_access_request
+mail.message.subtype: website_slides.mt_channel_slide_published (noupdate switched)
+mail.template: website_slides.mail_template_slide_channel_invite (noupdate switched)
+mail.template: website_slides.slide_template_published (noupdate switched)
+mail.template: website_slides.slide_template_shared (noupdate switched)
 NEW res.groups: website_slides.group_website_slides_manager
 NEW res.groups: website_slides.group_website_slides_officer
-NEW slide.channel.tag: website_slides.slide_channel_tag_level_advanced (noupdate)
-NEW slide.channel.tag: website_slides.slide_channel_tag_level_basic (noupdate)
-NEW slide.channel.tag: website_slides.slide_channel_tag_level_intermediate (noupdate)
-NEW slide.channel.tag.group: website_slides.slide_channel_tag_group_level (noupdate)
+NEW slide.channel.tag: website_slides.slide_channel_tag_level_advanced
+NEW slide.channel.tag: website_slides.slide_channel_tag_level_basic
+NEW slide.channel.tag: website_slides.slide_channel_tag_level_intermediate
+slide.channel.tag.group: website_slides.slide_channel_tag_group_data_other (noupdate switched)
+NEW slide.channel.tag.group: website_slides.slide_channel_tag_group_level
+website: website.default_website (noupdate switched)
+website.menu: website_slides.website_menu_slides (noupdate switched)

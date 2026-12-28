@@ -33,7 +33,7 @@ NEW ir.actions.act_window: coupon.coupon_generate_action
 NEW ir.actions.act_window: coupon.coupon_program_action_coupon_program
 NEW ir.actions.act_window: coupon.coupon_program_action_promo_program
 NEW ir.actions.act_window: sale_coupon.sale_coupon_apply_code_action [moved from sale_coupon module]
-NEW ir.actions.act_window: sale_coupon.sale_order_action [moved from sale_coupon module]
+NEW ir.actions.act_window: sale_coupon.sale_order_action [moved from sale_coupon module] (deleted domain)
 DEL ir.actions.act_window: sale_coupon.sale_coupon_action
 DEL ir.actions.act_window: sale_coupon.sale_coupon_apply_code_action [moved to sale_coupon module]
 DEL ir.actions.act_window: sale_coupon.sale_coupon_generate_action
@@ -71,7 +71,7 @@ NEW ir.model.constraint: coupon.constraint_coupon_coupon_unique_coupon_code
 NEW ir.model.constraint: coupon.constraint_coupon_rule_check_coupon_rule_dates
 DEL ir.model.constraint: sale_coupon.constraint_sale_coupon_unique_coupon_code
 NEW ir.rule: coupon.sale_coupon_generate_rule (noupdate)
-NEW ir.rule: sale_coupon.sale_coupon_apply_code_rule (noupdate)
+NEW ir.rule: sale_coupon.sale_coupon_apply_code_rule
 NEW ir.ui.menu: sale_coupon.menu_coupon_type_config [moved from sale_coupon module]
 NEW ir.ui.menu: sale_coupon.menu_promotion_type_config [moved from sale_coupon module]
 DEL ir.ui.menu: sale_coupon.menu_coupon_type_config [moved to sale_coupon module]

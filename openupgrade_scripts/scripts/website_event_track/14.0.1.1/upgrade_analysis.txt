@@ -54,6 +54,15 @@ website_event_track / website.event.menu       / menu_type (selection)         :
 website_event_track / website.event.menu       / menu_type (selection)         : selection_keys is now '['community']' ('['track', 'track_proposal']')
 website_event_track / website.visitor          / event_track_visitor_ids (one2many): NEW relation: event.track.visitor
 ---XML records in module 'website_event_track'---
+event.sponsor.type: website_event_track.event_sponsor_type1 (noupdate switched)
+event.sponsor.type: website_event_track.event_sponsor_type2 (noupdate switched)
+event.sponsor.type: website_event_track.event_sponsor_type3 (noupdate switched)
+event.track.stage: website_event_track.event_track_stage0 (noupdate switched)
+event.track.stage: website_event_track.event_track_stage1 (noupdate switched)
+event.track.stage: website_event_track.event_track_stage2 (noupdate switched)
+event.track.stage: website_event_track.event_track_stage3 (noupdate switched)
+event.track.stage: website_event_track.event_track_stage4 (noupdate switched)
+event.track.stage: website_event_track.event_track_stage5 (noupdate switched)
 DEL event.type: website_event_track.event_type_data_tracks (noupdate)
 NEW ir.actions.act_window: website_event_track.event_sponsor_action_from_event
 NEW ir.actions.act_window: website_event_track.event_sponsor_type_action
@@ -71,7 +80,9 @@ NEW ir.model.access: website_event_track.event_track_visitor_access_manager
 DEL ir.model.access: website_event_track.access_event_location_manager
 DEL ir.model.access: website_event_track.access_website_event_menu_manager [renamed to website_event module]
 DEL ir.model.access: website_event_track.access_website_event_menu_public [renamed to website_event module]
-NEW ir.rule: website_event_track.ir_rule_event_track_tag_public (noupdate)
+ir.model.constraint: website_event_track.constraint_event_track_tag_name_uniq (changed definition: is now 'False' ('unique(name)'))
+ir.rule: website_event_track.event_track_public (noupdate switched)
+NEW ir.rule: website_event_track.ir_rule_event_track_tag_public
 NEW ir.ui.menu: website_event_track.event_track_tag_category_menu
 NEW ir.ui.menu: website_event_track.event_track_visitor_menu
 NEW ir.ui.view: website_event_track.agenda_main
@@ -128,3 +139,7 @@ DEL ir.ui.view: website_event_track.view_event_sponsor_search
 DEL ir.ui.view: website_event_track.view_event_sponsor_tree
 DEL ir.ui.view: website_event_track.view_event_sponsor_type_form
 DEL ir.ui.view: website_event_track.view_event_sponsor_type_tree
+mail.message.subtype: website_event_track.mt_event_track (noupdate switched)
+mail.message.subtype: website_event_track.mt_track_blocked (noupdate switched)
+mail.message.subtype: website_event_track.mt_track_ready (noupdate switched)
+mail.template: website_event_track.mail_template_data_track_confirmation (noupdate switched)

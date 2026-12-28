@@ -1,6 +1,7 @@
 ---Models in module 'hr_skills'---
 ---Fields in module 'hr_skills'---
 ---XML records in module 'hr_skills'---
+ir.model.constraint: hr_skills.constraint_hr_resume_line_date_check (changed definition: is now 'check((date_start <= date_end or date_end is null))' ('check((date_start <= date_end or date_end = null))'))
 ir.rule: hr_skills.hr_resume_rule_employee (noupdate) (noupdate switched)
 ir.rule: hr_skills.hr_resume_rule_employee_hr_user (noupdate) (noupdate switched)
 ir.rule: hr_skills.hr_skill_rule_employee (noupdate) (noupdate switched)

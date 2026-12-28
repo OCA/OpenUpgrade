@@ -23,6 +23,7 @@ base         / res.country              / state_required (boolean)      : NEW ha
 base         / res.country              / zip_required (boolean)        : NEW hasdefault: default
 base         / res.currency.rate        / currency_id (many2one)        : now required
 base         / res.lang                 / flag_image (binary)           : NEW attachment: True
+base         / res.partner              / _order                        : _order is now 'display_name ASC, id DESC' ('display_name')
 base         / res.partner              / barcode (char)                : previously in module point_of_sale
 base         / res.partner.bank         / active (boolean)              : NEW hasdefault: default
 base         / res.users                / api_key_ids (one2many)        : NEW relation: res.users.apikeys

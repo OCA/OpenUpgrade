@@ -4,6 +4,8 @@ crm_iap_lead_website / crm.reveal.rule          / tag_ids (many2many)           
 crm_iap_lead_website / crm.reveal.rule          / tag_ids (many2many)           : relation is now 'crm.tag' ('crm.lead.tag') [nothing to do]
 crm_iap_lead_website / crm.reveal.rule          / tag_ids (many2many)           : table is now 'crm_reveal_rule_crm_tag_rel' ('crm_lead_tag_crm_reveal_rule_rel')
 ---XML records in module 'crm_iap_lead_website'---
+ir.cron: crm_iap_lead_website.ir_cron_crm_reveal_lead (noupdate switched)
+ir.model.constraint: crm_iap_lead_website.constraint_crm_reveal_rule_limit_extra_contacts (changed definition: is now 'False' ('check(extra_contacts >= 1 and extra_contacts <= 5)'))
 NEW ir.ui.view: crm_iap_lead_website.crm_lead_view_graph
 NEW ir.ui.view: crm_iap_lead_website.crm_lead_view_graph_report_lead
 NEW ir.ui.view: crm_iap_lead_website.crm_lead_view_graph_report_opportunity

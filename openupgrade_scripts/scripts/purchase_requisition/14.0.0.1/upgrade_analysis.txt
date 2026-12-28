@@ -2,3 +2,12 @@
 ---Fields in module 'purchase_requisition'---
 purchase_requisition / purchase.requisition.line / product_description_variants (char): NEW
 ---XML records in module 'purchase_requisition'---
+ir.actions.act_window: purchase_requisition.act_res_partner_2_purchase_order (deleted domain)
+ir.actions.act_window: purchase_requisition.action_purchase_requisition_list (deleted domain)
+ir.actions.act_window: purchase_requisition.action_purchase_requisition_to_so (deleted domain)
+ir.rule: purchase_requisition.purchase_requisition_comp_rule (noupdate switched)
+ir.rule: purchase_requisition.purchase_requisition_line_comp_rule (noupdate switched)
+ir.sequence: purchase_requisition.seq_blanket_order (noupdate switched)
+ir.sequence: purchase_requisition.seq_purchase_tender (noupdate switched)
+purchase.requisition.type: purchase_requisition.type_multi (noupdate switched)
+purchase.requisition.type: purchase_requisition.type_single (noupdate switched)
