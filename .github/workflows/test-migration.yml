@@ -31,7 +31,7 @@ jobs:
       OPENUPGRADE_USE_DEMO: "yes"
     services:
       postgres:
-        image: postgres:14
+        image: postgres:16
         env:
           POSTGRES_USER: odoo
           POSTGRES_PASSWORD: odoo
@@ -42,7 +42,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
       - name: Sleep for 10 seconds
         run: sleep 10s
       - name: DB Creation
