@@ -9,9 +9,9 @@ payment_adyen / payment.token            / adyen_shopper_reference (char): NEW
 payment_adyen_paybylink / payment.acquirer         / adyen_skin_code (False)       : DEL mode: modify
 payment_adyen_paybylink / payment.acquirer         / adyen_skin_hmac_key (False)   : DEL mode: modify
 ---XML records in module 'payment_adyen'---
-NEW account.payment.method: payment_adyen.payment_method_adyen (noupdate)
+NEW account.payment.method: payment_adyen.payment_method_adyen
 NEW ir.ui.view: payment_adyen.inline_form
 NEW ir.ui.view: payment_adyen.payment_acquirer_form
 DEL ir.ui.view: payment_adyen.acquirer_form_adyen
-DEL ir.ui.view: payment_adyen.adyen_form (noupdate)
+DEL ir.ui.view: payment_adyen.adyen_form
 DEL ir.ui.view: payment_adyen_paybylink.acquirer_form_adyen
