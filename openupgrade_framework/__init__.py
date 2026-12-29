@@ -1,3 +1,4 @@
+import glob
 import logging
 import os
 
@@ -6,14 +7,26 @@ from odoo.tools import config
 
 from . import odoo_patch
 
+
+def _is_upgrades_path(path):
+    """Match Odoo 20's upgrade_path check: at least one pre/post/end script."""
+    return any(
+        glob.glob(os.path.join(path, "*/*/{}-*.py".format(prefix)))
+        for prefix in ("pre", "post", "end")
+    )
+
+
 if not config.get("upgrade_path"):
     path = get_module_path("openupgrade_scripts", display_warning=False)
-    if path and os.path.isdir(os.path.join(path, "scripts")):
+    scripts_path = os.path.join(path, "scripts") if path else ""
+    # Odoo 20 skips upgrade_path unless it contains migration scripts.
+    # An analysis-only directory logs a warning that checklog treats as error.
+    if scripts_path and _is_upgrades_path(scripts_path):
         logging.getLogger(__name__).info(
             "Setting upgrade_path to the scripts directory inside the module "
             "location of openupgrade_scripts"
         )
-        config["upgrade_path"] = os.path.join(path, "scripts")
+        config["upgrade_path"] = scripts_path
 
 
 def openupgrade_test(cls):
