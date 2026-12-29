@@ -72,9 +72,9 @@ website_event_track / event.track.stage        / legend_done (char)            :
 website_event_track / event.track.stage        / legend_normal (char)          : NEW hasdefault: default
 website_event_track / website.event.menu       / menu_type (False)             : selection_keys is now '['booth', 'community', 'exhibitor', 'introduction', 'location', 'meeting_room', 'register', 'track', 'track_proposal']' ('['community', 'meeting_room', 'track', 'track_proposal']')
 ---XML records in module 'website_event_track'---
-DEL event.sponsor.type: website_event_track.event_sponsor_type1 [renamed to website_event_exhibitor module] (noupdate)
-DEL event.sponsor.type: website_event_track.event_sponsor_type2 [renamed to website_event_exhibitor module] (noupdate)
-DEL event.sponsor.type: website_event_track.event_sponsor_type3 [renamed to website_event_exhibitor module] (noupdate)
+DEL event.sponsor.type: website_event_track.event_sponsor_type1 [renamed to website_event_exhibitor module]
+DEL event.sponsor.type: website_event_track.event_sponsor_type2 [renamed to website_event_exhibitor module]
+DEL event.sponsor.type: website_event_track.event_sponsor_type3 [renamed to website_event_exhibitor module]
 DEL ir.actions.act_window: website_event_track.event_sponsor_action_from_event [renamed to website_event_exhibitor module]
 DEL ir.actions.act_window: website_event_track.event_sponsor_type_action [renamed to website_event_exhibitor module]
 NEW ir.model.access: website_event_track.access_event_track
