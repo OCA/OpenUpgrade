@@ -1,0 +1,127 @@
+---Models in module 'purchase'---
+---Fields in module 'purchase'---
+purchase     / account.analytic.applicability / business_domain (False)       : selection_keys added: [timesheet] (most likely nothing to do)
+# NOTHING TO DO
+
+purchase     / product.category         / property_account_billed_not_received_id (many2one): NEW relation: account.account
+purchase     / product.category         / property_account_bills_to_receive_id (many2one): NEW relation: account.account
+# NOTHING TO DO: new accounts, empty as in a new database
+
+purchase     / product.product          / sold_by_vendor_id (many2one)  : NEW relation: res.partner, stored: False
+# NOTHING TO DO: not stored
+
+purchase     / purchase.order           / document_tax_mode (selection) : NEW required, selection_keys: ['tax_excluded', 'tax_included'], hasdefault: compute
+# DONE: pre-migration fills it from the company setting in SQL
+
+purchase     / purchase.order           / incoterm_location (char)      : previously in module purchase_stock
+purchase     / purchase.order           / receipt_status (selection)    : previously in module purchase_stock
+# NOTHING TO DO: same column (fields moved from purchase_stock); without purchase_stock the ORM computes the new columns
+
+purchase     / purchase.order           / tax_totals (binary)           : type is now 'json' ('binary')
+# NOTHING TO DO: not stored
+
+purchase     / purchase.order           / website_message_ids (one2many): DEL relation: mail.message
+# NOTHING TO DO: not stored
+
+purchase     / purchase.order.line      / accrual_move_ids (many2many)  : NEW relation: account.move
+# NOTHING TO DO: new field
+
+purchase     / purchase.order.line      / bill_to_receive (boolean)     : NEW stored: False
+# NOTHING TO DO: not stored
+
+purchase     / purchase.order.line      / non_deductible_tax (float)    : NEW isfunction: function, stored
+# DONE: pre-migration adds the column with 0, post-migration computes the lines with a non deductible tax (directly or in a group of taxes)
+
+purchase     / purchase.order.line      / prepaid_expense (boolean)     : NEW stored: False
+# NOTHING TO DO: not stored
+
+purchase     / purchase.order.line      / price_unit_product_uom (float): is now stored
+# DONE: pre-migration fills it in SQL like the compute (unit price converted to the product's unit, 0 for sections, notes and down payments)
+
+purchase     / purchase.order.line      / product_uom_id (many2one)     : DEL relation: uom.uom
+purchase     / purchase.order.line      / uom_id (many2one)             : NEW relation: uom.uom
+# DONE: pre-migration renames product_uom_id to uom_id
+
+purchase     / purchase.order.line      / qty_to_invoice_raw (float)    : NEW isfunction: function, stored
+# DONE: pre-migration fills it in SQL (ordered minus invoiced quantity)
+
+purchase     / res.partner              / purchase_incoterm_id (many2one): NEW relation: account.incoterms
+purchase     / res.partner              / purchase_incoterm_location (char): NEW
+# NOTHING TO DO: new vendor defaults
+
+---XML records in module 'purchase'---
+NEW ir.access: purchase.base_user_account_move_line_rule
+NEW ir.access: purchase.base_user_account_move_line_rule_1
+ir.access: purchase.portal_purchase_order_user_rule (noupdate switched, previous model was ir.rule)
+ir.access: purchase.purchase_bill_union_comp_rule (noupdate switched, previous model was ir.rule)
+ir.access: purchase.purchase_order_comp_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: purchase.purchase_order_invoicing_readonly_rule
+NEW ir.access: purchase.purchase_order_invoicing_rule
+ir.access: purchase.purchase_order_line_comp_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: purchase.purchase_order_line_invoicing_readonly_rule
+NEW ir.access: purchase.purchase_order_line_invoicing_rule
+NEW ir.access: purchase.purchase_order_line_rule
+NEW ir.access: purchase.purchase_order_line_user_rule
+ir.access: purchase.purchase_order_report_comp_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: purchase.purchase_order_user_rule
+NEW ir.access: purchase.purchase_user_account_analytic_line_rule
+ir.access: purchase.purchase_user_account_move_rule (noupdate switched, previous model was ir.rule)
+NEW ir.access: purchase.res_partner_rule_edit_all
+NEW ir.access: purchase.res_partner_rule_user
+# NOTHING TO DO: base converts ir.rule and ir.model.access to ir.access
+
+NEW ir.actions.act_window: purchase.action_purchase_order_mass_mail
+DEL ir.actions.act_window: purchase.action_accrued_expense_entry
+DEL ir.actions.act_window: purchase.product_product_action
+NEW ir.actions.server: purchase.action_accrued_expense_entry_purchase_order_line
+NEW ir.actions.server: purchase.action_unmatch_lines
+# NOTHING TO DO
+
+DEL ir.model.access: purchase.access_account_analytic_line
+DEL ir.model.access: purchase.access_account_journal_manager
+DEL ir.model.access: purchase.access_account_move
+DEL ir.model.access: purchase.access_account_move_line
+DEL ir.model.access: purchase.access_account_move_line_manager
+DEL ir.model.access: purchase.access_account_tax_purchase_user_manager
+DEL ir.model.access: purchase.access_purchase_order
+DEL ir.model.access: purchase.access_purchase_order_invoicing_payments
+DEL ir.model.access: purchase.access_purchase_order_invoicing_payments_readonly
+DEL ir.model.access: purchase.access_purchase_order_line
+DEL ir.model.access: purchase.access_purchase_order_line_invoicing_payments
+DEL ir.model.access: purchase.access_purchase_order_line_invoicing_payments_readonly
+DEL ir.model.access: purchase.access_purchase_order_line_manager
+DEL ir.model.access: purchase.access_purchase_order_line_portal
+DEL ir.model.access: purchase.access_purchase_order_manager
+DEL ir.model.access: purchase.access_purchase_order_portal
+DEL ir.model.access: purchase.access_report_purchase_order
+DEL ir.model.access: purchase.access_res_partner_purchase_user
+# NOTHING TO DO: base replaces ir.model.access by ir.access
+
+ir.model.constraint: purchase.constraint_purchase_order_line_accountable_required_fields (changed definition: is now 'CHECK(display_type IS NOT NULL OR is_downpayment OR (product_id IS NOT NULL AND uom_id IS NOT NULL AND date_planned IS NOT NULL))' ('CHECK(display_type IS NOT NULL OR is_downpayment OR (product_id IS NOT NULL AND product_uom_id IS NOT NULL AND date_planned IS NOT NULL))'))
+ir.model.constraint: purchase.constraint_purchase_order_line_non_accountable_null_fields (changed definition: is now 'CHECK(display_type IS NULL OR (product_id IS NULL AND price_unit = 0 AND product_uom_qty = 0 AND uom_id IS NULL AND date_planned is NULL))' ('CHECK(display_type IS NULL OR (product_id IS NULL AND price_unit = 0 AND product_uom_qty = 0 AND product_uom_id IS NULL AND date_planned is NULL))'))
+# NOTHING TO DO: Odoo recreates the constraints, the column is renamed by the pre-migration
+
+DEL ir.rule: purchase.portal_purchase_order_line_rule (noupdate)
+DEL ir.rule: purchase.purchase_user_account_move_line_rule (noupdate)
+# NOTHING TO DO: base converts only rules without module xmlid; the access of the module
+# comes from its v20 ir.access data
+
+DEL ir.ui.menu: purchase.product_product_menu
+NEW ir.ui.view: purchase.product_product_purchase_tree_view
+NEW ir.ui.view: purchase.product_template_purchase_tree_view
+NEW ir.ui.view: purchase.product_view_search_catalog_inherit
+NEW ir.ui.view: purchase.purchase_bill_line_match_search
+NEW ir.ui.view: purchase.purchase_order_line_list_invoice
+NEW ir.ui.view: purchase.purchase_order_line_view_form_invoice
+NEW ir.ui.view: purchase.view_category_property_form
+NEW ir.ui.view: purchase.view_purchase_bill_union_list_invoice
+DEL ir.ui.view: purchase.portal_my_home_purchase
+# NOTHING TO DO
+
+NEW portal.entry: purchase.portal_purchase_orders (noupdate)
+NEW portal.entry: purchase.portal_rfq (noupdate)
+# NOTHING TO DO: new noupdate records are created
+
+# DONE: post-migration loads noupdate_changes.xml (the RFQ template gets the subject
+# "Request for Quotation", the three order templates the layout with the responsible's
+# signature) and deletes the translations of the changed subject
