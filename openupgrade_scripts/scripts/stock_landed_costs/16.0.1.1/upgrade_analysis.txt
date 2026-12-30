@@ -1,4 +1,6 @@
 ---Models in module 'stock_landed_costs'---
 ---Fields in module 'stock_landed_costs'---
 ---XML records in module 'stock_landed_costs'---
----nothing has changed in this module--
+ir.rule: stock_landed_costs.stock_landed_cost_rule (noupdate) (noupdate switched)
+ir.sequence: stock_landed_costs.seq_stock_landed_costs (noupdate) (noupdate switched)
+mail.message.subtype: stock_landed_costs.mt_stock_landed_cost_open (noupdate) (noupdate switched)

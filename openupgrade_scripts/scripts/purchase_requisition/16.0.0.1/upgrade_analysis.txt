@@ -16,7 +16,10 @@ DEL ir.actions.act_window: purchase_requisition.tender_type_action
 NEW ir.model.access: purchase_requisition.access_purchase_requisition_alternative_warning
 NEW ir.model.access: purchase_requisition.access_purchase_requisition_create_alternative
 NEW ir.model.access: purchase_requisition.access_purchase_requisition_purchase_order_group
-DEL ir.sequence: purchase_requisition.seq_purchase_tender (noupdate)
+ir.rule: purchase_requisition.purchase_requisition_comp_rule (noupdate) (noupdate switched)
+ir.rule: purchase_requisition.purchase_requisition_line_comp_rule (noupdate) (noupdate switched)
+ir.sequence: purchase_requisition.seq_blanket_order (noupdate) (noupdate switched)
+DEL ir.sequence: purchase_requisition.seq_purchase_tender
 DEL ir.ui.menu: purchase_requisition.menu_purchase_requisition_type
 NEW ir.ui.view: purchase_requisition.purchase_order_kpis_tree_inherit_purchase_requisition
 NEW ir.ui.view: purchase_requisition.purchase_order_line_compare_tree
@@ -25,4 +28,5 @@ NEW ir.ui.view: purchase_requisition.purchase_requisition_alternative_warning_fo
 NEW ir.ui.view: purchase_requisition.purchase_requisition_create_alternative_form
 DEL ir.ui.view: purchase_requisition.product_template_form_view_inherit
 DEL ir.ui.view: purchase_requisition.res_config_settings_view_form
-DEL purchase.requisition.type: purchase_requisition.type_multi (noupdate)
+purchase.requisition.type: purchase_requisition.type_single (noupdate) (noupdate switched)
+DEL purchase.requisition.type: purchase_requisition.type_multi

@@ -111,6 +111,7 @@
     </field>
     <field name="email_from">{{ (object.invoice_user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
     <field name="name">Invoice: Sending</field>
+    <field name="report_name">{{ object._get_report_mail_attachment_filename() }}</field>
     <field name="description">Sent to customers with their invoices in attachment</field>
   </record>
   <record id="mail_template_data_payment_receipt" model="mail.template">

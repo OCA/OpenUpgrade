@@ -11,5 +11,10 @@ repair       / stock.picking            / repair_ids (one2many)         : NEW re
 repair       / stock.picking.type       / is_repairable (boolean)       : NEW hasdefault: compute
 repair       / stock.picking.type       / return_type_of_ids (one2many) : NEW relation: stock.picking.type
 ---XML records in module 'repair'---
+ir.rule: repair.repair_fee_rule (noupdate) (noupdate switched)
+ir.rule: repair.repair_line_rule (noupdate) (noupdate switched)
+ir.rule: repair.repair_order_rule (noupdate) (noupdate switched)
+ir.sequence: repair.seq_repair (noupdate) (noupdate switched)
 NEW ir.ui.view: repair.repair_view_picking_form
 NEW ir.ui.view: repair.repair_view_picking_type_form
+mail.template: repair.mail_template_repair_quotation (noupdate) (noupdate switched)

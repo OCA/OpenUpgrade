@@ -2,11 +2,15 @@
 ---Fields in module 'website_event'---
 website_event / website.visitor          / parent_id (many2one)          : DEL relation: website.visitor
 ---XML records in module 'website_event'---
+ir.actions.act_url: website_event.action_open_website (noupdate) (noupdate switched)
 NEW ir.actions.act_window: website_event.action_event_pages_list
 NEW ir.actions.act_window: website_event.event_event_action_add
 NEW ir.asset: website_event.s_events_000_js
 NEW ir.asset: website_event.s_events_000_scss
 NEW ir.filters: website_event.ir_filters_event_list_snippet
+ir.rule: website_event.event_event_public (noupdate) (noupdate switched)
+ir.rule: website_event.ir_rule_event_event_ticket_public (noupdate) (noupdate switched)
+ir.rule: website_event.ir_rule_event_tag_public (noupdate) (noupdate switched)
 NEW ir.ui.menu: website_event.menu_event_pages
 NEW ir.ui.view: website_event.dynamic_filter_template_event_event_card
 NEW ir.ui.view: website_event.dynamic_filter_template_event_event_picture
@@ -24,4 +28,7 @@ DEL ir.ui.view: website_event.index_sidebar_country_event
 DEL ir.ui.view: website_event.s_country_events
 DEL ir.ui.view: website_event.user_navbar_inherit_website_event
 DEL ir.ui.view: website_event.website_visitor_view_search
+mail.message.subtype: website_event.mt_event_published (noupdate) (noupdate switched)
+mail.message.subtype: website_event.mt_event_unpublished (noupdate) (noupdate switched)
+website.menu: website_event.menu_events (noupdate) (noupdate switched)
 NEW website.snippet.filter: website_event.website_snippet_filter_event_list

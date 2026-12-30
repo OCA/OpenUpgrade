@@ -13,6 +13,9 @@ l10n_sa      / account.payment          / l10n_sa_delivery_date (date)  : previo
 l10n_sa      / account.payment          / l10n_sa_qr_code_str (char)    : previously in module l10n_sa_invoice
 l10n_sa      / account.payment          / l10n_sa_show_delivery_date (boolean): previously in module l10n_sa_invoice
 ---XML records in module 'l10n_sa'---
+account.fiscal.position.template: l10n_sa.l10n_sa_account_fiscal_position_gcc (noupdate) (noupdate switched)
+account.fiscal.position.template: l10n_sa.l10n_sa_account_fiscal_position_ksa (noupdate) (noupdate switched)
+account.fiscal.position.template: l10n_sa.l10n_sa_account_fiscal_position_non_gcc (noupdate) (noupdate switched)
 NEW account.report.column: l10n_sa.tax_report_vat_filing_balance
 NEW account.report.column: l10n_sa.tax_report_withholding_tax_balance
 NEW account.report.expression: l10n_sa.tax_report_line_exempt_purchases_base_tag
@@ -63,5 +66,11 @@ NEW account.report.expression: l10n_sa.tax_report_line_withholding_tax_5_tickets
 NEW account.report.expression: l10n_sa.tax_report_line_zero_rated_purchases_base_tag
 NEW account.report.expression: l10n_sa.tax_report_line_zero_rated_purchases_tax_tag
 NEW ir.ui.view: l10n_sa.arabic_english_invoice
+NEW ir.ui.view: l10n_sa.l10n_sa_additional_footer
+NEW ir.ui.view: l10n_sa.l10n_sa_external_layout_bold
+NEW ir.ui.view: l10n_sa.l10n_sa_external_layout_boxed
+NEW ir.ui.view: l10n_sa.l10n_sa_external_layout_standard
+NEW ir.ui.view: l10n_sa.l10n_sa_external_layout_striped
 NEW ir.ui.view: l10n_sa.view_move_form
 NEW report.paperformat: l10n_sa.paperformat_l10n_sa_a4 (noupdate)
+res.country: base.sa (noupdate) (noupdate switched)

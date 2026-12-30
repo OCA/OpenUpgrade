@@ -15,6 +15,9 @@
   <record id="mx" model="res.country">
     <field eval="'%(street)s\n%(street2)s\n%(zip)s %(city)s, %(state_code)s\n%(country_name)s'" name="address_format"/>
   </record>
+  <record id="my" model="res.country">
+    <field eval="'%(street)s\n%(street2)s\n%(city)s %(state_name)s %(zip)s\n%(country_name)s'" name="address_format"/>
+  </record>
   <record id="nz" model="res.country">
     <field name="vat_label">IRD/GST</field>
   </record>

@@ -1,6 +1,8 @@
 ---Models in module 'l10n_fr'---
 ---Fields in module 'l10n_fr'---
 ---XML records in module 'l10n_fr'---
+account.account.tag: l10n_fr.account_fr_tag_charges_sociales (noupdate) (noupdate switched)
+account.account.tag: l10n_fr.account_fr_tag_salaires (noupdate) (noupdate switched)
 NEW account.account.template: l10n_fr.pcg_105_account
 NEW account.account.template: l10n_fr.pcg_1209
 NEW account.account.template: l10n_fr.pcg_131_account
@@ -288,7 +290,6 @@ DEL account.account.template: l10n_fr.pcg_7042
 DEL account.account.template: l10n_fr.pcg_7071
 DEL account.account.template: l10n_fr.pcg_7072
 DEL account.account.template: l10n_fr.pcg_74
-DEL account.account.template: l10n_fr.pcg_758
 DEL account.account.template: l10n_fr.pcg_767
 DEL account.account.template: l10n_fr.pcg_768
 DEL account.account.template: l10n_fr.pcg_7711
@@ -481,3 +482,9 @@ NEW account.report.expression: l10n_fr.tax_report_Z2_tag
 NEW account.report.expression: l10n_fr.tax_report_Z3_tag
 NEW account.report.expression: l10n_fr.tax_report_td_formula
 NEW account.report.line: l10n_fr.tax_report_22A
+account.tax.group: l10n_fr.tax_group_tva_0 (noupdate) (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_10 (noupdate) (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_20 (noupdate) (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_21 (noupdate) (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_55 (noupdate) (noupdate switched)
+account.tax.group: l10n_fr.tax_group_tva_85 (noupdate) (noupdate switched)

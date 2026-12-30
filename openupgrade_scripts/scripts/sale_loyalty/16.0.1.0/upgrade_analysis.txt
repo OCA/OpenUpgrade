@@ -61,7 +61,7 @@ DEL ir.model.access: sale_coupon.access_sale_coupon_generate [renamed to pos_loy
 DEL ir.model.access: sale_gift_card.access_gift_card_manager
 DEL ir.model.access: sale_gift_card.access_gift_card_sales
 NEW ir.model.constraint: sale_loyalty.constraint_sale_order_coupon_points_order_coupon_unique
-DEL ir.rule: sale_coupon.sale_coupon_apply_code_rule (noupdate)
+DEL ir.rule: sale_coupon.sale_coupon_apply_code_rule
 NEW ir.ui.menu: sale_loyalty.menu_discount_loyalty_type_config
 NEW ir.ui.menu: sale_loyalty.menu_gift_ewallet_type_config
 DEL ir.ui.menu: sale_coupon.menu_coupon_type_config
@@ -87,5 +87,5 @@ DEL ir.ui.view: sale_gift_card.sale_order_portal_content_inherit
 DEL ir.ui.view: sale_gift_card.sale_order_view_extend_gift_card_form
 DEL ir.ui.view: sale_gift_card.sale_purchased_gift_card
 DEL ir.ui.view: sale_gift_card.used_gift_card
-DEL mail.template: sale_coupon.mail_template_sale_coupon (noupdate)
+DEL mail.template: sale_coupon.mail_template_sale_coupon
 DEL mail.template: sale_gift_card.mail_template_gift_card [renamed to loyalty module]

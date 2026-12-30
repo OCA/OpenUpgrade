@@ -11,6 +11,7 @@ sale_project / project.project          / allow_billable (boolean)      : previo
 sale_project / sale.order.line          / qty_delivered_method (False)  : NEW selection_keys: ['analytic', 'manual', 'milestones', 'stock_move'], mode: modify
 sale_project / sale.order.line          / reached_milestones_ids (one2many): NEW relation: project.milestone
 ---XML records in module 'sale_project'---
+ir.rule: sale_project.sale_order_line_rule_project_manager (noupdate) (noupdate switched)
 NEW ir.ui.view: sale_project.project_milestone_view_form
 NEW ir.ui.view: sale_project.project_milestone_view_tree
 NEW ir.ui.view: sale_project.sale_project_milestone_view_tree

@@ -25,13 +25,19 @@ DEL ir.actions.act_window.view: hr_timesheet.timesheet_action_view_report_by_tas
 DEL ir.actions.act_window.view: hr_timesheet.timesheet_action_view_report_by_task_kanban
 DEL ir.actions.act_window.view: hr_timesheet.timesheet_action_view_report_by_task_tree
 NEW ir.actions.report: hr_timesheet.timesheet_report_task_timesheets
+ir.model.access: hr_timesheet.access_account_analytic_line_portal_user (noupdate) (noupdate switched)
 NEW ir.model.access: hr_timesheet.access_timesheets_analysis_report_manager
 NEW ir.model.access: hr_timesheet.access_timesheets_analysis_report_user
 DEL ir.model.access: hr_timesheet.access_project_task_create_timesheet
 DEL ir.model.constraint: hr_timesheet.constraint_project_task_create_timesheet_time_positive
+ir.module.category: base.module_category_services_timesheets (noupdate) (noupdate switched)
 NEW ir.rule: hr_timesheet.timesheet_analysis_report_approver (noupdate)
 NEW ir.rule: hr_timesheet.timesheet_analysis_report_manager (noupdate)
 NEW ir.rule: hr_timesheet.timesheet_analysis_report_user (noupdate)
+ir.rule: hr_timesheet.timesheet_line_rule_approver (noupdate) (noupdate switched)
+ir.rule: hr_timesheet.timesheet_line_rule_manager (noupdate) (noupdate switched)
+ir.rule: hr_timesheet.timesheet_line_rule_portal_user (noupdate) (noupdate switched)
+ir.rule: hr_timesheet.timesheet_line_rule_user (noupdate) (noupdate switched)
 NEW ir.rule: hr_timesheet.timesheets_analysis_report_comp_rule (noupdate)
 NEW ir.ui.view: hr_timesheet.hr_timesheet_report_search
 NEW ir.ui.view: hr_timesheet.project_project_view_tree_inherit_sale_project
@@ -51,3 +57,9 @@ NEW ir.ui.view: hr_timesheet.view_project_project_filter_inherit_timesheet
 NEW ir.ui.view: hr_timesheet.view_task_search_form_hr_extended
 DEL ir.ui.view: hr_timesheet.project_sharing_inherit_project_task_view_search
 DEL ir.ui.view: hr_timesheet.project_task_create_timesheet_view_form
+res.groups: hr_timesheet.group_hr_timesheet_approver (noupdate) (noupdate switched)
+res.groups: hr_timesheet.group_hr_timesheet_user (noupdate) (noupdate switched)
+res.groups: hr_timesheet.group_timesheet_manager (noupdate) (noupdate switched)
+res.users: base.default_user (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_day (noupdate) (noupdate switched)
+uom.uom: uom.product_uom_hour (noupdate) (noupdate switched)
