@@ -10,8 +10,11 @@ stock_picking_batch / stock.picking.type       / batch_group_by_src_loc (boolean
 stock_picking_batch / stock.picking.type       / batch_max_lines (integer)     : NEW
 stock_picking_batch / stock.picking.type       / batch_max_pickings (integer)  : NEW
 ---XML records in module 'stock_picking_batch'---
+ir.sequence: stock_picking_batch.seq_picking_batch (noupdate) (noupdate switched)
+ir.sequence: stock_picking_batch.seq_picking_wave (noupdate) (noupdate switched)
 NEW ir.ui.view: stock_picking_batch.stock_move_line_view_search_inherit_stock_picking_batch
 NEW ir.ui.view: stock_picking_batch.stock_picking_form_inherit
 NEW ir.ui.view: stock_picking_batch.view_move_line_tree_inherit_stock_picking_batch
 NEW ir.ui.view: stock_picking_batch.view_picking_internal_search_inherit
 NEW ir.ui.view: stock_picking_batch.view_picking_type_form_inherit
+mail.message.subtype: stock_picking_batch.mt_batch_state (noupdate) (noupdate switched)

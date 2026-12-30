@@ -1,9 +1,9 @@
 ---Models in module 'payment'---
 obsolete model payment.acquirer (renamed to payment.provider)
-obsolete model payment.acquirer.onboarding.wizard [transient]
+obsolete model payment.acquirer.onboarding.wizard (renamed to payment.provider.onboarding.wizard) [transient]
 model payment.refund.wizard (moved to account_payment) [transient]
 new model payment.provider (renamed from payment.acquirer)
-new model payment.provider.onboarding.wizard [transient]
+new model payment.provider.onboarding.wizard (renamed from payment.acquirer.onboarding.wizard) [transient]
 ---Fields in module 'payment'---
 payment      / account.bank.statement.line / amount_paid (float)           : module is now 'account_payment' ('payment')
 payment      / account.bank.statement.line / authorized_transaction_ids (many2many): module is now 'account_payment' ('payment')
@@ -72,9 +72,13 @@ DEL ir.model.access: payment.payment_acquirer_system
 DEL ir.model.access: payment.payment_link_wizard [renamed to account_payment module]
 DEL ir.model.access: payment.payment_refund_wizard [renamed to account_payment module]
 NEW ir.rule: payment.payment_provider_company_rule (noupdate)
-DEL ir.rule: payment.payment_acquirer_company_rule (noupdate)
-DEL ir.rule: payment.payment_token_billing_rule [renamed to account_payment module] (noupdate)
-DEL ir.rule: payment.payment_transaction_billing_rule [renamed to account_payment module] (noupdate)
+ir.rule: payment.payment_token_company_rule (noupdate) (noupdate switched)
+ir.rule: payment.payment_token_user_rule (noupdate) (noupdate switched)
+ir.rule: payment.payment_transaction_user_rule (noupdate) (noupdate switched)
+ir.rule: payment.transaction_company_rule (noupdate) (noupdate switched)
+DEL ir.rule: payment.payment_acquirer_company_rule
+DEL ir.rule: payment.payment_token_billing_rule [renamed to account_payment module]
+DEL ir.rule: payment.payment_transaction_billing_rule [renamed to account_payment module]
 DEL ir.ui.menu: payment.payment_acquirer_menu
 DEL ir.ui.menu: payment.payment_icon_menu [renamed to account_payment module]
 DEL ir.ui.menu: payment.payment_token_menu [renamed to account_payment module]
@@ -96,20 +100,20 @@ DEL ir.ui.view: payment.payment_refund_wizard_view_form
 DEL ir.ui.view: payment.view_account_journal_form
 DEL ir.ui.view: payment.view_account_payment_form_inherit_payment
 DEL ir.ui.view: payment.view_account_payment_register_form_inherit_payment
-DEL payment.acquirer: payment.payment_acquirer_adyen (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_alipay (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_authorize (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_buckaroo (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_mollie (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_ogone (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_paypal (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_payulatam (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_payumoney (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_sepa_direct_debit (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_sips (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_stripe (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_test (noupdate)
-DEL payment.acquirer: payment.payment_acquirer_transfer (noupdate)
+DEL payment.acquirer: payment.payment_acquirer_adyen
+DEL payment.acquirer: payment.payment_acquirer_alipay
+DEL payment.acquirer: payment.payment_acquirer_authorize
+DEL payment.acquirer: payment.payment_acquirer_buckaroo
+DEL payment.acquirer: payment.payment_acquirer_mollie
+DEL payment.acquirer: payment.payment_acquirer_ogone
+DEL payment.acquirer: payment.payment_acquirer_paypal
+DEL payment.acquirer: payment.payment_acquirer_payulatam
+DEL payment.acquirer: payment.payment_acquirer_payumoney
+DEL payment.acquirer: payment.payment_acquirer_sepa_direct_debit
+DEL payment.acquirer: payment.payment_acquirer_sips
+DEL payment.acquirer: payment.payment_acquirer_stripe
+DEL payment.acquirer: payment.payment_acquirer_test
+DEL payment.acquirer: payment.payment_acquirer_transfer
 NEW payment.icon: payment.payment_icon_airtel_money
 NEW payment.icon: payment.payment_icon_barter_by_flutterwave
 NEW payment.icon: payment.payment_icon_bbva_bancomer

@@ -3,9 +3,18 @@
 l10n_pe      / account.tax              / l10n_pe_edi_isc_type (selection): NEW selection_keys: ['01', '02', '03']
 l10n_pe      / account.tax.template     / l10n_pe_edi_isc_type (selection): NEW selection_keys: ['01', '02', '03']
 ---XML records in module 'l10n_pe'---
+account.tax.group: l10n_pe.tax_group_det (noupdate) (noupdate switched)
+account.tax.group: l10n_pe.tax_group_exo (noupdate) (noupdate switched)
+account.tax.group: l10n_pe.tax_group_exp (noupdate) (noupdate switched)
+account.tax.group: l10n_pe.tax_group_gra (noupdate) (noupdate switched)
 NEW account.tax.group: l10n_pe.tax_group_icbper (noupdate)
+account.tax.group: l10n_pe.tax_group_igv (noupdate) (noupdate switched)
 NEW account.tax.group: l10n_pe.tax_group_igv_g_ng (noupdate)
 NEW account.tax.group: l10n_pe.tax_group_igv_ng (noupdate)
+account.tax.group: l10n_pe.tax_group_ina (noupdate) (noupdate switched)
+account.tax.group: l10n_pe.tax_group_isc (noupdate) (noupdate switched)
+account.tax.group: l10n_pe.tax_group_ivap (noupdate) (noupdate switched)
+account.tax.group: l10n_pe.tax_group_other (noupdate) (noupdate switched)
 NEW account.tax.group: l10n_pe.tax_group_ret (noupdate)
 NEW account.tax.template: l10n_pe.purchase_tax_exp_0
 NEW account.tax.template: l10n_pe.sale_tax_ics_0
@@ -63,3 +72,4 @@ NEW l10n_latam.document.type: l10n_pe.document_type91
 NEW l10n_latam.document.type: l10n_pe.document_type96
 NEW l10n_latam.document.type: l10n_pe.document_type97
 NEW l10n_latam.document.type: l10n_pe.document_type98
+res.country: base.pe (noupdate) (noupdate switched)

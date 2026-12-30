@@ -83,7 +83,6 @@ DEL ir.model.access: mail.access_mail_channel_partner_public
 DEL ir.model.access: mail.access_mail_channel_partner_user
 DEL ir.model.access: mail.access_mail_resend_cancel
 NEW ir.model.constraint: mail.constraint_mail_activity_check_res_id_is_set
-NEW ir.model.constraint: mail.constraint_mail_channel_channel_type_not_null
 NEW ir.model.constraint: mail.constraint_mail_channel_group_public_id_check
 NEW ir.model.constraint: mail.constraint_mail_channel_member_partner_or_guest_exists
 NEW ir.model.constraint: mail.constraint_mail_channel_rtc_session_channel_member_unique
@@ -92,6 +91,7 @@ DEL ir.model.constraint: mail.constraint_mail_channel_partner_partner_or_guest_e
 DEL ir.model.constraint: mail.constraint_mail_channel_rtc_session_channel_partner_unique
 NEW ir.rule: mail.ir_rule_mail_channel_member_group_system (noupdate)
 NEW ir.rule: mail.ir_rule_mail_channel_member_group_user (noupdate)
+NEW ir.rule: mail.ir_rule_mail_notifications_group_portal (noupdate)
 DEL ir.rule: mail.ir_rule_mail_channel_partner_group_system (noupdate)
 DEL ir.rule: mail.ir_rule_mail_channel_partner_group_user (noupdate)
 NEW ir.ui.menu: mail.mail_channel_member_menu

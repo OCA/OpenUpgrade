@@ -31,9 +31,9 @@ pos_loyalty  / pos.order.line           / points_cost (float)           : NEW
 pos_loyalty  / pos.order.line           / reward_id (many2one)          : NEW relation: loyalty.reward
 pos_loyalty  / pos.order.line           / reward_identifier_code (char) : NEW
 ---XML records in module 'pos_loyalty'---
-NEW barcode.rule: pos_loyalty.barcode_rule_coupon [renamed from pos_coupon module] (noupdate)
-DEL barcode.rule: pos_coupon.barcode_rule_coupon [renamed to pos_loyalty module] (noupdate)
-DEL ir.actions.report: pos_gift_card.gift_card_report_pdf (noupdate)
+NEW barcode.rule: pos_loyalty.barcode_rule_coupon [renamed from pos_coupon module] (noupdate) (noupdate switched)
+DEL barcode.rule: pos_coupon.barcode_rule_coupon [renamed to pos_loyalty module]
+DEL ir.actions.report: pos_gift_card.gift_card_report_pdf
 NEW ir.model.access: pos_loyalty.access_applicability_pos_manager
 NEW ir.model.access: pos_loyalty.access_applicability_pos_user
 NEW ir.model.access: pos_loyalty.access_communication_pos_manager
@@ -71,8 +71,8 @@ DEL ir.ui.view: pos_coupon.pos_coupon_program_view_coupon_program_form
 DEL ir.ui.view: pos_coupon.pos_coupon_program_view_promo_program_form
 DEL ir.ui.view: pos_coupon.pos_coupon_view_form
 DEL ir.ui.view: pos_coupon.res_config_view_form_inherit_pos_coupon
-DEL ir.ui.view: pos_gift_card.gift_card_template (noupdate)
+DEL ir.ui.view: pos_gift_card.gift_card_template
 DEL ir.ui.view: pos_gift_card.pos_gift_card_config_view_form
 DEL ir.ui.view: pos_gift_card.pos_gift_card_view_form
 DEL ir.ui.view: pos_gift_card.res_config_view_form_inherit_pos_coupon
-DEL mail.template: pos_coupon.mail_coupon_template (noupdate)
+DEL mail.template: pos_coupon.mail_coupon_template

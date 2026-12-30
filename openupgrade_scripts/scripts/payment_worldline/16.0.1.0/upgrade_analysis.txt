@@ -1,0 +1,12 @@
+---Models in module 'payment_worldline'---
+---Fields in module 'payment_worldline'---
+payment_worldline / payment.provider         / code (False)                  : NEW selection_keys: ['adyen', 'aps', 'asiapay', 'authorize', 'buckaroo', 'custom', 'demo', 'flutterwave', 'mercado_pago', 'mollie', 'none', 'paypal', 'razorpay', 'sips', 'stripe', 'worldline'], mode: modify
+payment_worldline / payment.provider         / worldline_api_key (char)      : NEW
+payment_worldline / payment.provider         / worldline_api_secret (char)   : NEW
+payment_worldline / payment.provider         / worldline_pspid (char)        : NEW
+payment_worldline / payment.provider         / worldline_webhook_key (char)  : NEW
+payment_worldline / payment.provider         / worldline_webhook_secret (char): NEW
+---XML records in module 'payment_worldline'---
+NEW ir.ui.view: payment_worldline.payment_provider_form
+NEW ir.ui.view: payment_worldline.redirect_form
+NEW payment.provider: payment_worldline.payment_provider_worldline (noupdate)

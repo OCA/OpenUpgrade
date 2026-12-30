@@ -3,7 +3,7 @@
 payment_authorize / payment.acquirer         / provider (False)              : DEL selection_keys: ['adyen', 'alipay', 'authorize', 'none'], mode: modify
 payment_authorize / payment.provider         / code (False)                  : NEW selection_keys: ['adyen', 'aps', 'asiapay', 'authorize', 'none'], mode: modify
 ---XML records in module 'payment_authorize'---
-DEL account.payment.method: payment_authorize.payment_method_authorize (noupdate)
+DEL account.payment.method: payment_authorize.payment_method_authorize
 NEW ir.ui.view: payment_authorize.payment_provider_form
 DEL ir.ui.view: payment_authorize.payment_acquirer_form
-DEL payment.acquirer: payment.payment_acquirer_authorize (noupdate)
+DEL payment.acquirer: payment.payment_acquirer_authorize

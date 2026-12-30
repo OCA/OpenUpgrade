@@ -2,5 +2,9 @@
 ---Fields in module 'pos_sale'---
 pos_sale     / sale.order               / amount_unpaid (float)         : NEW isfunction: function, stored
 ---XML records in module 'pos_sale'---
+crm.team: sales_team.pos_sales_team (noupdate) (noupdate switched)
+ir.rule: pos_sale.pos_sale_rule_pos_channel_pos_manager (noupdate) (noupdate switched)
 NEW ir.ui.view: pos_sale.res_config_settings_view_form
 DEL ir.ui.view: pos_sale.pos_config_view_form_pos_sale
+pos.config: point_of_sale.pos_config_main (noupdate) (noupdate switched)
+product.product: pos_sale.default_downpayment_product (noupdate) (noupdate switched)

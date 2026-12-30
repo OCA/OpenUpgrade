@@ -41,6 +41,7 @@ DEL ir.model.access: base.access_base_update_translations
 DEL ir.model.access: base.access_ir_translation_all
 DEL ir.model.access: base.access_ir_translation_group_system
 ir.model.constraint: base.constraint_ir_filters_name_model_uid_unique (changed definition: is now 'unique(model_id,user_id,action_id,name)' ('unique(name,model_id,user_id,action_id)'))
+NEW ir.model.constraint: base.constraint_ir_sequence_date_range_unique_range_per_sequence
 ir.model.constraint: base.constraint_res_partner_bank_unique_number (changed definition: is now 'unique(sanitized_acc_number,partner_id)' ('unique(sanitized_acc_number,company_id)'))
 DEL ir.model.constraint: base.constraint_ir_translation_lang_fkey_res_lang
 NEW ir.module.module: base.module_knowledge (noupdate)
@@ -131,6 +132,7 @@ NEW res.country.state: base.state_ch_zg_it
 NEW res.country.state: base.state_ch_zh
 NEW res.country.state: base.state_ch_zh_fr
 NEW res.country.state: base.state_ch_zh_it
+NEW res.country.state: base.state_id_pd
 NEW res.country.state: base.state_th_001
 NEW res.country.state: base.state_th_002
 NEW res.country.state: base.state_th_003

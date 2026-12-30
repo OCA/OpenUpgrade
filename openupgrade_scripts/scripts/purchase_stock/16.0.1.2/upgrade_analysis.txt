@@ -7,3 +7,5 @@ purchase_stock / stock.warehouse.orderpoint / purchase_visibility_days (float): 
 ---XML records in module 'purchase_stock'---
 NEW ir.ui.view: purchase_stock.purchase_order_view_tree_inherit
 DEL ir.ui.view: purchase_stock.product_category_view_form
+stock.route: purchase_stock.route_warehouse0_buy (noupdate) (noupdate switched)
+stock.warehouse: stock.warehouse0 (noupdate) (noupdate switched)

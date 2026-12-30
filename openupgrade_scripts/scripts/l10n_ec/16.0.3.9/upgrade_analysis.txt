@@ -23,11 +23,13 @@ NEW account.account.template: l10n_ec.ec_profit_tax_deduction
 NEW account.account.template: l10n_ec.ec_vat_tax_credit
 NEW account.account.template: l10n_ec.ec_vat_tax_deduction
 NEW account.account.template: l10n_ec.ec_withhold_tax_credit
+account.account.template: l10n_ec.l10n_ec_ifrs_liquidity_transfer (noupdate) (noupdate switched)
 NEW account.account.template: l10n_ec.ret_ir_3x100
 DEL account.account.template: l10n_ec.ec110502
 DEL account.account.template: l10n_ec.ec4110
 DEL account.account.template: l10n_ec.ec430502
 DEL account.account.template: l10n_ec.ec52040201
+account.chart.template: l10n_ec.l10n_ec_ifrs (noupdate) (noupdate switched)
 NEW account.fiscal.position.tax.template: l10n_ec.fp_foreign_sale_vat0_goods
 NEW account.fiscal.position.tax.template: l10n_ec.fp_foreign_sale_vat0_services
 NEW account.fiscal.position.tax.template: l10n_ec.fp_foreign_sale_vat12_goods
@@ -325,18 +327,26 @@ NEW account.report.line: l10n_ec.tax_report_line_parent_line_report_178
 NEW account.report.line: l10n_ec.tax_report_line_parent_line_report_183
 NEW account.report.line: l10n_ec.tax_report_line_parent_line_report_62
 NEW account.report.line: l10n_ec.tax_report_line_parent_line_report_7
+account.tax.group: l10n_ec.tax_group_ice (noupdate) (noupdate switched)
+account.tax.group: l10n_ec.tax_group_irbpnr (noupdate) (noupdate switched)
+account.tax.group: l10n_ec.tax_group_others (noupdate) (noupdate switched)
+account.tax.group: l10n_ec.tax_group_outflows (noupdate) (noupdate switched)
+account.tax.group: l10n_ec.tax_group_vat0 (noupdate) (noupdate switched)
+account.tax.group: l10n_ec.tax_group_vat14 (noupdate) (noupdate switched)
 NEW account.tax.group: l10n_ec.tax_group_vat_05 (noupdate)
 NEW account.tax.group: l10n_ec.tax_group_vat_08 (noupdate)
+account.tax.group: l10n_ec.tax_group_vat_12 (noupdate) (noupdate switched)
 NEW account.tax.group: l10n_ec.tax_group_vat_13 (noupdate)
 NEW account.tax.group: l10n_ec.tax_group_vat_15 (noupdate)
 NEW account.tax.group: l10n_ec.tax_group_vat_exempt (noupdate)
+account.tax.group: l10n_ec.tax_group_vat_not_charged (noupdate) (noupdate switched)
 NEW account.tax.group: l10n_ec.tax_group_withhold_income_purchase (noupdate)
 NEW account.tax.group: l10n_ec.tax_group_withhold_income_sale (noupdate)
 NEW account.tax.group: l10n_ec.tax_group_withhold_vat_purchase (noupdate)
 NEW account.tax.group: l10n_ec.tax_group_withhold_vat_sale (noupdate)
-DEL account.tax.group: l10n_ec.tax_group_vat_excempt (noupdate)
-DEL account.tax.group: l10n_ec.tax_group_withhold_income (noupdate)
-DEL account.tax.group: l10n_ec.tax_group_withhold_vat (noupdate)
+DEL account.tax.group: l10n_ec.tax_group_vat_excempt
+DEL account.tax.group: l10n_ec.tax_group_withhold_income
+DEL account.tax.group: l10n_ec.tax_group_withhold_vat
 DEL account.tax.report.line: l10n_ec.tax_report_line_103_3210
 DEL account.tax.report.line: l10n_ec.tax_report_line_parent_line_report_179
 NEW account.tax.template: l10n_ec.income_tax_withholding_302

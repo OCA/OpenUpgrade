@@ -26,13 +26,15 @@ website_sale / website                  / send_abandoned_cart_email (boolean): N
 website_sale / website                  / shop_default_sort (selection) : NEW required, selection_keys: function, hasdefault: default
 website_sale / website.sale.extra.field / field_id (many2one)           : now required
 ---XML records in module 'website_sale'---
+crm.team: sales_team.salesteam_website_sales (noupdate) (noupdate switched)
+digest.digest: digest.digest_digest_default (noupdate) (noupdate switched)
+ir.actions.act_url: website_sale.action_open_website (noupdate) (noupdate switched)
 NEW ir.actions.act_window: website_sale.action_product_pages_list
 NEW ir.actions.act_window: website_sale.product_product_action_add
 NEW ir.actions.act_window: website_sale.product_public_tags_action
 DEL ir.actions.act_window: website_sale.action_open_website_sale_onboarding_payment_acquirer_wizard
 NEW ir.actions.server: website_sale.dynamic_snippet_alternative_products
 NEW ir.asset: website_sale.s_add_to_cart_000_js
-ir.asset: website_sale.s_dynamic_snippet_products_000_scss (noupdate switched)
 NEW ir.cron: website_sale.ir_cron_send_availability_email [renamed from website_sale_stock_wishlist module]
 NEW ir.model.access: website_sale.access_ecom_extra_fields_restricted_editor
 NEW ir.model.access: website_sale.access_product_image_restricted_editor
@@ -40,6 +42,11 @@ NEW ir.model.access: website_sale.access_product_tag_public
 DEL ir.model.access: website_sale.access_ecom_extra_fields_publisher
 DEL ir.model.access: website_sale.access_product_image_publisher
 DEL ir.model.access: website_sale.access_website_sale_payment_acquirer_onboarding_wizard
+ir.rule: product.product_pricelist_comp_rule (noupdate) (noupdate switched)
+ir.rule: product.product_pricelist_item_comp_rule (noupdate) (noupdate switched)
+ir.rule: website_sale.product_pricelist_comp_rule (noupdate) (noupdate switched)
+ir.rule: website_sale.product_pricelist_item_comp_rule (noupdate) (noupdate switched)
+ir.rule: website_sale.product_template_public (noupdate) (noupdate switched)
 NEW ir.ui.menu: website_sale.menu_ecommerce
 NEW ir.ui.menu: website_sale.menu_ecommerce_payment_providers
 NEW ir.ui.menu: website_sale.menu_product_pages
@@ -50,21 +57,10 @@ DEL ir.ui.menu: website_sale.menu_reporting [renamed to website module]
 DEL ir.ui.menu: website_sale.product_catalog_variants
 DEL ir.ui.menu: website_sale.website_base_unit_menu
 NEW ir.ui.view: website_sale.alternative_products
-ir.ui.view: website_sale.dynamic_filter_template_product_product_add_to_cart (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_banner (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_borderless_1 (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_borderless_2 (noupdate switched)
 NEW ir.ui.view: website_sale.dynamic_filter_template_product_product_card_group
-ir.ui.view: website_sale.dynamic_filter_template_product_product_centered (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_horizontal_card (noupdate switched)
 NEW ir.ui.view: website_sale.dynamic_filter_template_product_product_horizontal_card_2
-ir.ui.view: website_sale.dynamic_filter_template_product_product_mini_image (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_mini_name (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_mini_price (noupdate switched)
-ir.ui.view: website_sale.dynamic_filter_template_product_product_view_detail (noupdate switched)
 NEW ir.ui.view: website_sale.filmstrip_categories
 NEW ir.ui.view: website_sale.o_wsale_offcanvas
-ir.ui.view: website_sale.price_dynamic_filter_template_product_product (noupdate switched)
 NEW ir.ui.view: website_sale.product_category_extra_link
 NEW ir.ui.view: website_sale.product_pages_kanban_view
 NEW ir.ui.view: website_sale.product_pages_tree_view
@@ -102,5 +98,16 @@ DEL ir.ui.view: website_sale.recommended_products
 DEL ir.ui.view: website_sale.search_count_box
 DEL ir.ui.view: website_sale.user_navbar_inherit_website_sale
 DEL ir.ui.view: website_sale.website_sale_onboarding_payment_acquirer_step
+mail.template: website_sale.mail_template_sale_cart_recovery (noupdate) (noupdate switched)
+product.attribute: website_sale.product_attribute_brand (noupdate) (noupdate switched)
+product.pricelist: product.list0 (noupdate) (noupdate switched)
+product.ribbon: website_sale.new_ribbon (noupdate) (noupdate switched)
+product.ribbon: website_sale.out_of_stock_ribbon (noupdate) (noupdate switched)
+product.ribbon: website_sale.sale_ribbon (noupdate) (noupdate switched)
+product.ribbon: website_sale.sold_out_ribbon (noupdate) (noupdate switched)
+res.groups: base.group_user (noupdate) (noupdate switched)
 NEW res.groups: website_sale.group_product_price_comparison (noupdate)
+res.groups: website_sale.group_show_uom_price (noupdate) (noupdate switched)
+website: website.default_website (noupdate) (noupdate switched)
+website.menu: website_sale.menu_shop (noupdate) (noupdate switched)
 NEW website.snippet.filter: website_sale.dynamic_filter_cross_selling_alternative_products

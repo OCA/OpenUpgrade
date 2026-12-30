@@ -2,6 +2,8 @@
 ---Fields in module 'website_livechat'---
 ---XML records in module 'website_livechat'---
 NEW ir.actions.act_window: website_livechat.im_livechat_channel_action_add
+ir.rule: website_livechat.im_livechat_channel_rule_public (noupdate) (noupdate switched)
 NEW ir.ui.view: website_livechat.chatbot_script_view_form
 NEW ir.ui.view: website_livechat.im_livechat_channel_view_form_add
 DEL ir.ui.view: website_livechat.user_navbar_inherit_website_livechat
+website: website.default_website (noupdate) (noupdate switched)

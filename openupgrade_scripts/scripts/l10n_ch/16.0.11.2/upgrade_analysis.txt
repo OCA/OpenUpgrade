@@ -2,6 +2,26 @@
 new model l10n_ch.qr_invoice.wizard [transient]
 ---Fields in module 'l10n_ch'---
 ---XML records in module 'l10n_ch'---
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_10 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_14 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_15 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_17 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_1_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_2_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_3 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_3_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_4 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_4_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_5 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_5_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_6 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_6_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_7_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_8_2024 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_9 (noupdate) (noupdate switched)
+account.fiscal.position.tax.template: l10n_ch.fiscal_position_tax_template_9_2024 (noupdate) (noupdate switched)
+account.fiscal.position.template: l10n_ch.fiscal_position_template_1 (noupdate) (noupdate switched)
+account.fiscal.position.template: l10n_ch.fiscal_position_template_import (noupdate) (noupdate switched)
 NEW account.report.column: l10n_ch.tax_report_balance
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_205_tag
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_220_289_tag
@@ -35,6 +55,14 @@ NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_500_formula
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_510_formula
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_900_tag
 NEW account.report.expression: l10n_ch.account_tax_report_line_chtax_910_tag
+account.tax.group: l10n_ch.tax_group_tva_0 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_100 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_25 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_37 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_tva_77 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_vat_26 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_vat_38 (noupdate) (noupdate switched)
+account.tax.group: l10n_ch.tax_group_vat_81 (noupdate) (noupdate switched)
 NEW ir.actions.act_window: l10n_ch.l10n_ch_qr_invoice_wizard
 NEW ir.actions.report: l10n_ch.l10n_ch_qr_header
 NEW ir.actions.server: l10n_ch.l10n_ch_qr_server_action

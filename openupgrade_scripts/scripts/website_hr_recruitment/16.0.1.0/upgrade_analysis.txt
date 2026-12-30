@@ -2,7 +2,12 @@
 ---Fields in module 'website_hr_recruitment'---
 website_hr_recruitment / hr.job                   / job_details (html)            : NEW hasdefault: default
 ---XML records in module 'website_hr_recruitment'---
+ir.actions.act_url: website_hr_recruitment.action_open_website (noupdate) (noupdate switched)
 NEW ir.actions.act_window: website_hr_recruitment.action_job_pages_list
+ir.rule: website_hr_recruitment.hr_department_public (noupdate) (noupdate switched)
+ir.rule: website_hr_recruitment.hr_job_officer (noupdate) (noupdate switched)
+ir.rule: website_hr_recruitment.hr_job_portal (noupdate) (noupdate switched)
+ir.rule: website_hr_recruitment.hr_job_public (noupdate) (noupdate switched)
 NEW ir.ui.menu: website_hr_recruitment.menu_job_pages
 NEW ir.ui.view: website_hr_recruitment.hr_job_form_inherit
 NEW ir.ui.view: website_hr_recruitment.hr_job_search_view_inherit
@@ -12,3 +17,4 @@ NEW ir.ui.view: website_hr_recruitment.job_pages_tree_view
 NEW ir.ui.view: website_hr_recruitment.snippet_options
 DEL ir.ui.view: website_hr_recruitment.job_edit_options
 DEL ir.ui.view: website_hr_recruitment.user_navbar_inherit_website_hr_recruitment
+res.groups: hr_recruitment.group_hr_recruitment_manager (noupdate) (noupdate switched)

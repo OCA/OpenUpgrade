@@ -5,7 +5,9 @@ sale_stock   / sale.order               / incoterm_location (char)      : NEW
 sale_stock   / sale.order.line          / product_type (selection)      : module is now 'sale' ('sale_stock')
 sale_stock   / sale.order.line          / route_id (many2one)           : relation is now 'stock.route' ('stock.location.route') [nothing to do]
 ---XML records in module 'sale_stock'---
+ir.rule: sale_stock.stock_picking_rule_portal (noupdate) (noupdate switched)
 DEL ir.ui.menu: sale_stock.menu_aftersale
 DEL ir.ui.menu: sale_stock.menu_invoiced
 DEL ir.ui.view: sale_stock.product_template_view_form_inherit_sale
 DEL ir.ui.view: sale_stock.product_template_view_form_inherit_stock
+stock.route: stock.route_warehouse0_mto (noupdate) (noupdate switched)

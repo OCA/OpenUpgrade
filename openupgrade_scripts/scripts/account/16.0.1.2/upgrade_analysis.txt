@@ -271,12 +271,14 @@ account      / res.company              / quick_edit_mode (selection)   : NEW se
 account      / res.company              / website_message_ids (one2many): NEW relation: mail.message
 account      / res.partner              / credit_limit (float)          : previously in module base
 account      / res.partner              / is_coa_installed (boolean)    : NEW hasdefault: default
+account      / res.partner              / supplier_invoice_count (integer): previously in module purchase
 account      / res.partner.bank         / activity_ids (one2many)       : NEW relation: mail.activity
 account      / res.partner.bank         / message_follower_ids (one2many): NEW relation: mail.followers
 account      / res.partner.bank         / message_ids (one2many)        : NEW relation: mail.message
 account      / res.partner.bank         / message_main_attachment_id (many2one): NEW relation: ir.attachment
 account      / res.partner.bank         / website_message_ids (one2many): NEW relation: mail.message
 account      / res.users                / credit_limit (float)          : previously in module base
+account      / res.users                / supplier_invoice_count (integer): previously in module purchase
 ---XML records in module 'account'---
 DEL account.account.type: account.data_account_off_sheet (noupdate)
 DEL account.account.type: account.data_account_type_credit_card (noupdate)
@@ -308,6 +310,7 @@ NEW account.report.column: account.generic_tax_report_column_tax
 NEW account.report.column: account.generic_tax_report_tax_account_column_net
 NEW account.report.column: account.generic_tax_report_tax_account_column_tax
 NEW ir.actions.act_window: account.action_account_moves_all_grouped_matching
+NEW ir.actions.act_window: account.res_partner_action_supplier_bills
 DEL ir.actions.act_window: account.action_account_chart_template_form
 DEL ir.actions.act_window: account.action_account_moves_ledger_general
 DEL ir.actions.act_window: account.action_account_type_form
@@ -360,6 +363,7 @@ ir.model.constraint: account.constraint_account_move_line_check_amount_currency_
 ir.model.constraint: account.constraint_account_move_line_check_credit_debit (changed definition: is now 'check(display_type in('line_section','line_note') or credit * debit=0)' ('check(credit + debit>=0 and credit * debit=0)'))
 NEW ir.model.constraint: account.constraint_account_reconcile_model_name_unique
 NEW ir.model.constraint: account.constraint_account_report_line_code_uniq
+NEW ir.rule: account.account_analytic_line_rule_readonly_user (noupdate)
 NEW ir.rule: account.ir_rule_res_partner_bank_billing_officers (noupdate)
 NEW ir.rule: account.report_external_value_comp_rule (noupdate)
 DEL ir.rule: account.account_tax_carryover_line_comp_rule (noupdate)

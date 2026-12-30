@@ -26,8 +26,8 @@ account_payment / payment.transaction      / payment_id (many2one)         : pre
 NEW ir.actions.act_window: account_payment.action_invoice_order_generate_link [renamed from payment module]
 NEW ir.model.access: account_payment.payment_link_wizard [renamed from payment module]
 NEW ir.model.access: account_payment.payment_refund_wizard [renamed from payment module]
-NEW ir.rule: account_payment.payment_token_billing_rule [renamed from payment module] (noupdate)
-NEW ir.rule: account_payment.payment_transaction_billing_rule [renamed from payment module] (noupdate)
+NEW ir.rule: account_payment.payment_token_billing_rule [renamed from payment module] (noupdate) (noupdate switched)
+NEW ir.rule: account_payment.payment_transaction_billing_rule [renamed from payment module] (noupdate) (noupdate switched)
 NEW ir.ui.menu: account_payment.payment_icon_menu [renamed from payment module]
 NEW ir.ui.menu: account_payment.payment_provider_menu
 NEW ir.ui.menu: account_payment.payment_token_menu [renamed from payment module]

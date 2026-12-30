@@ -1,6 +1,10 @@
 ---Models in module 'l10n_at'---
 ---Fields in module 'l10n_at'---
 ---XML records in module 'l10n_at'---
+NEW account.account.template: l10n_at.chart_at_template_2503
+NEW account.account.template: l10n_at.chart_at_template_2514
+NEW account.account.template: l10n_at.chart_at_template_3503
+NEW account.account.template: l10n_at.chart_at_template_3514
 NEW account.report.column: l10n_at.tax_report_balance
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_3_zm_dl_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_3_zm_igl3_tag
@@ -10,6 +14,8 @@ NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_11_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_12_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_14_base_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_14_tax_tag
+NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_15_0_base_tag
+NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_15_0_tax_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_15_base_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_15_tax_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_16_base_tag
@@ -30,6 +36,8 @@ NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_25_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_26_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_28_base_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_28_tax_tag
+NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_29_0_base_tag
+NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_29_0_tax_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_29_base_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_29_tax_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_4_2_tag
@@ -58,4 +66,18 @@ NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_5_7_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_5_8_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_5_9_tag
 NEW account.report.expression: l10n_at.tax_report_line_l10n_at_tva_line_6_tag
+NEW account.report.line: l10n_at.tax_report_line_l10n_at_tva_line_4_15_0_base
+NEW account.report.line: l10n_at.tax_report_line_l10n_at_tva_line_4_15_0_tax
+NEW account.report.line: l10n_at.tax_report_line_l10n_at_tva_line_4_29_0_base
+NEW account.report.line: l10n_at.tax_report_line_l10n_at_tva_line_4_29_0_tax
+account.tax.group: l10n_at.tax_group_0 (noupdate) (noupdate switched)
+account.tax.group: l10n_at.tax_group_10 (noupdate) (noupdate switched)
+account.tax.group: l10n_at.tax_group_12 (noupdate) (noupdate switched)
+account.tax.group: l10n_at.tax_group_13 (noupdate) (noupdate switched)
+account.tax.group: l10n_at.tax_group_19 (noupdate) (noupdate switched)
+account.tax.group: l10n_at.tax_group_20 (noupdate) (noupdate switched)
+NEW account.tax.group: l10n_at.tax_group_49 (noupdate)
+NEW account.tax.template: l10n_at.account_tax_template_purchase_49_code060
+NEW account.tax.template: l10n_at.account_tax_template_purchase_eu_49
+NEW account.tax.template: l10n_at.account_tax_template_sales_49_code124
 DEL ir.ui.menu: l10n_at.menu_finance_austria
