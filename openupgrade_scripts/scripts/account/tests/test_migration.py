@@ -23,3 +23,13 @@ class TestAccountMigration(TransactionCase):
             moves_with_sending_data[0].sending_data["author_partner_id"],
             self.env.user.partner_id.id,
         )
+
+    def test_made_sequence_gap(self):
+        """
+        Test that made_sequence_gap has the value Odoo would compute
+        """
+        moves = self.env["account.move"].search([])
+        migrated = {move: move.made_sequence_gap for move in moves}
+        self.assertIn(1, moves.mapped("sequence_number"))
+        moves._compute_made_sequence_gap()
+        self.assertEqual(migrated, {move: move.made_sequence_gap for move in moves})

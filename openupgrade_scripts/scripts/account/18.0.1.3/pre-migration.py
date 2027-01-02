@@ -201,6 +201,16 @@ def fill_statement_line_fields(env):
 
 
 def fill_account_move_made_sequence_gap(env):
+    # unposted moves that already have a number stay True, as in the compute method
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE account_move
+        SET made_sequence_gap = False
+        WHERE COALESCE(sequence_number, 0) = 0
+            OR (sequence_number = 1 AND state = 'posted')
+        """,
+    )
     openupgrade.logged_query(
         env.cr,
         """
@@ -211,6 +221,7 @@ def fill_account_move_made_sequence_gap(env):
             AND am.sequence_prefix = am2.sequence_prefix
             AND am.sequence_number = am2.sequence_number + 1
             AND am.sequence_number > 1
+            AND am.state = 'posted'
         """,
     )
 
